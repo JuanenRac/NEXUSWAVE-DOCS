@@ -6,6 +6,12 @@
 
 - NEXUSWAVE-UPDATER in the README generator, the catalog, the version lock and the capability matrix.
 
+### Changed
+
+- The manifest of this repository states `evidence` and `hardware_bound`.
+- The shared validator requires `evidence` and `hardware_bound` in the project manifest.
+- The workflows use the newer pinned versions of the actions they call.
+
 ## [0.0.1]
 
 - Repository skeleton: manifest, documentation in eight languages, shared checks and CI.

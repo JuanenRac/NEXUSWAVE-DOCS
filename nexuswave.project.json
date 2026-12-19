@@ -12,6 +12,8 @@
   ],
   "deployment_target": "Development computer and CI",
   "maturity": "scaffolding",
+  "evidence": "none",
+  "hardware_bound": false,
   "family": "Documentation",
   "parent": null,
   "native_version": "0.0.1",
