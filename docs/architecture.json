@@ -1,0 +1,18 @@
+{
+  "inputs": [
+    "Contracts from CORE",
+    "Repository facts"
+  ],
+  "repository": "NEXUSWAVE-DOCS",
+  "modules": [
+    "README generator",
+    "Brand builder",
+    "Figure builder",
+    "Shared checks"
+  ],
+  "outputs": [
+    "READMEs",
+    "Banners",
+    "Catalog"
+  ]
+}

@@ -1,0 +1,118 @@
+"""NEXUSWAVE - the parts of the README that every repository shares, in eight languages.
+
+Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+Order of the languages: en, spa, deu, fra, ita, jpn, zho, por.
+"""
+
+SUFFIXES = ["", "_spa", "_deu", "_fra", "_ita", "_jpn", "_zho", "_por"]
+LANGUAGE_NAMES = ["English", "Español", "Deutsch", "Français", "Italiano", "日本語", "简体中文", "Português"]
+
+TITLES = {
+    "overview": ["Overview", "Resumen", "Überblick", "Vue d'ensemble", "Panoramica", "概要", "概述", "Resumo"],
+    "status": ["Project status", "Estado del proyecto", "Projektstatus", "État du projet", "Stato del progetto", "プロジェクトの状況", "项目状态", "Estado do projeto"],
+    "scope": ["Planned scope", "Alcance previsto", "Geplanter Umfang", "Périmètre prévu", "Ambito previsto", "予定する範囲", "计划范围", "Âmbito previsto"],
+    "architecture": ["Architecture", "Arquitectura", "Architektur", "Architecture", "Architettura", "アーキテクチャ", "架构", "Arquitetura"],
+    "structure": ["Repository structure", "Estructura del repositorio", "Aufbau des Repositorys", "Structure du dépôt", "Struttura del repository", "リポジトリの構成", "仓库结构", "Estrutura do repositório"],
+    "start": ["Getting started", "Primeros pasos", "Erste Schritte", "Démarrage", "Per iniziare", "使い始める", "快速开始", "Primeiros passos"],
+    "rules": ["Ground rules", "Reglas básicas", "Grundregeln", "Règles de base", "Regole di base", "基本ルール", "基本规则", "Regras básicas"],
+    "related": ["Related repositories", "Repositorios relacionados", "Verwandte Repositorys", "Dépôts liés", "Repository collegati", "関連リポジトリ", "相关仓库", "Repositórios relacionados"],
+    "license": ["License", "Licencia", "Lizenz", "Licence", "Licenza", "ライセンス", "许可证", "Licença"],
+}
+
+PLATFORM = [
+    "NEXUSWAVE is a modular platform of nodes, subsystems and tools to generate, process, distribute, monitor and control analog FM broadcast. It works with MPX baseband; it does not generate or amplify RF.",
+    "NEXUSWAVE es una plataforma modular de nodos, subsistemas y herramientas para generar, procesar, distribuir, supervisar y controlar radiodifusión FM analógica. Trabaja con MPX en banda base; no genera ni amplifica RF.",
+    "NEXUSWAVE ist eine modulare Plattform aus Knoten, Teilsystemen und Werkzeugen, um analogen UKW-Rundfunk zu erzeugen, zu verarbeiten, zu verteilen, zu überwachen und zu steuern. Sie arbeitet mit MPX im Basisband; sie erzeugt und verstärkt kein HF-Signal.",
+    "NEXUSWAVE est une plateforme modulaire de nœuds, de sous-systèmes et d'outils pour générer, traiter, distribuer, surveiller et contrôler la radiodiffusion FM analogique. Elle travaille en MPX bande de base ; elle ne génère ni n'amplifie de RF.",
+    "NEXUSWAVE è una piattaforma modulare di nodi, sottosistemi e strumenti per generare, elaborare, distribuire, sorvegliare e controllare la radiodiffusione FM analogica. Lavora con MPX in banda base; non genera né amplifica RF.",
+    "NEXUSWAVEは、アナログFM放送を生成、処理、配信、監視、制御するためのノード、サブシステム、ツールからなるモジュール式プラットフォームです。MPXベースバンドを扱い、RFの生成や増幅は行いません。",
+    "NEXUSWAVE 是用于生成、处理、分发、监测和控制模拟调频广播的模块化平台，由节点、子系统和工具组成。它处理 MPX 基带信号，不产生也不放大射频。",
+    "O NEXUSWAVE é uma plataforma modular de nós, subsistemas e ferramentas para gerar, processar, distribuir, supervisionar e controlar a radiodifusão FM analógica. Trabalha com MPX em banda base; não gera nem amplifica RF.",
+]
+
+HONESTY = [
+    "**Where it stands:** version 0.0.1 is a skeleton. What exists is a minimal structure with its tests; the features described below are planned. Nothing has been tried on real hardware.",
+    "**Dónde está:** la versión 0.0.1 es un esqueleto. Lo que existe es una estructura mínima con sus pruebas; las funciones descritas abajo están previstas. Nada se ha probado en hardware real.",
+    "**Stand:** Version 0.0.1 ist ein Grundgerüst. Vorhanden ist eine minimale Struktur mit ihren Tests; die unten beschriebenen Funktionen sind geplant. Nichts wurde auf echter Hardware erprobt.",
+    "**Où en est le projet :** la version 0.0.1 est une ébauche. Il existe une structure minimale avec ses tests ; les fonctions décrites ci-dessous sont prévues. Rien n'a été essayé sur du matériel réel.",
+    "**A che punto è:** la versione 0.0.1 è uno scheletro. Esiste una struttura minima con i suoi test; le funzioni descritte sotto sono previste. Nulla è stato provato su hardware reale.",
+    "**現状:** バージョン0.0.1は骨組みです。最小限の構成とそのテストがあるだけで、以下の機能は予定です。実機では何も試していません。",
+    "**现状：** 0.0.1 版本只是骨架。目前只有最小结构及其测试；下述功能均为计划内容。尚未在真实硬件上做任何试验。",
+    "**Ponto da situação:** a versão 0.0.1 é um esqueleto. O que existe é uma estrutura mínima com os seus testes; as funções descritas abaixo estão previstas. Nada foi experimentado em hardware real.",
+]
+
+STATUS_HEAD = [["Area", "State", "What it means here"], ["Área", "Estado", "Qué significa aquí"], ["Bereich", "Stand", "Bedeutung"],
+               ["Domaine", "État", "Signification"], ["Area", "Stato", "Cosa significa"], ["項目", "状態", "意味"], ["领域", "状态", "含义"], ["Área", "Estado", "O que significa aqui"]]
+
+LEGEND = [
+    "🟢 Done and verified · 🟡 Works, with known limits · 🟠 Partly done or not verified yet · 🔴 Not done",
+    "🟢 Hecho y verificado · 🟡 Funciona, con límites conocidos · 🟠 Hecho en parte o sin verificar · 🔴 Sin hacer",
+    "🟢 Fertig und geprüft · 🟡 Funktioniert mit bekannten Grenzen · 🟠 Teilweise oder ungeprüft · 🔴 Nicht vorhanden",
+    "🟢 Fait et vérifié · 🟡 Fonctionne avec des limites connues · 🟠 Partiel ou non vérifié · 🔴 Pas fait",
+    "🟢 Fatto e verificato · 🟡 Funziona con limiti noti · 🟠 Parziale o non verificato · 🔴 Non fatto",
+    "🟢 完了・検証済み · 🟡 既知の制限付きで動作 · 🟠 一部のみ、または未検証 · 🔴 未対応",
+    "🟢 已完成并验证 · 🟡 可用但有已知限制 · 🟠 部分完成或未验证 · 🔴 未完成",
+    "🟢 Feito e verificado · 🟡 Funciona, com limites conhecidos · 🟠 Feito em parte ou por verificar · 🔴 Por fazer",
+]
+
+# (light, [area names], [meaning])
+STATUS_ROWS = [
+    ("🟠", ["Software", "Software", "Software", "Logiciel", "Software", "ソフトウェア", "软件", "Software"],
+     ["A minimal skeleton; the planned features are not written.", "Esqueleto mínimo; las funciones previstas no están escritas.", "Minimales Grundgerüst; die geplanten Funktionen fehlen.",
+      "Ébauche minimale ; les fonctions prévues ne sont pas écrites.", "Scheletro minimo; le funzioni previste non sono scritte.", "最小限の骨組み。予定の機能は未実装です。", "最小骨架；计划功能尚未编写。", "Esqueleto mínimo; as funções previstas não estão escritas."]),
+    ("🟠", ["Tests", "Pruebas", "Tests", "Tests", "Test", "テスト", "测试", "Testes"],
+     ["Tests cover only the skeleton.", "Las pruebas cubren solo el esqueleto.", "Die Tests decken nur das Grundgerüst ab.", "Les tests ne couvrent que l'ébauche.",
+      "I test coprono solo lo scheletro.", "テストは骨組みのみが対象です。", "测试仅覆盖骨架。", "Os testes cobrem apenas o esqueleto."]),
+    ("🔴", ["Hardware", "Hardware", "Hardware", "Matériel", "Hardware", "ハードウェア", "硬件", "Hardware"],
+     ["Nothing has run on real hardware.", "Nada ha funcionado en hardware real.", "Nichts lief auf echter Hardware.", "Rien n'a tourné sur du matériel réel.",
+      "Nulla è stato eseguito su hardware reale.", "実機では何も動かしていません。", "尚未在真实硬件上运行。", "Nada correu em hardware real."]),
+    ("🟠", ["Documentation", "Documentación", "Dokumentation", "Documentation", "Documentazione", "ドキュメント", "文档", "Documentação"],
+     ["Eight READMEs and first notes; it will grow with the code.", "Ocho README y primeras notas; crecerá con el código.", "Acht README und erste Notizen; wächst mit dem Code.", "Huit README et premières notes ; elle grandira avec le code.",
+      "Otto README e prime note; crescerà con il codice.", "8言語のREADMEと初期メモ。コードとともに拡充します。", "八种语言的 README 和初步说明，将随代码扩充。", "Oito README e primeiras notas; crescerá com o código."]),
+]
+
+MODULES_LABEL = ["Main parts", "Partes principales", "Hauptbestandteile", "Parties principales", "Parti principali", "主な構成要素", "主要组成部分", "Partes principais"]
+
+START_TEXT = [
+    "Clone the repository and run the check and the tests (Python 3.11 or newer; the other tools depend on the language of the repository):",
+    "Clona el repositorio y ejecuta la comprobación y las pruebas (Python 3.11 o superior; el resto de herramientas depende del lenguaje del repositorio):",
+    "Repository klonen, dann Prüfung und Tests ausführen (Python 3.11 oder neuer; die übrigen Werkzeuge hängen von der Sprache des Repositorys ab):",
+    "Clonez le dépôt puis lancez le contrôle et les tests (Python 3.11 ou plus récent ; les autres outils dépendent du langage du dépôt) :",
+    "Clona il repository ed esegui il controllo e i test (Python 3.11 o superiore; gli altri strumenti dipendono dal linguaggio del repository):",
+    "リポジトリをクローンし、検査とテストを実行します（Python 3.11以降。その他のツールはリポジトリの言語によります）。",
+    "克隆仓库后运行检查和测试（需要 Python 3.11 或更高版本；其他工具取决于仓库所用语言）：",
+    "Clone o repositório e execute a verificação e os testes (Python 3.11 ou superior; as restantes ferramentas dependem da linguagem do repositório):",
+]
+
+RULES = [
+    ["Nothing here is validated on real hardware; results come from documents, tests or simulators.", "Critical protections are physical or in an independent controller; no role or command overrides them, and every node keeps local autonomy.", "Use a dummy load or no RF stage on the bench and follow the law of your country."],
+    ["Nada de aquí está validado en hardware real; los resultados proceden de documentos, pruebas o simuladores.", "Las protecciones críticas son físicas o de un controlador independiente; ningún rol ni comando las anula y cada nodo conserva autonomía local.", "En el banco, usa carga ficticia o ninguna etapa de RF y cumple la ley de tu país."],
+    ["Nichts hier ist auf echter Hardware validiert; Ergebnisse stammen aus Dokumenten, Tests oder Simulatoren.", "Kritische Schutzfunktionen sind physisch oder in einer unabhängigen Steuerung; keine Rolle und kein Befehl setzt sie außer Kraft, und jeder Knoten bleibt eigenständig.", "Am Prüfstand mit Kunstlast oder ohne HF-Stufe arbeiten und die Gesetze des Landes einhalten."],
+    ["Rien ici n'est validé sur du matériel réel ; les résultats viennent de documents, de tests ou de simulateurs.", "Les protections critiques sont physiques ou dans un contrôleur indépendant ; aucun rôle ni commande ne les annule, et chaque nœud reste autonome.", "Au banc, utilisez une charge fictive ou aucun étage RF et respectez la loi de votre pays."],
+    ["Qui nulla è validato su hardware reale; i risultati vengono da documenti, test o simulatori.", "Le protezioni critiche sono fisiche o in un controllore indipendente; nessun ruolo o comando le esclude e ogni nodo resta autonomo.", "Al banco usa un carico fittizio o nessuno stadio RF e rispetta la legge del tuo paese."],
+    ["ここにあるものは実機で検証していません。結果は文書、テスト、シミュレーターによるものです。", "重要な保護は物理回路か独立した制御器が担い、どの権限やコマンドでも無効にできません。各ノードは自律性を保ちます。", "ベンチではダミーロードを使うかRF段を接続せず、国の法令を守ってください。"],
+    ["本仓库内容未在真实硬件上验证；结果来自文档、测试或模拟器。", "关键保护由物理电路或独立控制器实现，任何角色或命令都不能取代；每个节点保持本地自治。", "台架试验请使用假负载或不接射频级，并遵守所在国家的法律。"],
+    ["Nada aqui está validado em hardware real; os resultados vêm de documentos, testes ou simuladores.", "As proteções críticas são físicas ou de um controlador independente; nenhuma função ou comando as anula e cada nó mantém autonomia local.", "Na bancada, use carga fictícia ou nenhum andar de RF e cumpra a lei do seu país."],
+]
+
+LICENSE_TEXT = [
+    "{license}. See [LICENSE](LICENSE). Check the licences of third-party code before reusing it.",
+    "{license}. Ver [LICENSE](LICENSE). Revisa las licencias del código de terceros antes de reutilizarlo.",
+    "{license}. Siehe [LICENSE](LICENSE). Lizenzen von Drittcode vor der Wiederverwendung prüfen.",
+    "{license}. Voir [LICENSE](LICENSE). Vérifiez les licences du code tiers avant de le réutiliser.",
+    "{license}. Vedi [LICENSE](LICENSE). Controlla le licenze del codice di terzi prima di riutilizzarlo.",
+    "{license}。[LICENSE](LICENSE)を参照。第三者のコードを再利用する前にライセンスを確認してください。",
+    "{license}。见 [LICENSE](LICENSE)。复用第三方代码前请检查其许可证。",
+    "{license}. Ver [LICENSE](LICENSE). Verifique as licenças do código de terceiros antes de o reutilizar.",
+]
+
+BRAND_NOTE = [
+    "The DT monogram of the logo belongs to Digit@lion Technologies.",
+    "El monograma DT del logo es de Digit@lion Technologies.",
+    "Das DT-Monogramm des Logos gehört zu Digit@lion Technologies.",
+    "Le monogramme DT du logo est celui de Digit@lion Technologies.",
+    "Il monogramma DT del logo è di Digit@lion Technologies.",
+    "ロゴのDTモノグラムはDigit@lion Technologiesのものです。",
+    "标志中的 DT 字母组合属于 Digit@lion Technologies。",
+    "O monograma DT do logótipo é da Digit@lion Technologies.",
+]
