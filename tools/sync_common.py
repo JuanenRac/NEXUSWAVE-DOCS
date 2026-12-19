@@ -17,7 +17,7 @@ BASE = DOCS.parent
 TEMPLATES = DOCS / "tools" / "templates"
 TOOL_COPIES = ["nexuswave_ci_validate.py", "nexuswave_project_tool.py"]
 CHECKOUT = "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1"
-CODEQL = "915412ff23e8b7659517e607487dbeae018f2934 # v4"
+CODEQL = "819595899d1cfe1cc8699600736abce75d59edb3 # v4"
 
 
 def repositories() -> list[Path]:
