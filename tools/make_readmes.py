@@ -34,7 +34,8 @@ def render(key: str, index: int) -> str:
     tagline, overview, *points = TEXT[key][index]
     suffix = common.SUFFIXES[index]
     updater = key == "UPDATER"
-    title = lambda name: common.UPDATER_SCOPE[index] if updater and name == "scope" else common.TITLES[name][index]
+    written = key in common.HONESTY_BY_REPO
+    title = lambda name: common.UPDATER_SCOPE[index] if written and name == "scope" else common.TITLES[name][index]
     license_name = "CERN-OHL-S-2.0" if key == "HARDWARE" else "GPL-3.0-or-later"
     links = " |\n  ".join(
         f"<b>{name}</b>" if other == suffix else f'<a href="README{other}.md">{name}</a>'
@@ -42,14 +43,14 @@ def render(key: str, index: int) -> str:
     badges = "\n".join(
         f'  <img src="https://img.shields.io/badge/{label}-{value.replace("-", "--").replace(" ", "%20")}-{colour}.svg" alt="{label}">'
         for label, value, colour in (("License", license_name, "0284c7"), ("Version", meta.VERSION, "1d4ed8"), ("Maturity", "scaffolding", "94a3b8")))
-    status = "\n".join(f"| {areas[index]} | {light} | {meaning[index]} |" for light, areas, meaning in (common.UPDATER_STATUS_ROWS if updater else common.STATUS_ROWS))
+    status = "\n".join(f"| {areas[index]} | {light} | {meaning[index]} |" for light, areas, meaning in common.STATUS_BY_REPO.get(key, common.STATUS_ROWS))
     head = common.STATUS_HEAD[index]
     extra = f"\n\n{common.BRAND_NOTE[index]}\n\n<p align=\"center\">\n  <img src=\"images/NEXUSWAVE_ECOSYSTEM.svg\" alt=\"NEXUSWAVE\" width=\"100%\">\n</p>" if key == "DOCS" else ""
     scope = "\n".join(f"- {point}" for point in points)
     rules = "\n".join(f"- {rule}" for rule in common.RULES[index])
     others = " · ".join(f"[{meta.name_of(k)}]({GITHUB}{meta.name_of(k)})" for k in related(key))
     modules = ", ".join(data["modules"])
-    honesty = (common.UPDATER_HONESTY if updater else common.HONESTY)[index]
+    honesty = common.HONESTY_BY_REPO.get(key, common.HONESTY)[index]
     commands = ("python -m pip install -e \".[dev]\"\npython -m pytest tests -q\npython -m nexuswave_updater --cli status" if updater
                 else "python tools/nexuswave_project_tool.py build-test .")
     return f"""<p align="center">

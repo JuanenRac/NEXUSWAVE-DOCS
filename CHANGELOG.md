@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- The README generator describes NEXUSWAVE-AUDIO-DSP as what it is now, a first generation prototype measured only in simulation, instead of a skeleton.
+
 ### Added
 
 - NEXUSWAVE-UPDATER in the README generator, the catalog, the version lock and the capability matrix.

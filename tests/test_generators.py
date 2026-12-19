@@ -26,6 +26,14 @@ class GeneratorTest(unittest.TestCase):
                 self.assertEqual(len(entry), 5, key)
                 self.assertTrue(all(entry), key)
 
+    def test_own_states_are_complete(self):
+        self.assertEqual(set(common.HONESTY_BY_REPO), set(common.STATUS_BY_REPO))
+        for key, lines in common.HONESTY_BY_REPO.items():
+            self.assertIn(key, meta.REPOS)
+            self.assertEqual(len(lines), len(common.SUFFIXES), key)
+            for _, areas, meanings in common.STATUS_BY_REPO[key]:
+                self.assertEqual((len(areas), len(meanings)), (len(common.SUFFIXES),) * 2, key)
+
     def test_every_readme_has_the_same_sections(self):
         for key in meta.REPOS:
             counts = {make_readmes.render(key, i).count("\n## ") for i in range(len(common.SUFFIXES))}

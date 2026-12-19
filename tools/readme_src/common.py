@@ -139,3 +139,51 @@ _TESTED = ["Temporary repositories and fake answers; no release of the family ha
            "Repository temporanei e risposte simulate; nessuna release della famiglia è stata installata.", "一時リポジトリと模擬応答による確認。ファミリーのリリースは未インストール。",
            "使用临时仓库和模拟应答；从未安装过本系列的发布版本。", "Repositórios temporários e respostas simuladas; nenhuma release da família foi instalada."]
 UPDATER_STATUS_ROWS = [("🟠", STATUS_ROWS[0][1], _WRITTEN), ("🟠", STATUS_ROWS[1][1], _TESTED), STATUS_ROWS[2], STATUS_ROWS[3]]
+
+
+# ---- AUDIO-DSP has a first prototype: its own honesty line and state rows ---------------------------------------------------------------------------
+AUDIO_DSP_HONESTY = [
+    "**Where it stands:** version 0.0.1. There is a first generation prototype, stereo MPX with pilot and basic RDS, measured only in simulation on a PC. Nothing has been tried on real hardware.",
+    "**Dónde está:** versión 0.0.1. Hay un primer prototipo de generación, MPX estéreo con piloto y RDS básico, medido solo en simulación en un PC. Nada se ha probado en hardware real.",
+    "**Stand:** Version 0.0.1. Es gibt einen ersten Prototyp der Erzeugung, Stereo-MPX mit Pilotton und einfachem RDS, nur in der Simulation am PC gemessen. Nichts wurde auf echter Hardware erprobt.",
+    "**Où en est le projet :** version 0.0.1. Il existe un premier prototype de génération, MPX stéréo avec pilote et RDS de base, mesuré uniquement en simulation sur PC. Rien n'a été essayé sur du matériel réel.",
+    "**A che punto è:** versione 0.0.1. Esiste un primo prototipo di generazione, MPX stereo con pilota e RDS di base, misurato solo in simulazione su PC. Nulla è stato provato su hardware reale.",
+    "**現状:** バージョン0.0.1。パイロット信号と基本RDSを持つステレオMPX生成の最初の試作があり、PC上のシミュレーションでのみ測定しています。実機では何も試していません。",
+    "**现状：** 0.0.1 版本。已有首个生成原型：带导频和基本 RDS 的立体声 MPX，仅在 PC 仿真中测量过。尚未在真实硬件上做任何试验。",
+    "**Ponto da situação:** versão 0.0.1. Existe um primeiro protótipo de geração, MPX estéreo com piloto e RDS básico, medido apenas em simulação num PC. Nada foi experimentado em hardware real.",
+]
+
+AUDIO_DSP_STATUS_ROWS = [
+    ("🟠", STATUS_ROWS[0][1],
+     ["Prototype: stereo MPX with pilot and basic RDS. No rate conversion, peak limiter or full RDS yet.",
+      "Prototipo: MPX estéreo con piloto y RDS básico. Faltan la conversión de frecuencia de muestreo, el limitador de picos y el RDS completo.",
+      "Prototyp: Stereo-MPX mit Pilotton und einfachem RDS. Noch ohne Abtastratenwandlung, Spitzenbegrenzer und vollständiges RDS.",
+      "Prototype : MPX stéréo avec pilote et RDS de base. Pas encore de conversion de fréquence, de limiteur de crêtes ni de RDS complet.",
+      "Prototipo: MPX stereo con pilota e RDS di base. Mancano la conversione di frequenza, il limitatore di picco e l'RDS completo.",
+      "試作: パイロット信号と基本RDSを持つステレオMPX。サンプルレート変換、ピークリミッター、完全なRDSは未実装です。",
+      "原型：带导频和基本 RDS 的立体声 MPX。尚无采样率转换、峰值限幅器和完整 RDS。",
+      "Protótipo: MPX estéreo com piloto e RDS básico. Faltam a conversão de frequência de amostragem, o limitador de picos e o RDS completo."]),
+    ("🟠", STATUS_ROWS[1][1],
+     ["Unit tests and automatic measurements on synthetic signals; no third-party receiver or instrument.",
+      "Pruebas unitarias y medidas automáticas con señales sintéticas; sin receptor ni instrumento ajeno.",
+      "Unit-Tests und automatische Messungen an synthetischen Signalen; kein fremder Empfänger oder Messgerät.",
+      "Tests unitaires et mesures automatiques sur des signaux synthétiques ; aucun récepteur ni instrument tiers.",
+      "Test unitari e misure automatiche su segnali sintetici; nessun ricevitore o strumento di terzi.",
+      "単体テストと合成信号による自動測定。第三者の受信機や測定器では未確認です。",
+      "单元测试和基于合成信号的自动测量；尚未使用第三方接收机或仪器。",
+      "Testes unitários e medições automáticas com sinais sintéticos; sem recetor nem instrumento de terceiros."]),
+    STATUS_ROWS[2],
+    ("🟠", STATUS_ROWS[3][1],
+     ["Eight READMEs and notes on the pipeline, the levels, the interfaces and the simulated measurements.",
+      "Ocho README y notas sobre la cadena, los niveles, las interfaces y las medidas simuladas.",
+      "Acht README und Notizen zu Signalkette, Pegeln, Schnittstellen und simulierten Messungen.",
+      "Huit README et des notes sur la chaîne, les niveaux, les interfaces et les mesures simulées.",
+      "Otto README e note sulla catena, i livelli, le interfacce e le misure simulate.",
+      "8言語のREADMEと、処理の流れ、レベル、インターフェース、シミュレーション測定の資料。",
+      "八种语言的 README，以及处理链、电平、接口和仿真测量的说明。",
+      "Oito README e notas sobre a cadeia, os níveis, as interfaces e as medições simuladas."]),
+]
+
+# The repositories whose state is no longer the one of a skeleton.
+HONESTY_BY_REPO = {"UPDATER": UPDATER_HONESTY, "AUDIO-DSP": AUDIO_DSP_HONESTY}
+STATUS_BY_REPO = {"UPDATER": UPDATER_STATUS_ROWS, "AUDIO-DSP": AUDIO_DSP_STATUS_ROWS}
