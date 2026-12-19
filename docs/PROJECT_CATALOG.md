@@ -23,4 +23,5 @@
 | [NEXUSWAVE-TEST](https://github.com/JuanenRac/NEXUSWAVE-TEST) | 0.0.1 | scaffolding | Simulators, conformance vectors and test benches |
 | [NEXUSWAVE-TOOLS](https://github.com/JuanenRac/NEXUSWAVE-TOOLS) | 0.0.1 | scaffolding | Test, diagnosis, configuration and maintenance utilities |
 | [NEXUSWAVE-UI](https://github.com/JuanenRac/NEXUSWAVE-UI) | 0.0.1 | scaffolding | Shared web components and design rules |
+| [NEXUSWAVE-UPDATER](https://github.com/JuanenRac/NEXUSWAVE-UPDATER) | 0.0.1 | scaffolding | Detects, installs and updates the NEXUSWAVE repositories on the machine it runs on |
 | [NEXUSWAVE-WATCH-ANDROID](https://github.com/JuanenRac/NEXUSWAVE-WATCH-ANDROID) | 0.0.1 | scaffolding | State and alarms on a Wear OS watch |

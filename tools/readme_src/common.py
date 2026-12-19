@@ -116,3 +116,26 @@ BRAND_NOTE = [
     "标志中的 DT 字母组合属于 Digit@lion Technologies。",
     "O monograma DT do logótipo é da Digit@lion Technologies.",
 ]
+
+# ---- the updater is written and tested, unlike the skeletons: its own honesty line, title and state rows ------------------------------------------
+UPDATER_SCOPE = ["What it does", "Qué hace", "Was es tut", "Ce qu'il fait", "Cosa fa", "できること", "功能", "O que faz"]
+
+UPDATER_HONESTY = [
+    "**Where it stands:** version 0.0.1. The update engine, the command line and the windows are tried only with automated tests. No repository of the family has a release and no release key is configured. Nothing has been tried on real hardware.",
+    "**Dónde está:** versión 0.0.1. El motor de actualización, la línea de comandos y las ventanas solo se han probado con pruebas automáticas. Ningún repositorio de la familia tiene releases y no hay clave de releases configurada. Nada se ha probado en hardware real.",
+    "**Stand:** Version 0.0.1. Update-Engine, Kommandozeile und Fenster sind nur mit automatischen Tests erprobt. Kein Repository der Familie hat ein Release und es ist kein Release-Schlüssel eingerichtet. Nichts wurde auf echter Hardware erprobt.",
+    "**Où en est le projet :** version 0.0.1. Le moteur de mise à jour, la ligne de commande et les fenêtres n'ont été essayés qu'avec des tests automatiques. Aucun dépôt de la famille n'a de release et aucune clé de release n'est configurée. Rien n'a été essayé sur du matériel réel.",
+    "**A che punto è:** versione 0.0.1. Il motore di aggiornamento, la riga di comando e le finestre sono provati solo con test automatici. Nessun repository della famiglia ha release e non è configurata alcuna chiave di release. Nulla è stato provato su hardware reale.",
+    "**現状:** バージョン0.0.1。更新エンジン、コマンドライン、ウィンドウは自動テストでのみ試しています。ファミリーのどのリポジトリにもリリースはなく、リリース鍵も未設定です。実機では何も試していません。",
+    "**现状：** 0.0.1 版本。更新引擎、命令行和窗口仅通过自动化测试验证。本系列任何仓库都没有发布版本，也未配置发布密钥。尚未在真实硬件上做任何试验。",
+    "**Ponto da situação:** versão 0.0.1. O motor de atualização, a linha de comandos e as janelas só foram experimentados com testes automáticos. Nenhum repositório da família tem releases e não há chave de releases configurada. Nada foi experimentado em hardware real.",
+]
+
+_WRITTEN = ["Written; tried only with automated tests.", "Escrito; solo probado con pruebas automáticas.", "Geschrieben; nur mit automatischen Tests erprobt.",
+            "Écrit ; essayé seulement avec des tests automatiques.", "Scritto; provato solo con test automatici.", "実装済み。自動テストでのみ確認。", "已编写，仅通过自动化测试。",
+            "Escrito; só experimentado com testes automáticos."]
+_TESTED = ["Temporary repositories and fake answers; no release of the family has been installed.", "Repositorios temporales y respuestas simuladas; no se ha instalado ninguna release de la familia.",
+           "Temporäre Repositorys und simulierte Antworten; kein Release der Familie wurde installiert.", "Dépôts temporaires et réponses simulées ; aucune release de la famille n'a été installée.",
+           "Repository temporanei e risposte simulate; nessuna release della famiglia è stata installata.", "一時リポジトリと模擬応答による確認。ファミリーのリリースは未インストール。",
+           "使用临时仓库和模拟应答；从未安装过本系列的发布版本。", "Repositórios temporários e respostas simuladas; nenhuma release da família foi instalada."]
+UPDATER_STATUS_ROWS = [("🟠", STATUS_ROWS[0][1], _WRITTEN), ("🟠", STATUS_ROWS[1][1], _TESTED), STATUS_ROWS[2], STATUS_ROWS[3]]

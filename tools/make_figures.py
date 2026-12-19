@@ -31,6 +31,7 @@ ABOUT = {
     "CMakeLists.txt": "CMake entry", "package.json": "Node.js package", "pyproject.toml": "Python package", "Dockerfile": "Container image",
     "build.gradle.kts": "Gradle build", "firmware_base.lock": "Pinned copy of the firmware base", "partitions.csv": "Flash partitions",
     "README.md": "This document, in eight languages",
+    "run-gui.vbs": "Windows launcher of the window",
 }
 
 
