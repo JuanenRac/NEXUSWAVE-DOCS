@@ -103,6 +103,74 @@ def dependabot(repo: Path) -> str:
 """)
     return "version: 2\nupdates:\n" + "".join(blocks)
 
+SETUP_PYTHON = "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0"
+
+# ---- the updater: pytest, a virtual environment of its own and no hardware -------------------------------------------------------------------------
+UPDATER = "NEXUSWAVE-UPDATER"
+
+
+def updater_files(checkout: str, setup_python: str) -> dict[str, str]:
+    """The workflow and the launchers of the updater, which replace the ones of the other repositories."""
+    head = "# NEXUSWAVE - written by the generators of NEXUSWAVE-DOCS; do not edit this copy.\n"
+    files = {".github/workflows/ci.yml": head + f"""name: NEXUSWAVE updater CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{{{ github.workflow }}}}-${{{{ github.ref }}}}
+  cancel-in-progress: ${{{{ github.ref != 'refs/heads/main' }}}}
+
+jobs:
+  baseline:
+    name: Validate, lint and test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: {checkout}
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: {setup_python}
+        with:
+          python-version: "3.11"
+      - name: Validate manifest and documents
+        run: python tools/nexuswave_ci_validate.py
+      - name: Install the development tools
+        run: python -m pip install -e ".[dev]"
+      - name: Lint and type-check
+        run: |
+          python -m ruff check src tests
+          python -m mypy
+      - name: Test
+        run: python -m pytest tests -q
+"""}
+    steps = {"build": [("pip", 'install -e ".[dev,gui]"')], "test": [("pytest", "tests -q")],
+             "build-test": [("pip", 'install -e ".[dev,gui]"'), ("ruff", "check src tests"), ("mypy", ""), ("pytest", "tests -q")]}
+    for script, lines in steps.items():
+        sh = ["#!/usr/bin/env bash", "# NEXUSWAVE-UPDATER. Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.", "set -euo pipefail",
+              'cd "$(dirname "${BASH_SOURCE[0]}")"', "[ -d .venv ] || python3 -m venv .venv", "source .venv/bin/activate"]
+        bat = ["@echo off", "REM NEXUSWAVE-UPDATER. Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.", 'cd /d "%~dp0"',
+               "if not exist .venv\\Scripts\\python.exe py -3 -m venv .venv", "if errorlevel 1 exit /b 1"]
+        for module, arguments in lines:
+            sh.append(f"python -m {module} {arguments}".rstrip())
+            bat += [f".venv\\Scripts\\python.exe -m {module} {arguments}".rstrip(), "if errorlevel 1 exit /b 1"]
+        files[f"{script}.sh"] = "\n".join(sh) + "\n"
+        files[f"{script}.bat"] = "\n".join(bat) + "\n"
+    files["run.sh"] = ("#!/usr/bin/env bash\n# NEXUSWAVE-UPDATER. Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.\n"
+                       'cd "$(dirname "${BASH_SOURCE[0]}")"\nPY=python3\n[ -x .venv/bin/python ] && PY=.venv/bin/python\n'
+                       'PYTHONPATH="$PWD/src" exec "$PY" -m nexuswave_updater.main "$@"\n')
+    files["run.bat"] = ("@echo off\nREM NEXUSWAVE-UPDATER. Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.\n"
+                        'cd /d "%~dp0"\nif "%~1"=="" (\n  wscript.exe //B "%~dp0run-gui.vbs"\n  exit /b\n)\nset "PYTHONPATH=%~dp0src"\nif exist .venv\\Scripts\\python.exe (\n  .venv\\Scripts\\python.exe -m nexuswave_updater.main %*\n'
+                        ") else (\n  py -3 -m nexuswave_updater.main %*\n)\n")
+    return files
+
 
 def shared_files(repo: Path) -> dict[str, str]:
     manifest = json.loads((repo / "nexuswave.project.json").read_text(encoding="utf-8"))
@@ -132,6 +200,8 @@ def shared_files(repo: Path) -> dict[str, str]:
             f"REM {name}. Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.\n"
             f'py -3 "%~dp0tools\\nexuswave_project_tool.py" {command} "%~dp0."\n'
             "exit /b %ERRORLEVEL%\n")
+    if name == UPDATER:
+        files.update(updater_files(CHECKOUT, SETUP_PYTHON))
     return files
 
 
