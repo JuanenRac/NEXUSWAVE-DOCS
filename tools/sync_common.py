@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """NEXUSWAVE - writes into every repository the files they all share.
 
-Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 
     python tools/sync_common.py            write the shared files in every sibling NEXUSWAVE-* repository
     python tools/sync_common.py --check    only say which differ
@@ -154,19 +154,19 @@ jobs:
     steps = {"build": [("pip", 'install -e ".[dev,gui]"')], "test": [("pytest", "tests -q")],
              "build-test": [("pip", 'install -e ".[dev,gui]"'), ("ruff", "check src tests"), ("mypy", ""), ("pytest", "tests -q")]}
     for script, lines in steps.items():
-        sh = ["#!/usr/bin/env bash", "# NEXUSWAVE-UPDATER. Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.", "set -euo pipefail",
+        sh = ["#!/usr/bin/env bash", "# NEXUSWAVE-UPDATER. Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.", "set -euo pipefail",
               'cd "$(dirname "${BASH_SOURCE[0]}")"', "[ -d .venv ] || python3 -m venv .venv", "source .venv/bin/activate"]
-        bat = ["@echo off", "REM NEXUSWAVE-UPDATER. Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.", 'cd /d "%~dp0"',
+        bat = ["@echo off", "REM NEXUSWAVE-UPDATER. Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.", 'cd /d "%~dp0"',
                "if not exist .venv\\Scripts\\python.exe py -3 -m venv .venv", "if errorlevel 1 exit /b 1"]
         for module, arguments in lines:
             sh.append(f"python -m {module} {arguments}".rstrip())
             bat += [f".venv\\Scripts\\python.exe -m {module} {arguments}".rstrip(), "if errorlevel 1 exit /b 1"]
         files[f"{script}.sh"] = "\n".join(sh) + "\n"
         files[f"{script}.bat"] = "\n".join(bat) + "\n"
-    files["run.sh"] = ("#!/usr/bin/env bash\n# NEXUSWAVE-UPDATER. Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.\n"
+    files["run.sh"] = ("#!/usr/bin/env bash\n# NEXUSWAVE-UPDATER. Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.\n"
                        'cd "$(dirname "${BASH_SOURCE[0]}")"\nPY=python3\n[ -x .venv/bin/python ] && PY=.venv/bin/python\n'
                        'PYTHONPATH="$PWD/src" exec "$PY" -m nexuswave_updater.main "$@"\n')
-    files["run.bat"] = ("@echo off\nREM NEXUSWAVE-UPDATER. Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.\n"
+    files["run.bat"] = ("@echo off\nREM NEXUSWAVE-UPDATER. Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.\n"
                         'cd /d "%~dp0"\nif "%~1"=="" (\n  wscript.exe //B "%~dp0run-gui.vbs"\n  exit /b\n)\nset "PYTHONPATH=%~dp0src"\nif exist .venv\\Scripts\\python.exe (\n  .venv\\Scripts\\python.exe -m nexuswave_updater.main %*\n'
                         ") else (\n  py -3 -m nexuswave_updater.main %*\n)\n")
     return files
@@ -192,12 +192,12 @@ def shared_files(repo: Path) -> dict[str, str]:
     for command in ("build", "test", "build-test", "run"):
         files[f"{command}.sh"] = (
             "#!/usr/bin/env bash\n"
-            f"# {name}. Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.\n"
+            f"# {name}. Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.\n"
             'here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"\n'
             f'exec python3 "$here/tools/nexuswave_project_tool.py" {command} "$here"\n')
         files[f"{command}.bat"] = (
             "@echo off\n"
-            f"REM {name}. Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.\n"
+            f"REM {name}. Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.\n"
             f'py -3 "%~dp0tools\\nexuswave_project_tool.py" {command} "%~dp0."\n'
             "exit /b %ERRORLEVEL%\n")
     if name == UPDATER:

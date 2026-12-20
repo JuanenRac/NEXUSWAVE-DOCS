@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """NEXUSWAVE - builds the banners and icons of every repository from the logo in brand/.
 
-Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 
 The banners reuse the parts of the logo as they are: the DT monogram (nx-mark), the lettering (nx-wordmark) and
 the waves (nx-waves). The ecosystem banner is the logo itself.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """NEXUSWAVE - writes the eight READMEs of every repository from the texts in readme_src.
 
-Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 
     python tools/make_readmes.py                 write the READMEs of every sibling repository
     python tools/make_readmes.py --repo SERVER   only one
@@ -22,11 +22,18 @@ TEXT = {**text_a.TEXT, **text_b.TEXT, **text_c.TEXT}
 GITHUB = "https://github.com/JuanenRac/"
 
 
-def related(key: str) -> list[str]:
-    """Repositories of the same family, plus the contract and documentation ones."""
-    family = meta.REPOS[key]["family"]
-    keys = [k for k, r in meta.REPOS.items() if r["family"] == family and k != key]
-    return keys + [k for k in ("DOCS", "CORE", "API") if k != key and k not in keys]
+AUTHOR_HEAD = """<!-- =============================================================================
+{name}
+Copyright (C) JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+{license} - see LICENSE
+============================================================================= -->
+
+"""
+
+
+FAMILY_INTRO = {'': '**NEXUSWAVE** is made of independent repositories. Each one has its own version, its own tests and its own README; this is the whole family:', '_spa': '**NEXUSWAVE** está formado por repositorios independientes. Cada uno tiene su versión, sus pruebas y su README; esta es la familia completa:', '_deu': '**NEXUSWAVE** besteht aus unabhängigen Repositorys. Jedes hat seine eigene Version, eigene Tests und ein eigenes README; das ist die ganze Familie:', '_fra': '**NEXUSWAVE** est composé de dépôts indépendants. Chacun a sa version, ses tests et son README ; voici toute la famille :', '_ita': "**NEXUSWAVE** è formato da repository indipendenti. Ognuno ha la sua versione, i suoi test e il suo README; questa è l'intera famiglia:", '_jpn': '**NEXUSWAVE** は独立したリポジトリで構成されています。それぞれに固有のバージョン、テスト、README があります。全体は次のとおりです。', '_zho': '**NEXUSWAVE** 由相互独立的仓库组成。每个仓库有自己的版本、测试和 README，完整列表如下：', '_por': '**NEXUSWAVE** é composto por repositórios independentes. Cada um tem a sua versão, os seus testes e o seu README; esta é a família completa:'}
+THIS_REPO = {'': 'this repository', '_spa': 'este repositorio', '_deu': 'dieses Repository', '_fra': 'ce dépôt', '_ita': 'questo repository', '_jpn': 'このリポジトリ', '_zho': '本仓库', '_por': 'este repositório'}
+AUTHOR = {"": "Author", "_spa": "Autor", "_deu": "Autor", "_fra": "Auteur", "_ita": "Autore", "_jpn": "作者", "_zho": "作者", "_por": "Autor"}
 
 
 def render(key: str, index: int) -> str:
@@ -48,7 +55,10 @@ def render(key: str, index: int) -> str:
     extra = f"\n\n{common.BRAND_NOTE[index]}\n\n<p align=\"center\">\n  <img src=\"images/NEXUSWAVE_ECOSYSTEM.svg\" alt=\"NEXUSWAVE\" width=\"100%\">\n</p>" if key == "DOCS" else ""
     scope = "\n".join(f"- {point}" for point in points)
     rules = "\n".join(f"- {rule}" for rule in common.RULES[index])
-    others = " · ".join(f"[{meta.name_of(k)}]({GITHUB}{meta.name_of(k)})" for k in related(key))
+    family = "\n".join(
+        (f"* **{meta.name_of(k)}** ({THIS_REPO[suffix]})" if k == key else f"* **[{meta.name_of(k)}]({GITHUB}{meta.name_of(k)})**")
+        + f" - {TEXT[k][index][0]}" for k in meta.REPOS)
+    others = FAMILY_INTRO[suffix] + "\n\n" + family
     modules = ", ".join(data["modules"])
     honesty = common.HONESTY_BY_REPO.get(key, common.HONESTY)[index]
     commands = ("python -m pip install -e \".[dev]\"\npython -m pytest tests -q\npython -m nexuswave_updater --cli status" if updater
@@ -124,6 +134,10 @@ python tools/nexuswave_ci_validate.py
 
 {others}
 
+## 👤 {AUTHOR[suffix]}
+
+**JuanenRac (Electro Hobby 3D)** · electrohobby3d@gmail.com
+
 ## {title("license")}
 
 {common.LICENSE_TEXT[index].format(license=license_name)}
@@ -142,7 +156,8 @@ def main(argv: list[str]) -> int:
             continue
         for index, suffix in enumerate(common.SUFFIXES):
             path = folder / f"README{suffix}.md"
-            data = render(key, index).encode("utf-8")
+            head = AUTHOR_HEAD.format(name=meta.name_of(key), license="CERN-OHL-S-2.0" if key == "HARDWARE" else "GPL-3.0-or-later")
+            data = (head + render(key, index)).encode("utf-8")
             current = path.read_bytes() if path.is_file() else b""
             if current.replace(b"\r\n", b"\n") == data:
                 continue
