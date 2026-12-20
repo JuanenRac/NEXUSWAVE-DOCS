@@ -38,25 +38,55 @@ def parts() -> dict[str, str]:
     return found
 
 
+BLACK, SURFACE, LINE, SILVER, LIGHT, WHITE = "#020817", "#0A1A38", "#4C6386", "#94A3B8", "#E2E8F0", "#FFFFFF"
+BLUE, BLUE_BRIGHT, BLUE_DEEP = "#0284C7", "#38BDF8", "#1D4ED8"
+SANS = "'Montserrat','Segoe UI',Roboto,Arial,sans-serif"
+BANNER_DEFS = f"""<defs>
+  <linearGradient id="nxb-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{SURFACE}"/><stop offset="0.55" stop-color="{BLACK}"/><stop offset="1" stop-color="{BLACK}"/></linearGradient>
+  <radialGradient id="nxb-glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="{BLUE}" stop-opacity="0.45"/><stop offset="1" stop-color="{BLUE}" stop-opacity="0"/></radialGradient>
+  <linearGradient id="nxb-silver" x1="0" y1="0" x2="0.2" y2="1"><stop offset="0" stop-color="{WHITE}"/><stop offset="0.35" stop-color="#EBEFF3"/><stop offset="0.65" stop-color="#B2BAC2"/><stop offset="0.85" stop-color="#F5F7F9"/><stop offset="1" stop-color="#8F98A3"/></linearGradient>
+  <linearGradient id="nxb-line" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{BLUE_DEEP}" stop-opacity="0.15"/><stop offset="0.5" stop-color="{BLUE_BRIGHT}"/><stop offset="1" stop-color="{BLUE_DEEP}" stop-opacity="0.15"/></linearGradient>
+  <pattern id="nxb-dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="1" fill="{BLUE}" fill-opacity="0.16"/></pattern>
+</defs>"""
+
+
 def banner(key: str, logo: dict[str, str]) -> str:
-    name = meta.name_of(key)
-    subtitle = key.replace("-", " ")
-    tagline = TEXT[key][0][0]
-    size = 46 if len(subtitle) <= 18 else 38
-    return f"""<svg xmlns="{SVG_NS}" viewBox="0 0 1280 480" width="1280" height="480" role="img">
+    name, data = meta.name_of(key), meta.REPOS[key]
+    label = f"NEXUSWAVE \u00b7 {key.replace('-', ' ')}"
+    size = min(52, int((766 / len(name) - 3) / 0.7))
+    pills, x = [], 0
+    for index, item in enumerate(data["technologies"][:4]):
+        word = item.upper()
+        width = int(len(word) * 6.8) + 36
+        colour = BLUE_BRIGHT if index % 2 == 0 else LIGHT
+        pills.append(f'<rect x="{x}" y="0" width="{width}" height="22" rx="11" fill="{SURFACE}" stroke="{LINE}"/>'
+                     f'<circle cx="{x + 12}" cy="11" r="4" fill="{colour}"/>'
+                     f'<text x="{x + 23}" y="15" font-family="{SANS}" font-weight="600" font-size="10" fill="{LIGHT}">{escape(word)}</text>')
+        x += width + 10
+    step = 200
+    wave = "M0 270" + "".join(f" q {step / 4:g} -9 {step / 2:g} 0 t {step / 2:g} 0" for _ in range(6))
+    return f"""<svg xmlns="{SVG_NS}" viewBox="0 0 1200 300" width="100%" height="100%" role="img">
 <title>{name}</title>
-<desc>{escape(tagline)}</desc>
+<desc>{escape(TEXT[key][0][0])}</desc>
 {logo["defs"]}
-<rect width="1280" height="480" fill="url(#bgRadial)"/>
-<g transform="translate(0,-215)" opacity="0.8">{logo["nx-waves"]}</g>
-<g transform="translate(250.2,9.3) scale(0.58)">{logo["nx-mark"]}</g>
-<g transform="translate(154.8,-86) scale(0.78)">{logo["nx-wordmark"]}</g>
-<rect x="240" y="299" width="280" height="2" fill="url(#subLineLeft)"/>
-<rect x="760" y="299" width="280" height="2" fill="url(#subLineRight)"/>
-<circle cx="640" cy="300" r="4" fill="#38BDF8"/>
-<text x="640" y="358" text-anchor="middle" font-family="{FONT}" font-weight="700" font-size="{size}" letter-spacing="8" fill="#E2E8F0">{subtitle}</text>
-<text x="640" y="402" text-anchor="middle" font-family="{FONT}" font-weight="500" font-size="22" fill="#BAE6FD">{escape(tagline)}</text>
-<text x="640" y="450" text-anchor="middle" font-family="{FONT}" font-weight="500" font-size="16" letter-spacing="6" fill="#94A3B8">ANALOG FM BROADCAST ECOSYSTEM</text>
+{BANNER_DEFS}
+<rect width="1200" height="300" fill="url(#nxb-bg)"/>
+<rect width="1200" height="300" fill="url(#nxb-dots)"/>
+<ellipse cx="190" cy="150" rx="200" ry="135" fill="url(#nxb-glow)"/>
+<rect x="10" y="10" width="1180" height="280" rx="6" fill="none" stroke="{LINE}" stroke-opacity="0.7"/>
+<path d="M10 36V10H36 M1164 10H1190V36 M10 264V290H36 M1164 290H1190V264" fill="none" stroke="{BLUE_BRIGHT}" stroke-width="3"/>
+<path d="{wave}" fill="none" stroke="url(#nxb-line)" stroke-width="1.6" stroke-dasharray="120 14"><animate attributeName="stroke-dashoffset" values="268;0" dur="6s" repeatCount="indefinite"/></path>
+<g transform="translate(-146,60) scale(0.489)">{logo["nx-mark"]}</g>
+<line x1="366" y1="56" x2="366" y2="244" stroke="{BLUE}" stroke-width="2" opacity="0.85"/>
+<g transform="translate(394 0)">
+  <rect x="0" y="62" width="{int(len(label) * 9.9) + 28}" height="24" rx="4" fill="{BLUE}" fill-opacity="0.18" stroke="{BLUE}"/>
+  <text x="12" y="78" font-family="{SANS}" font-weight="700" font-size="11" fill="{WHITE}" letter-spacing="2.4">{escape(label)}</text>
+  <text x="0" y="146" font-family="{SANS}" font-weight="800" font-size="{size}" fill="url(#nxb-silver)" letter-spacing="3">{name}</text>
+  <text x="0" y="182" font-family="{SANS}" font-weight="700" font-size="20" fill="{BLUE_BRIGHT}" letter-spacing="4">{escape(data["family"].upper())}</text>
+  <text x="0" y="210" font-family="{SANS}" font-weight="500" font-size="12" fill="{SILVER}" letter-spacing="1.5">{escape("  /  ".join(t.upper() for t in data["technologies"]))}</text>
+  <g transform="translate(0 226)">{"".join(pills)}</g>
+</g>
+<g transform="translate(1030 30)"><rect x="0" y="0" width="140" height="24" rx="12" fill="{BLACK}" stroke="{LINE}"/><circle cx="16" cy="12" r="4" fill="{BLUE_BRIGHT}"><animate attributeName="opacity" values="0.3;1;0.3" dur="1.6s" repeatCount="indefinite"/></circle><text x="29" y="16" font-family="monospace" font-weight="700" font-size="11" fill="{LIGHT}">SCAFFOLDING</text></g>
 </svg>
 """
 
