@@ -2,7 +2,8 @@
 
 ## [Unreleased]
 
-- The README generator states what NEXUSWAVE-AUDIO-DSP now does: sources at 44.1 and 48 kHz, and PS and RadioText with the whole basic RDS character set.
+- The README generator states what NEXUSWAVE-AUDIO-DSP now does: sources at 44.1, 48, 88.2 and 96 kHz, PS and RadioText with the whole basic RDS character set, and RDS sent only once a programme identification is set.
+- The decisions list the supported source rates and that a programme identification is enough to start RDS, even with an empty programme name.
 - The README generator describes NEXUSWAVE-AUDIO-DSP as what it is now, a first generation prototype measured only in simulation, instead of a skeleton.
 
 ### Added
