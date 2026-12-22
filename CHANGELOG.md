@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- The README sources of NEXUSWAVE-SDK and NEXUSWAVE-STUDIO say, in the eight languages, how each works with a server that asks for a read token.
+
 - The figure generator takes `--repo` and `--check`, and the repository structure figures list only what git would publish, so local caches no longer get into them.
 
 ## [0.0.2] - First release
