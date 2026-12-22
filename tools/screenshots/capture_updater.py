@@ -60,6 +60,8 @@ settle(3)
 end = time.time() + 180
 while bridge.busy and time.time() < end:
     settle(1)
+# On Linux the list starts filtered to the server category while the box says "All": ask for all.
+bridge.setDeploy("all")
 bridge.selectProject("NEXUSWAVE-STUDIO")
 picture("updater-window.png")
 evaluate("aboutDialog.open()")

@@ -21,10 +21,16 @@ sleep 30
 "$adb" install -r "$apk"
 package=es.electrohobby3d.nexuswave
 activity=$("$adb" shell cmd package resolve-activity --brief "$package" | tail -n 1 | tr -d '\r')
-"$adb" shell am start -W -n "$activity"
-sleep 15
-# A dialog of the system over the app would not be a picture of the app: fail instead.
-"$adb" shell dumpsys window | grep -m1 mCurrentFocus | grep -q "$package"
+# A dialog of the system over the app would not be a picture of the app: try again, and fail rather than photograph it.
+for attempt in 1 2 3 4; do
+  "$adb" shell am start -W -n "$activity"
+  sleep 20
+  focus=$("$adb" shell dumpsys window | grep mCurrentFocus || true)
+  case "$focus" in *"$package"*) break ;; esac
+  echo "attempt $attempt: the app is not in front: $focus"
+  [ "$attempt" != 4 ] || exit 1
+  "$adb" shell input keyevent KEYCODE_BACK
+done
 mkdir -p "$(dirname "$output")"
 "$adb" exec-out screencap -p > "$output"
 test -s "$output"
