@@ -29,6 +29,8 @@ STATUS_BY_REPO = {**common.STATUS_BY_REPO, **{key: today.partial_status_rows(com
 _PIECES = ("DOCS", "FIRMWARE", "HMI-LOCAL", "NETWORK", "NODE-AUDIO-PROCESSOR", "NODE-MONITOR", "NODE-RDS", "NODE-TRANSMITTER-CONTROL", "TEST")
 HONESTY_BY_REPO.update({key: today.PIECES_HONESTY for key in _PIECES})
 STATUS_BY_REPO.update({key: today.pieces_status_rows(common.STATUS_ROWS) for key in _PIECES})
+HONESTY_BY_REPO.update({key: today.SERVICE_HONESTY for key in ("SERVER", "STUDIO")})
+STATUS_BY_REPO.update({key: today.service_status_rows(common.STATUS_ROWS) for key in ("SERVER", "STUDIO")})
 
 
 AUTHOR_HEAD = """<!-- =============================================================================
