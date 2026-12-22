@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- The README generator states what the audio chain work added to NEXUSWAVE-AUDIO-DSP (chain status model), NEXUSWAVE-NODE-IP-MPX (RTP audio input, buffer, chain status publisher), NEXUSWAVE-API (chain route and MQTT topic), NEXUSWAVE-SERVER (chain route and subscriber), NEXUSWAVE-STUDIO (chain view) and NEXUSWAVE-SDK (chain client), in the eight languages, with a state line and state rows that say the work is partial and tried only in simulation.
+- The decisions list the audio over IP format and where the audio chain status is published, served and read.
 - The README generator states that NEXUSWAVE-AUDIO-DSP has an optional peak limiter for the composite, off by default, in the status row and the feature list, in the eight languages.
 - The README generator states what NEXUSWAVE-AUDIO-DSP now does: sources at 44.1, 48, 88.2 and 96 kHz, PS and RadioText with the whole basic RDS character set, and RDS sent only once a programme identification is set.
 - The decisions list the supported source rates and that a programme identification is enough to start RDS, even with an empty programme name.

@@ -16,10 +16,15 @@ from pathlib import Path
 DOCS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(DOCS / "tools"))
 
-from readme_src import common, meta, text_a, text_b, text_c  # noqa: E402
+from readme_src import common, meta, text_a, text_b, text_c, today  # noqa: E402
 
 TEXT = {**text_a.TEXT, **text_b.TEXT, **text_c.TEXT}
 GITHUB = "https://github.com/JuanenRac/"
+
+# Repositories that are beyond the skeleton without being finished: a state line and rows that say so.
+_PARTIAL = ("NODE-IP-MPX", "API", "SERVER", "STUDIO", "SDK")
+HONESTY_BY_REPO = {**common.HONESTY_BY_REPO, **{key: today.PARTIAL_HONESTY for key in _PARTIAL}}
+STATUS_BY_REPO = {**common.STATUS_BY_REPO, **{key: today.partial_status_rows(common.STATUS_ROWS) for key in _PARTIAL}}
 
 
 AUTHOR_HEAD = """<!-- =============================================================================
@@ -50,9 +55,10 @@ def render(key: str, index: int) -> str:
     badges = "\n".join(
         f'  <img src="https://img.shields.io/badge/{label}-{value.replace("-", "--").replace(" ", "%20")}-{colour}.svg" alt="{label}">'
         for label, value, colour in (("License", license_name, "0284c7"), ("Version", meta.VERSION, "1d4ed8"), ("Maturity", "scaffolding", "94a3b8")))
-    status = "\n".join(f"| {areas[index]} | {light} | {meaning[index]} |" for light, areas, meaning in common.STATUS_BY_REPO.get(key, common.STATUS_ROWS))
+    status = "\n".join(f"| {areas[index]} | {light} | {meaning[index]} |" for light, areas, meaning in STATUS_BY_REPO.get(key, common.STATUS_ROWS))
     head = common.STATUS_HEAD[index]
     extra = f"\n\n{common.BRAND_NOTE[index]}\n\n<p align=\"center\">\n  <img src=\"images/NEXUSWAVE_ECOSYSTEM.svg\" alt=\"NEXUSWAVE\" width=\"100%\">\n</p>" if key == "DOCS" else ""
+    today_text = f" {today.EXTRA_TODAY[key][index]}" if key in today.EXTRA_TODAY else ""
     scope = "\n".join(f"- {point}" for point in points)
     rules = "\n".join(f"- {rule}" for rule in common.RULES[index])
     family = "\n".join(
@@ -60,7 +66,7 @@ def render(key: str, index: int) -> str:
         + f" - {TEXT[k][index][0]}" for k in meta.REPOS)
     others = FAMILY_INTRO[suffix] + "\n\n" + family
     modules = ", ".join(data["modules"])
-    honesty = common.HONESTY_BY_REPO.get(key, common.HONESTY)[index]
+    honesty = HONESTY_BY_REPO.get(key, common.HONESTY)[index]
     commands = ("python -m pip install -e \".[dev]\"\npython -m pytest tests -q\npython -m nexuswave_updater --cli status" if updater
                 else "python tools/nexuswave_project_tool.py build-test .")
     return f"""<p align="center">
@@ -87,7 +93,7 @@ def render(key: str, index: int) -> str:
 
 {common.PLATFORM[index]}
 
-{overview}{extra}
+{overview}{today_text}{extra}
 
 ## {title("status")}
 
