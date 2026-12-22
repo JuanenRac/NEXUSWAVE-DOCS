@@ -121,14 +121,14 @@ BRAND_NOTE = [
 UPDATER_SCOPE = ["What it does", "Qué hace", "Was es tut", "Ce qu'il fait", "Cosa fa", "できること", "功能", "O que faz"]
 
 UPDATER_HONESTY = [
-    "**Where it stands:** version 0.0.1. The update engine, the command line and the windows are tried only with automated tests. The public release key is pinned; no repository of the family has a release yet. Nothing has been tried on real hardware.",
-    "**Dónde está:** versión 0.0.1. El motor de actualización, la línea de comandos y las ventanas solo se han probado con pruebas automáticas. La clave pública de releases está fijada; ningún repositorio de la familia tiene todavía releases. Nada se ha probado en hardware real.",
-    "**Stand:** Version 0.0.1. Update-Engine, Kommandozeile und Fenster sind nur mit automatischen Tests erprobt. Der öffentliche Release-Schlüssel ist festgelegt; noch hat kein Repository der Familie ein Release. Nichts wurde auf echter Hardware erprobt.",
-    "**Où en est le projet :** version 0.0.1. Le moteur de mise à jour, la ligne de commande et les fenêtres n'ont été essayés qu'avec des tests automatiques. La clé publique de release est épinglée ; aucun dépôt de la famille n'a encore de release. Rien n'a été essayé sur du matériel réel.",
-    "**A che punto è:** versione 0.0.1. Il motore di aggiornamento, la riga di comando e le finestre sono provati solo con test automatici. La chiave pubblica di release è fissata; nessun repository della famiglia ha ancora una release. Nulla è stato provato su hardware reale.",
-    "**現状:** バージョン0.0.1。更新エンジン、コマンドライン、ウィンドウは自動テストでのみ試しています。リリース用の公開鍵は固定済みですが、ファミリーのどのリポジトリにもまだリリースはありません。実機では何も試していません。",
-    "**现状：** 0.0.1 版本。更新引擎、命令行和窗口仅通过自动化测试验证。发布公钥已固定；本系列任何仓库还没有发布版本。尚未在真实硬件上做任何试验。",
-    "**Ponto da situação:** versão 0.0.1. O motor de atualização, a linha de comandos e as janelas só foram experimentados com testes automáticos. A chave pública de releases está fixada; nenhum repositório da família tem ainda releases. Nada foi experimentado em hardware real.",
+    "**Where it stands:** version 0.0.1. The update engine, the command line and the windows are tried only with automated tests. The public release key is pinned: the release channel installs only releases signed with it, and no installation from one has been tried. Nothing has been tried on real hardware.",
+    "**Dónde está:** versión 0.0.1. El motor de actualización, la línea de comandos y las ventanas solo se han probado con pruebas automáticas. La clave pública de releases está fijada: el canal de releases solo instala las firmadas con ella, y no se ha probado a instalar ninguna. Nada se ha probado en hardware real.",
+    "**Stand:** Version 0.0.1. Update-Engine, Kommandozeile und Fenster sind nur mit automatischen Tests erprobt. Der öffentliche Release-Schlüssel ist festgelegt: Der Release-Kanal installiert nur damit signierte Releases, und noch keine Installation daraus wurde erprobt. Nichts wurde auf echter Hardware erprobt.",
+    "**Où en est le projet :** version 0.0.1. Le moteur de mise à jour, la ligne de commande et les fenêtres n'ont été essayés qu'avec des tests automatiques. La clé publique de release est épinglée : le canal des releases n'installe que celles signées avec elle, et aucune installation n'a été essayée. Rien n'a été essayé sur du matériel réel.",
+    "**A che punto è:** versione 0.0.1. Il motore di aggiornamento, la riga di comando e le finestre sono provati solo con test automatici. La chiave pubblica di release è fissata: il canale delle release installa solo quelle firmate con essa, e nessuna installazione è stata provata. Nulla è stato provato su hardware reale.",
+    "**現状:** バージョン0.0.1。更新エンジン、コマンドライン、ウィンドウは自動テストでのみ試しています。リリース用の公開鍵は固定済みで、リリースチャネルはその鍵で署名されたリリースのみをインストールします。実際のインストールはまだ試していません。実機では何も試していません。",
+    "**现状：** 0.0.1 版本。更新引擎、命令行和窗口仅通过自动化测试验证。发布公钥已固定：发布通道只安装用它签名的发布版本，且尚未试过任何实际安装。尚未在真实硬件上做任何试验。",
+    "**Ponto da situação:** versão 0.0.1. O motor de atualização, a linha de comandos e as janelas só foram experimentados com testes automáticos. A chave pública de releases está fixada: o canal de releases só instala as assinadas com ela, e nenhuma instalação foi experimentada. Nada foi experimentado em hardware real.",
 ]
 
 _WRITTEN = ["Written; tried only with automated tests.", "Escrito; solo probado con pruebas automáticas.", "Geschrieben; nur mit automatischen Tests erprobt.",

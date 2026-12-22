@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- The README generator writes the version of each repository, read from its manifest, instead of one number for the whole family; the compatibility and security pages no longer say that every repository is at 0.0.1 or that no release key is configured.
 - The generator of the READMEs says that the updater ships the public release key of the family, in the eight languages.
 
 - The README generator states the first pieces that FIRMWARE, HMI-LOCAL, NETWORK, NODE-AUDIO-PROCESSOR, NODE-MONITOR, NODE-RDS, NODE-TRANSMITTER-CONTROL, TEST and UPDATER already have, in the eight languages, and no longer says that the server uses MONITORING or that the audio processor uses AUDIO-DSP; the architecture, security, threat, interface and capability documents say what is only planned. The repository structure figures name the configuration folders.
