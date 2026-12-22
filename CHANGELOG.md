@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- The figure generator takes `--repo` and `--check`, and the repository structure figures list only what git would publish, so local caches no longer get into them.
+
 ## [0.0.2] - First release
 
 - The README generator writes the version of each repository, read from its manifest, instead of one number for the whole family; the compatibility and security pages no longer say that every repository is at 0.0.1 or that no release key is configured.

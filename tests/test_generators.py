@@ -3,7 +3,9 @@
 Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 """
 import json
+import subprocess
 import sys
+import tempfile
 import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -46,6 +48,17 @@ class GeneratorTest(unittest.TestCase):
             data = {"repository": meta.name_of(key), **{n: meta.REPOS[key][n] for n in ("inputs", "modules", "outputs")}}
             ET.fromstring(make_figures.architecture(data))
         ET.fromstring(make_brand.icon(logo))
+
+    def test_structure_figure_lists_what_git_would_publish(self):
+        with tempfile.TemporaryDirectory() as base:
+            folder = Path(base)
+            for name in ("src", "examples", "cache"):
+                (folder / name).mkdir()
+                (folder / name / "file.txt").write_text("x", encoding="utf-8")
+            (folder / ".gitignore").write_text("cache/\n", encoding="utf-8")
+            self.assertIn("cache/", [row[0] for row in make_figures.entries(folder)])  # not a repository: everything
+            subprocess.run(["git", "init", "-q", str(folder)], check=True)
+            self.assertEqual([row[0] for row in make_figures.entries(folder)], ["examples/", "src/"])
 
     def test_architecture_data_of_this_repository(self):
         data = json.loads((ROOT / "docs" / "architecture.json").read_text(encoding="utf-8"))
