@@ -9,6 +9,7 @@ Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -172,6 +173,57 @@ jobs:
     return files
 
 
+# repositories with tests that run against a built NEXUSWAVE-SERVER (and its current main, never a fixed commit): what they run
+SERVER_TESTS = {
+    "NEXUSWAVE-SDK": ["npm ci", "python -m unittest discover -s tests -v", "npm test"],
+    "NEXUSWAVE-TEST": ['python -m unittest discover -s tests -p "test_server*.py" -v'],
+}
+
+
+def server_job(name: str, checkout: str, setup_python: str, setup_node: str) -> str:
+    run = "".join(f"          {line}\n" for line in SERVER_TESTS[name])
+    return f"""
+  server:
+    name: Against the current NEXUSWAVE-SERVER
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: {checkout}
+        with:
+          persist-credentials: false
+
+      - name: Check out NEXUSWAVE-SERVER
+        uses: {checkout}
+        with:
+          repository: JuanenRac/NEXUSWAVE-SERVER
+          ref: main
+          path: nexuswave-server
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: {setup_python}
+        with:
+          python-version: "3.11"
+
+      - name: Set up Node.js
+        uses: {setup_node}
+        with:
+          node-version: "22"
+
+      - name: Build the server
+        working-directory: nexuswave-server
+        run: |
+          npm ci
+          npm run build
+
+      - name: Test against it
+        env:
+          NEXUSWAVE_SERVER_DIR: ${{{{ github.workspace }}}}/nexuswave-server
+        run: |
+{run}"""
+
+
 def shared_files(repo: Path) -> dict[str, str]:
     manifest = json.loads((repo / "nexuswave.project.json").read_text(encoding="utf-8"))
     name = manifest["name"]
@@ -182,6 +234,10 @@ def shared_files(repo: Path) -> dict[str, str]:
             if relative.startswith("dot_"):
                 relative = "." + relative[4:]
             files[relative] = source.read_text(encoding="utf-8").replace("@NAME@", name)
+    if name in SERVER_TESTS:
+        ci = files[".github/workflows/ci.yml"]
+        uses = {action: re.search(rf"uses: ({action}@.+)", ci).group(1) for action in ("actions/checkout", "actions/setup-python", "actions/setup-node")}
+        files[".github/workflows/ci.yml"] = ci + server_job(name, *uses.values())
     license_name = "LICENSE_CERN" if name == "NEXUSWAVE-HARDWARE" else "LICENSE_GPL"
     files["LICENSE"] = (TEMPLATES / license_name).read_text(encoding="utf-8")
     files[".github/workflows/codeql.yml"] = codeql(repo)
