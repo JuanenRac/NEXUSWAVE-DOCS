@@ -54,8 +54,8 @@ def picture(name: str) -> None:
 
 
 window.setProperty("visibility", 2)  # a normal window, not maximized
-window.setWidth(1400)
-window.setHeight(900)
+window.setWidth(1920)
+window.setHeight(1080)
 settle(3)
 end = time.time() + 180
 while bridge.busy and time.time() < end:
