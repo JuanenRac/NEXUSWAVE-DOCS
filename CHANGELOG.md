@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Screenshot entries for the NEXUSWAVE-HMI-LOCAL screens and for the accounts, second factor, updates and theme pictures of NEXUSWAVE-STUDIO, in eight languages.
 - The README sources of NEXUSWAVE-SERVER, NEXUSWAVE-STUDIO, NEXUSWAVE-API and NEXUSWAVE-ANDROID and the architecture, security, threat and decision documents say what is now in each: data kept across restarts, accounts with roles and an optional second factor, audit log, encrypted backup, read token, updates from GitHub releases or a signed package that are off by default, and colour themes. Nothing of it has been tried on real hardware.
 - The default port of NEXUSWAVE-SERVER is now 18190 (it was 18090, which another program of the same machine uses); the defaults and examples here follow.
 - The README sources of NEXUSWAVE-SDK and NEXUSWAVE-STUDIO say, in the eight languages, how each works with a server that asks for a read token.
