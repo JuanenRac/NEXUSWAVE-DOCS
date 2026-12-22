@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 """NEXUSWAVE - draws images/architecture.svg (from docs/architecture.json) and images/repository-structure.svg.
 
+--repo NAME draws one repository; --check writes nothing and fails when a figure is out of date.
+
 Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 """
 from __future__ import annotations
 
+import argparse
 import json
+import subprocess
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -75,11 +79,22 @@ def architecture(data: dict) -> str:
     return frame(1200, int(height), f"{data['repository']} architecture", "\n".join(body) + "\n")
 
 
+def tracked(folder: Path) -> set[str] | None:
+    """Top-level names that git would publish (local caches and ignored files are not), or None outside a repository."""
+    if not (folder / ".git").exists():
+        return None
+    listed = subprocess.run(["git", "-C", str(folder), "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
+                            capture_output=True, check=True, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    return {path.split("/")[0] for path in listed.stdout.decode("utf-8").split("\0") if path}
+
+
 def entries(folder: Path) -> list[tuple[str, str]]:
-    found = [p for p in folder.iterdir() if p.name not in HIDDEN and not p.name.endswith(".egg-info")]
+    names = tracked(folder)
+    found = [p for p in folder.iterdir()
+             if p.name not in HIDDEN and not p.name.endswith(".egg-info") and (names is None or p.name in names)]
     directories = sorted((p for p in found if p.is_dir()), key=lambda p: p.name.lower())
     rows = [(f"{p.name}/", ABOUT.get(p.name, "Project files")) for p in directories]
-    rows += [(name, ABOUT[name]) for name in ABOUT if (folder / name).is_file()]
+    rows += [(name, ABOUT[name]) for name in ABOUT if (folder / name).is_file() and (names is None or name in names)]
     return rows
 
 
@@ -98,21 +113,36 @@ def structure(folder: Path) -> str:
     return frame(1200, height, f"{folder.name} repository structure", "\n".join(body) + "\n")
 
 
-def main() -> int:
-    count = 0
-    for key in meta.REPOS:
+def figures(folder: Path, data: dict) -> dict[str, str]:
+    return {"architecture.svg": architecture(data), "repository-structure.svg": structure(folder)}
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--repo", help="name without the NEXUSWAVE- prefix")
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args(argv)
+    if args.repo and args.repo not in meta.REPOS:
+        parser.error(f"unknown repository: {args.repo}")
+    count = stale = 0
+    for key in ([args.repo] if args.repo else meta.REPOS):
         folder = DOCS.parent / meta.name_of(key)
         source = folder / "docs" / "architecture.json"
         if not source.is_file():
             continue
-        (folder / "images").mkdir(exist_ok=True)
-        for name, content in (("architecture.svg", architecture(json.loads(source.read_text(encoding="utf-8")))),
-                              ("repository-structure.svg", structure(folder))):
+        for name, content in figures(folder, json.loads(source.read_text(encoding="utf-8"))).items():
             ET.fromstring(content)
-            (folder / "images" / name).write_bytes(content.encode("utf-8"))
+            path = folder / "images" / name
+            if args.check:
+                if not path.is_file() or path.read_bytes().replace(b"\r\n", b"\n") != content.encode("utf-8"):
+                    print(f"STALE {folder.name}/images/{name}")
+                    stale += 1
+                continue
+            path.parent.mkdir(exist_ok=True)
+            path.write_bytes(content.encode("utf-8"))
         count += 1
-    print(f"figures of {count} repositories written")
-    return 0
+    print(f"figures of {count} repositories {'checked' if args.check else 'written'}")
+    return 1 if stale else 0
 
 
 if __name__ == "__main__":
