@@ -121,14 +121,14 @@ BRAND_NOTE = [
 UPDATER_SCOPE = ["What it does", "Qué hace", "Was es tut", "Ce qu'il fait", "Cosa fa", "できること", "功能", "O que faz"]
 
 UPDATER_HONESTY = [
-    "**Where it stands:** version 0.0.1. The update engine, the command line and the windows are tried only with automated tests. No repository of the family has a release and no release key is configured. Nothing has been tried on real hardware.",
-    "**Dónde está:** versión 0.0.1. El motor de actualización, la línea de comandos y las ventanas solo se han probado con pruebas automáticas. Ningún repositorio de la familia tiene releases y no hay clave de releases configurada. Nada se ha probado en hardware real.",
-    "**Stand:** Version 0.0.1. Update-Engine, Kommandozeile und Fenster sind nur mit automatischen Tests erprobt. Kein Repository der Familie hat ein Release und es ist kein Release-Schlüssel eingerichtet. Nichts wurde auf echter Hardware erprobt.",
-    "**Où en est le projet :** version 0.0.1. Le moteur de mise à jour, la ligne de commande et les fenêtres n'ont été essayés qu'avec des tests automatiques. Aucun dépôt de la famille n'a de release et aucune clé de release n'est configurée. Rien n'a été essayé sur du matériel réel.",
-    "**A che punto è:** versione 0.0.1. Il motore di aggiornamento, la riga di comando e le finestre sono provati solo con test automatici. Nessun repository della famiglia ha release e non è configurata alcuna chiave di release. Nulla è stato provato su hardware reale.",
-    "**現状:** バージョン0.0.1。更新エンジン、コマンドライン、ウィンドウは自動テストでのみ試しています。ファミリーのどのリポジトリにもリリースはなく、リリース鍵も未設定です。実機では何も試していません。",
-    "**现状：** 0.0.1 版本。更新引擎、命令行和窗口仅通过自动化测试验证。本系列任何仓库都没有发布版本，也未配置发布密钥。尚未在真实硬件上做任何试验。",
-    "**Ponto da situação:** versão 0.0.1. O motor de atualização, a linha de comandos e as janelas só foram experimentados com testes automáticos. Nenhum repositório da família tem releases e não há chave de releases configurada. Nada foi experimentado em hardware real.",
+    "**Where it stands:** version 0.0.1. The update engine, the command line and the windows are tried only with automated tests. The public release key is pinned; no repository of the family has a release yet. Nothing has been tried on real hardware.",
+    "**Dónde está:** versión 0.0.1. El motor de actualización, la línea de comandos y las ventanas solo se han probado con pruebas automáticas. La clave pública de releases está fijada; ningún repositorio de la familia tiene todavía releases. Nada se ha probado en hardware real.",
+    "**Stand:** Version 0.0.1. Update-Engine, Kommandozeile und Fenster sind nur mit automatischen Tests erprobt. Der öffentliche Release-Schlüssel ist festgelegt; noch hat kein Repository der Familie ein Release. Nichts wurde auf echter Hardware erprobt.",
+    "**Où en est le projet :** version 0.0.1. Le moteur de mise à jour, la ligne de commande et les fenêtres n'ont été essayés qu'avec des tests automatiques. La clé publique de release est épinglée ; aucun dépôt de la famille n'a encore de release. Rien n'a été essayé sur du matériel réel.",
+    "**A che punto è:** versione 0.0.1. Il motore di aggiornamento, la riga di comando e le finestre sono provati solo con test automatici. La chiave pubblica di release è fissata; nessun repository della famiglia ha ancora una release. Nulla è stato provato su hardware reale.",
+    "**現状:** バージョン0.0.1。更新エンジン、コマンドライン、ウィンドウは自動テストでのみ試しています。リリース用の公開鍵は固定済みですが、ファミリーのどのリポジトリにもまだリリースはありません。実機では何も試していません。",
+    "**现状：** 0.0.1 版本。更新引擎、命令行和窗口仅通过自动化测试验证。发布公钥已固定；本系列任何仓库还没有发布版本。尚未在真实硬件上做任何试验。",
+    "**Ponto da situação:** versão 0.0.1. O motor de atualização, a linha de comandos e as janelas só foram experimentados com testes automáticos. A chave pública de releases está fixada; nenhum repositório da família tem ainda releases. Nada foi experimentado em hardware real.",
 ]
 
 _WRITTEN = ["Written; tried only with automated tests.", "Escrito; solo probado con pruebas automáticas.", "Geschrieben; nur mit automatischen Tests erprobt.",

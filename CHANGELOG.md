@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- The generator of the READMEs says that the updater ships the public release key of the family, in the eight languages.
+
 - The README generator states the first pieces that FIRMWARE, HMI-LOCAL, NETWORK, NODE-AUDIO-PROCESSOR, NODE-MONITOR, NODE-RDS, NODE-TRANSMITTER-CONTROL, TEST and UPDATER already have, in the eight languages, and no longer says that the server uses MONITORING or that the audio processor uses AUDIO-DSP; the architecture, security, threat, interface and capability documents say what is only planned. The repository structure figures name the configuration folders.
 - A synchroniser for the firmware base, `tools/sync_firmware_base.py`, with `--check` and `--apply`: it copies the headers of NEXUSWAVE-FIRMWARE into `core/base` of every repository that carries a locked copy, with LF endings, and rewrites the lock (version and sha256), with tests.
 - The README generator states what the chain status work added to NEXUSWAVE-CORE (chain status contract and version compatibility), NEXUSWAVE-MONITORING (chain alarm rules and configuration file), NEXUSWAVE-UI (chain view component) and NEXUSWAVE-TOOLS (manifest check command), and that the NEXUSWAVE-STUDIO refresh interval and API errors are now configured and typed, in the eight languages, with the state line and state rows that say the work is partial and tried only in simulation.
