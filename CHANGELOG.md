@@ -2,14 +2,17 @@
 
 ## [Unreleased]
 
+### Changed
+
 - Screenshot entries for the NEXUSWAVE-HMI-LOCAL screens and for the accounts, second factor, updates and theme pictures of NEXUSWAVE-STUDIO, in eight languages.
+
+
+- `sync_common.py`: the CI of NEXUSWAVE-SDK and NEXUSWAVE-TEST has a job that tests them against the current `main` of NEXUSWAVE-SERVER.
 - The README sources of NEXUSWAVE-SERVER, NEXUSWAVE-STUDIO, NEXUSWAVE-API and NEXUSWAVE-ANDROID and the architecture, security, threat and decision documents say what is now in each: data kept across restarts, accounts with roles and an optional second factor, audit log, encrypted backup, read token, updates from GitHub releases or a signed package that are off by default, and colour themes. Nothing of it has been tried on real hardware.
 - The default port of NEXUSWAVE-SERVER is now 18190 (it was 18090, which another program of the same machine uses); the defaults and examples here follow.
 - The README sources of NEXUSWAVE-SDK and NEXUSWAVE-STUDIO say, in the eight languages, how each works with a server that asks for a read token.
 - Pictures of the running software for the rest of the family: the `Screenshots` workflow and the scripts in `tools/screenshots/` take them again (command line programs and pages in a headless browser, the updater window, the Android and watch apps on emulators), with their captions in `tools/readme_src/screenshots.py`.
-
 - The README generator can show pictures of the running software (`tools/readme_src/screenshots.py`), with a caption in the eight languages that says where the data comes from; NEXUSWAVE-STUDIO is the first.
-
 - The figure generator takes `--repo` and `--check`, and the repository structure figures list only what git would publish, so local caches no longer get into them.
 
 ## [0.0.2] - First release
