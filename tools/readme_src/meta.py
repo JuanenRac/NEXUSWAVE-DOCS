@@ -73,7 +73,7 @@ REPOS = {
                  "Web browsers, served by nginx", "Clients", NODE,
                  "Operator, NEXUSWAVE-SERVER", "Overview, Node list, API client", "Commands through the server"),
     "HMI-LOCAL": _r("Local touch screen of operation", "C++17 / ESP-IDF", "C++17, ESP-IDF, LVGL",
-                    "Candidate display module (not verified)", "Clients", CPP,
+                    "7-inch ESP32-P4 board (not run on it)", "Clients", CPP,
                     "Operator touch, Server or node data", "Screen model, Operator actions", "Local screen"),
     "HARDWARE": _r("Schematics, boards, reference data and analog MPX chain", "EDA/CAD (tool not chosen) + Python checks", "EDA, CAD, Python",
                    "No board designed yet", "Hardware", PY,
