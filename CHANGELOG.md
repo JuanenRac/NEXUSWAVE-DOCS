@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- The README generator can show pictures of the running software (`tools/readme_src/screenshots.py`), with a caption in the eight languages that says where the data comes from; NEXUSWAVE-STUDIO is the first.
+
 - The figure generator takes `--repo` and `--check`, and the repository structure figures list only what git would publish, so local caches no longer get into them.
 
 ## [0.0.2] - First release

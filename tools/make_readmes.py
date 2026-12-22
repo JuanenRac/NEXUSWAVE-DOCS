@@ -17,7 +17,7 @@ from pathlib import Path
 DOCS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(DOCS / "tools"))
 
-from readme_src import common, meta, text_a, text_b, text_c, today  # noqa: E402
+from readme_src import common, meta, screenshots, text_a, text_b, text_c, today  # noqa: E402
 
 TEXT = {**text_a.TEXT, **text_b.TEXT, **text_c.TEXT}
 GITHUB = "https://github.com/JuanenRac/"
@@ -103,7 +103,7 @@ def render(key: str, index: int) -> str:
 
 {common.PLATFORM[index]}
 
-{overview}{today_text}{extra}
+{overview}{today_text}{extra}{screenshots.section(key, index)}
 
 ## {title("status")}
 
