@@ -8,10 +8,13 @@ apk=$1 image=$2 device=$3 output=$4
 tools="$ANDROID_HOME/cmdline-tools/latest/bin"
 adb="$ANDROID_HOME/platform-tools/adb"
 yes | "$tools/sdkmanager" "platform-tools" "emulator" "$image" > /dev/null || true
+# avdmanager and the emulator must look for the virtual device in the same place.
+export ANDROID_AVD_HOME="$HOME/.android/avd"
+mkdir -p "$ANDROID_AVD_HOME"
 echo no | "$tools/avdmanager" create avd --force --name pictures --package "$image" --device "$device"
 "$ANDROID_HOME/emulator/emulator" -avd pictures -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > emulator.log 2>&1 &
 emulator=$!
-trap '"$adb" emu kill > /dev/null 2>&1 || kill "$emulator" || true' EXIT
+trap 'code=$?; [ "$code" = 0 ] || tail -n 40 emulator.log; "$adb" emu kill > /dev/null 2>&1 || kill "$emulator" 2> /dev/null || true' EXIT
 timeout 300 "$adb" wait-for-device
 timeout 420 bash -c "until [ \"\$($adb shell getprop sys.boot_completed | tr -d '\r')\" = 1 ]; do sleep 5; done"
 sleep 30

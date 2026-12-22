@@ -64,7 +64,7 @@ def commands(page) -> None:
     tools = [PYTHON, "-m", "nexuswave_tools"]
     terminal(page, "TOOLS", "tools-report.png", [
         ("python -m nexuswave_tools report ..", run(tools + ["report", str(WORKSPACE)], repo("TOOLS"), "src")),
-        ("python -m nexuswave_tools check ..", run([PYTHON, "-c", "from nexuswave_tools.cli import main; import sys; code = main(['check', sys.argv[1]]); print(f'exit code {code}')", str(WORKSPACE)], repo("TOOLS"), "src")),
+        ("python -m nexuswave_tools check .. ; echo exit code $?", run([PYTHON, "-c", "from nexuswave_tools.cli import main; import sys; code = main(['check', sys.argv[1]]); print(f'exit code {code}')", str(WORKSPACE)], repo("TOOLS"), "src")),
     ])
     terminal(page, "MONITORING", "monitoring-alarm.png", [
         ("python -m nexuswave_monitoring --high 10 4 9 12 14 8 3",
@@ -106,7 +106,7 @@ def server_pictures(page) -> None:
             with urllib.request.urlopen(SERVER_URL + route, timeout=10) as answer:
                 return answer.read().decode()
 
-        terminal(page, "SERVER", "server-api.png", [("npm run dev   # with NEXUSWAVE_SIMULATE_CHAIN=1", started)] + [
+        terminal(page, "SERVER", "server-api.png", [("node --import tsx src/server.ts   # with NEXUSWAVE_SIMULATE_CHAIN=1", started)] + [
             (f"curl {SERVER_URL}{route}", get(route)) for route in ("/healthz", "/api/v1/info", "/api/v1/nodes", "/api/v1/chain")])
         terminal(page, "SDK", "sdk-chain-example.png", [
             (f"python examples/chain.py {SERVER_URL}", run([PYTHON, "examples/chain.py", SERVER_URL], repo("SDK"))),

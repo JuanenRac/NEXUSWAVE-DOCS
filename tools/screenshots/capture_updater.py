@@ -18,6 +18,7 @@ from pathlib import Path
 from PySide6.QtCore import QUrl
 from PySide6.QtGui import QGuiApplication
 from PySide6.QtQml import QQmlApplicationEngine, QQmlExpression
+from PySide6.QtQuick import QQuickWindow  # noqa: F401 - without it the window has no grabWindow
 
 from nexuswave_updater import qt_gui
 
