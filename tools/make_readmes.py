@@ -10,6 +10,7 @@ Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -44,6 +45,12 @@ THIS_REPO = {'': 'this repository', '_spa': 'este repositorio', '_deu': 'dieses 
 AUTHOR = {"": "Author", "_spa": "Autor", "_deu": "Autor", "_fra": "Auteur", "_ita": "Autore", "_jpn": "作者", "_zho": "作者", "_por": "Autor"}
 
 
+def version_of(key: str) -> str:
+    """The version in the manifest of the repository (the skeleton number when it is not next to this one)."""
+    manifest = DOCS.parent / meta.name_of(key) / "nexuswave.project.json"
+    return json.loads(manifest.read_text(encoding="utf-8"))["version"] if manifest.is_file() else meta.VERSION
+
+
 def render(key: str, index: int) -> str:
     repo, data = meta.name_of(key), meta.REPOS[key]
     tagline, overview, *points = TEXT[key][index]
@@ -57,7 +64,7 @@ def render(key: str, index: int) -> str:
         for other, name in zip(common.SUFFIXES, common.LANGUAGE_NAMES))
     badges = "\n".join(
         f'  <img src="https://img.shields.io/badge/{label}-{value.replace("-", "--").replace(" ", "%20")}-{colour}.svg" alt="{label}">'
-        for label, value, colour in (("License", license_name, "0284c7"), ("Version", meta.VERSION, "1d4ed8"), ("Maturity", "scaffolding", "94a3b8")))
+        for label, value, colour in (("License", license_name, "0284c7"), ("Version", version_of(key), "1d4ed8"), ("Maturity", "scaffolding", "94a3b8")))
     status = "\n".join(f"| {areas[index]} | {light} | {meaning[index]} |" for light, areas, meaning in STATUS_BY_REPO.get(key, common.STATUS_ROWS))
     head = common.STATUS_HEAD[index]
     extra = f"\n\n{common.BRAND_NOTE[index]}\n\n<p align=\"center\">\n  <img src=\"images/NEXUSWAVE_ECOSYSTEM.svg\" alt=\"NEXUSWAVE\" width=\"100%\">\n</p>" if key == "DOCS" else ""
@@ -69,7 +76,7 @@ def render(key: str, index: int) -> str:
         + f" - {TEXT[k][index][0]}" for k in meta.REPOS)
     others = FAMILY_INTRO[suffix] + "\n\n" + family
     modules = ", ".join(data["modules"])
-    honesty = HONESTY_BY_REPO.get(key, common.HONESTY)[index]
+    honesty = HONESTY_BY_REPO.get(key, common.HONESTY)[index].replace(meta.VERSION, version_of(key))
     commands = ("python -m pip install -e \".[dev]\"\npython -m pytest tests -q\npython -m nexuswave_updater --cli status" if updater
                 else "python tools/nexuswave_project_tool.py build-test .")
     return f"""<p align="center">
