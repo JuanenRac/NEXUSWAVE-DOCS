@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- The README sources of NEXUSWAVE-SDK and NEXUSWAVE-STUDIO say, in the eight languages, how each works with a server that asks for a read token.
 - The README generator can show pictures of the running software (`tools/readme_src/screenshots.py`), with a caption in the eight languages that says where the data comes from; NEXUSWAVE-STUDIO is the first.
 
 - The figure generator takes `--repo` and `--check`, and the repository structure figures list only what git would publish, so local caches no longer get into them.
