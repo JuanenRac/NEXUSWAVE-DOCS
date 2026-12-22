@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 - `sync_common.py`: the CI of NEXUSWAVE-SDK and NEXUSWAVE-TEST has a job that tests them against the current `main` of NEXUSWAVE-SERVER.
+- The default port of NEXUSWAVE-SERVER is now 18190 (it was 18090, which another program of the same machine uses); the defaults and examples here follow.
 - The README sources of NEXUSWAVE-SDK and NEXUSWAVE-STUDIO say, in the eight languages, how each works with a server that asks for a read token.
 - Pictures of the running software for the rest of the family: the `Screenshots` workflow and the scripts in `tools/screenshots/` take them again (command line programs and pages in a headless browser, the updater window, the Android and watch apps on emulators), with their captions in `tools/readme_src/screenshots.py`.
 - The README generator can show pictures of the running software (`tools/readme_src/screenshots.py`), with a caption in the eight languages that says where the data comes from; NEXUSWAVE-STUDIO is the first.
