@@ -272,3 +272,77 @@ _PIECES_TESTS = [
 def pieces_status_rows(status_rows):
     """The default rows with the software and tests lines of a repository with first pieces."""
     return [("🟠", status_rows[0][1], _PIECES_SOFTWARE), ("🟠", status_rows[1][1], _PIECES_TESTS), status_rows[2], status_rows[3]]
+
+# Later additions to the sentences above, one entry per language.
+_MORE = {
+    "SERVER": [
+        ' With a data folder it keeps the node list across restarts and can have accounts (administrator, technician, operator and observer), sessions, a second factor that is off by default, an audit log and encrypted backup and restore; a read token and a login for reading are optional and off by default in the server; the installer turns the login for reading on. It can update itself and Studio from GitHub releases or from a signed package: both ways are off by default and only for the administrator. None of this has been run on a real machine; see docs/ACCOUNTS.md, docs/UPDATES.md and CHANGELOG.md.',
+        ' Con una carpeta de datos conserva la lista de nodos entre reinicios y puede tener cuentas (administrador, técnico, operador y observador), sesiones, un segundo factor apagado por defecto, un registro de auditoría y copia y restauración cifradas; el token de lectura y el inicio de sesión para leer son opcionales y están apagados por defecto en el servidor; el instalador enciende el inicio de sesión para leer. Puede actualizarse a sí mismo y a Studio desde las releases de GitHub o desde un paquete firmado: las dos vías están apagadas por defecto y son solo para el administrador. Nada de esto se ha ejecutado en una máquina real; ver docs/ACCOUNTS.md, docs/UPDATES.md y CHANGELOG.md.',
+        ' Mit einem Datenordner behält er die Knotenliste über Neustarts und kann Konten (Administrator, Techniker, Bediener und Beobachter), Sitzungen, einen standardmäßig ausgeschalteten zweiten Faktor, ein Protokoll sowie verschlüsselte Sicherung und Wiederherstellung haben; Lese-Token und Anmeldung zum Lesen sind optional und im Server standardmäßig aus; das Installationsprogramm schaltet die Anmeldung zum Lesen ein. Er kann sich selbst und Studio aus GitHub-Releases oder aus einem signierten Paket aktualisieren: beide Wege sind standardmäßig aus und nur für den Administrator. Nichts davon lief auf einer echten Maschine; siehe docs/ACCOUNTS.md, docs/UPDATES.md und CHANGELOG.md.',
+        " Avec un dossier de données, il conserve la liste des nœuds d'un redémarrage à l'autre et peut avoir des comptes (administrateur, technicien, opérateur et observateur), des sessions, un second facteur désactivé par défaut, un journal d'audit ainsi que la sauvegarde et la restauration chiffrées ; le jeton de lecture et la connexion pour lire sont facultatifs et désactivés par défaut dans le serveur ; l'installateur active la connexion pour lire. Il peut se mettre à jour, ainsi que Studio, depuis les releases GitHub ou depuis un paquet signé : les deux voies sont désactivées par défaut et réservées à l'administrateur. Rien de cela n'a été exécuté sur une machine réelle ; voir docs/ACCOUNTS.md, docs/UPDATES.md et CHANGELOG.md.",
+        " Con una cartella dati conserva l'elenco dei nodi tra i riavvii e può avere account (amministratore, tecnico, operatore e osservatore), sessioni, un secondo fattore disattivato per impostazione predefinita, un registro di audit e backup e ripristino cifrati; il token di lettura e l'accesso per leggere sono facoltativi e disattivati per impostazione predefinita nel server; il programma di installazione attiva l'accesso per leggere. Può aggiornare se stesso e Studio dalle release di GitHub o da un pacchetto firmato: entrambe le vie sono disattivate per impostazione predefinita e riservate all'amministratore. Nulla di ciò è stato eseguito su una macchina reale; vedi docs/ACCOUNTS.md, docs/UPDATES.md e CHANGELOG.md.",
+        'データフォルダーを指定すると、ノード一覧は再起動後も保持され、アカウント（管理者、技術者、操作者、閲覧者）、セッション、既定で無効の二要素認証、監査ログ、暗号化されたバックアップと復元を利用できます。読み取りトークンと閲覧時のログインは任意で、サーバー自体では既定で無効です。インストーラーは閲覧時のログインを有効にします。GitHubのリリースまたは署名付きパッケージから自身とStudioを更新できますが、どちらの方法も既定で無効で、管理者専用です。これらは実機では実行していません。docs/ACCOUNTS.md、docs/UPDATES.md、CHANGELOG.md を参照してください。',
+        '指定数据目录后，节点列表在重启后保留，并可使用账户（管理员、技术员、操作员和观察员）、会话、默认关闭的双重验证、审计日志以及加密的备份与恢复；读取令牌和读取时登录为可选功能，服务器本身默认关闭；安装程序会开启读取时登录。它可以从 GitHub 发布版本或签名软件包更新自身和 Studio：两种方式均默认关闭，且仅限管理员。以上功能尚未在真实机器上运行；参见 docs/ACCOUNTS.md、docs/UPDATES.md 和 CHANGELOG.md。',
+        ' Com uma pasta de dados conserva a lista de nós entre reinícios e pode ter contas (administrador, técnico, operador e observador), sessões, um segundo fator desligado por predefinição, um registo de auditoria e cópia e reposição cifradas; o token de leitura e o início de sessão para ler são opcionais e estão desligados por predefinição no servidor; o instalador liga o início de sessão para ler. Pode atualizar-se a si próprio e ao Studio a partir das releases do GitHub ou de um pacote assinado: as duas vias estão desligadas por predefinição e são só para o administrador. Nada disto foi executado numa máquina real; ver docs/ACCOUNTS.md, docs/UPDATES.md e CHANGELOG.md.',
+    ],
+    "STUDIO": [
+        ' It has an accounts panel (sign in with an optional second factor and, by role, manage accounts, read the audit log and save or restore an encrypted backup) and an updates panel for the administrator, which needs updates switched on in the server, where they are off by default. Colour themes are chosen in the header. The accounts and updates panels have not been tried in a browser against the server, and of the themes only the brand one has been seen.',
+        ' Tiene un panel de cuentas (inicio de sesión con segundo factor opcional y, según el rol, gestionar cuentas, leer el registro de auditoría y guardar o restaurar una copia cifrada) y un panel de actualizaciones para el administrador, que necesita las actualizaciones encendidas en el servidor, donde están apagadas por defecto. Los temas de color se eligen en la cabecera. Los paneles de cuentas y actualizaciones no se han probado en un navegador contra el servidor, y de los temas solo se ha visto el de la marca.',
+        ' Es gibt ein Kontenfeld (Anmeldung mit optionalem zweitem Faktor und je nach Rolle Konten verwalten, das Protokoll lesen und eine verschlüsselte Sicherung speichern oder zurückspielen) und ein Aktualisierungsfeld für den Administrator; dafür müssen die Aktualisierungen im Server eingeschaltet sein, wo sie standardmäßig aus sind. Farbthemen werden in der Kopfzeile gewählt. Konten- und Aktualisierungsfeld wurden nicht im Browser gegen den Server erprobt, und von den Themen wurde nur das Markenthema gesehen.',
+        " Elle a un panneau des comptes (connexion avec second facteur facultatif et, selon le rôle, gestion des comptes, lecture du journal d'audit, sauvegarde ou restauration chiffrée) et un panneau des mises à jour pour l'administrateur, qui exige que les mises à jour soient activées sur le serveur, où elles sont désactivées par défaut. Les thèmes de couleur se choisissent dans l'en-tête. Les panneaux des comptes et des mises à jour n'ont pas été essayés dans un navigateur face au serveur, et seul le thème de la marque a été vu.",
+        " Ha un pannello degli account (accesso con secondo fattore facoltativo e, secondo il ruolo, gestione degli account, lettura del registro di audit, salvataggio o ripristino di un backup cifrato) e un pannello degli aggiornamenti per l'amministratore, che richiede gli aggiornamenti attivati nel server, dove sono disattivati per impostazione predefinita. I temi colore si scelgono nell'intestazione. I pannelli di account e aggiornamenti non sono stati provati in un browser con il server, e dei temi è stato visto solo quello del marchio.",
+        'アカウントパネル（任意の二要素認証付きサインイン。権限に応じてアカウント管理、監査ログの閲覧、暗号化バックアップの保存と復元）と、管理者向けの更新パネルがあります。更新パネルを使うには、サーバー側で更新を有効にする必要があります（既定では無効）。配色テーマはヘッダーで選びます。アカウントと更新のパネルはサーバーに接続したブラウザーでは試しておらず、テーマはブランドテーマのみ表示を確認しています。',
+        '提供账户面板（登录可选双重验证；按角色管理账户、查看审计日志、保存或恢复加密备份）和面向管理员的更新面板，使用更新面板需先在服务器上开启更新（默认关闭）。配色主题在页眉中选择。账户和更新面板尚未在浏览器中与服务器联调，主题中仅查看过品牌主题。',
+        ' Tem um painel de contas (início de sessão com segundo fator opcional e, conforme a função, gerir contas, ler o registo de auditoria e guardar ou repor uma cópia cifrada) e um painel de atualizações para o administrador, que precisa das atualizações ligadas no servidor, onde estão desligadas por predefinição. Os temas de cor escolhem-se no cabeçalho. Os painéis de contas e de atualizações não foram experimentados num navegador com o servidor e, dos temas, só se viu o da marca.',
+    ],
+    "API": [
+        ' The server contract also declares the optional read token and the routes for accounts and sessions, the audit log, backup and restore, and administrator updates.',
+        ' El contrato del servidor declara además el token de lectura opcional y las rutas de cuentas y sesiones, registro de auditoría, copia y restauración, y actualizaciones del administrador.',
+        ' Der Serververtrag beschreibt außerdem das optionale Lese-Token und die Routen für Konten und Sitzungen, das Protokoll, Sicherung und Wiederherstellung sowie Aktualisierungen durch den Administrator.',
+        " Le contrat du serveur déclare aussi le jeton de lecture facultatif et les routes des comptes et sessions, du journal d'audit, de la sauvegarde et restauration et des mises à jour par l'administrateur.",
+        " Il contratto del server dichiara anche il token di lettura facoltativo e le rotte per account e sessioni, registro di audit, backup e ripristino e aggiornamenti dell'amministratore.",
+        'サーバー契約では、任意の読み取りトークンと、アカウントとセッション、監査ログ、バックアップと復元、管理者による更新の各ルートも定義しています。',
+        '服务器契约还声明了可选的读取令牌，以及账户与会话、审计日志、备份与恢复和管理员更新等路由。',
+        ' O contrato do servidor declara também o token de leitura opcional e as rotas de contas e sessões, registo de auditoria, cópia e reposição e atualizações do administrador.',
+    ],
+}
+EXTRA_TODAY.update({key: [old + new for old, new in zip(EXTRA_TODAY[key], more)] for key, more in _MORE.items()})
+EXTRA_TODAY["ANDROID"] = [
+    'The first screen also has a selector of colour themes, the same catalogue as NEXUSWAVE-STUDIO, with the brand theme first; the choice is remembered on the phone. It has not been seen on a device.',
+    'La primera pantalla tiene además un selector de temas de color, el mismo catálogo que NEXUSWAVE-STUDIO, con el tema de la marca primero; la elección se recuerda en el móvil. No se ha visto en un dispositivo.',
+    'Der erste Bildschirm hat außerdem eine Auswahl von Farbthemen, denselben Katalog wie NEXUSWAVE-STUDIO, mit dem Markenthema zuerst; die Wahl bleibt auf dem Telefon gespeichert. Auf einem Gerät wurde es nicht gesehen.',
+    "Le premier écran a aussi un sélecteur de thèmes de couleur, le même catalogue que NEXUSWAVE-STUDIO, avec le thème de la marque en premier ; le choix est mémorisé sur le téléphone. Il n'a pas été vu sur un appareil.",
+    'La prima schermata ha anche un selettore di temi colore, lo stesso catalogo di NEXUSWAVE-STUDIO, con il tema del marchio per primo; la scelta viene ricordata sul telefono. Non è stato visto su un dispositivo.',
+    '最初の画面には配色テーマの選択もあります。NEXUSWAVE-STUDIOと同じ一覧で、ブランドテーマが先頭です。選択は端末に保存されます。実機では確認していません。',
+    '首个界面还提供配色主题选择，与 NEXUSWAVE-STUDIO 的目录相同，品牌主题排在首位；选择会保存在手机上。尚未在设备上查看过。',
+    'O primeiro ecrã tem ainda um seletor de temas de cor, o mesmo catálogo do NEXUSWAVE-STUDIO, com o tema da marca em primeiro; a escolha é recordada no telemóvel. Não foi visto num dispositivo.',
+]
+
+# The state of the server and of Studio, which have more than the other partial repositories.
+SERVICE_HONESTY = [
+    '**Where it stands:** version 0.0.1. Beyond the skeleton there are the first pieces of the audio chain, optional accounts and updates that are off by default, tried only with automated tests and in simulation; the rest of the features below are planned. Nothing has been tried on real hardware.',
+    '**Dónde está:** versión 0.0.1. Más allá del esqueleto hay las primeras piezas de la cadena de audio, cuentas opcionales y actualizaciones apagadas por defecto, probadas solo con pruebas automáticas y en simulación; el resto de las funciones de abajo está previsto. Nada se ha probado en hardware real.',
+    '**Stand:** Version 0.0.1. Über das Grundgerüst hinaus gibt es die ersten Teile der Audiokette, optionale Konten und standardmäßig ausgeschaltete Aktualisierungen, nur mit automatischen Tests und in der Simulation erprobt; die übrigen unten genannten Funktionen sind geplant. Auf echter Hardware wurde nichts erprobt.',
+    "**Où en est le projet :** version 0.0.1. Au-delà du squelette, il y a les premiers éléments de la chaîne audio, des comptes facultatifs et des mises à jour désactivées par défaut, essayés seulement avec des tests automatiques et en simulation ; les autres fonctions ci-dessous sont prévues. Rien n'a été essayé sur du matériel réel.",
+    '**A che punto è:** versione 0.0.1. Oltre allo scheletro ci sono i primi pezzi della catena audio, account facoltativi e aggiornamenti disattivati per impostazione predefinita, provati solo con test automatici e in simulazione; le altre funzioni qui sotto sono previste. Nulla è stato provato su hardware reale.',
+    '**現状:** バージョン 0.0.1。骨組みに加えて、オーディオチェーンの最初の部分、任意のアカウント、既定で無効の更新機能があります。自動テストとシミュレーションでのみ確認しています。以下のその他の機能は計画段階です。実機では何も試していません。',
+    '**现状：** 版本 0.0.1。在骨架之外，已有音频链的首批部分、可选账户和默认关闭的更新功能，仅经过自动化测试和仿真验证；下列其余功能为计划内容。尚未在真实硬件上进行任何测试。',
+    '**Ponto da situação:** versão 0.0.1. Além do esqueleto há as primeiras peças da cadeia de áudio, contas opcionais e atualizações desligadas por predefinição, experimentadas apenas com testes automáticos e em simulação; as restantes funções abaixo estão previstas. Nada foi experimentado em hardware real.',
+]
+_SERVICE_SOFTWARE = [
+    'Partly written: the audio chain status, the read token, accounts and updates are written and tried only with tests and in simulation; other planned features are not written.',
+    'Escrito en parte: el estado de la cadena de audio, el token de lectura, las cuentas y las actualizaciones están escritos y probados solo con pruebas y en simulación; otras funciones previstas no están escritas.',
+    'Teilweise geschrieben: Zustand der Audiokette, Lese-Token, Konten und Aktualisierungen sind geschrieben und nur mit Tests und in der Simulation erprobt; andere geplante Funktionen fehlen.',
+    "Écrit en partie : l'état de la chaîne audio, le jeton de lecture, les comptes et les mises à jour sont écrits et essayés seulement avec des tests et en simulation ; d'autres fonctions prévues ne sont pas écrites.",
+    'Scritto in parte: lo stato della catena audio, il token di lettura, gli account e gli aggiornamenti sono scritti e provati solo con test e in simulazione; altre funzioni previste non sono scritte.',
+    '一部実装済み。オーディオチェーンの状態、読み取りトークン、アカウント、更新は実装済みで、テストとシミュレーションでのみ確認しています。その他の予定機能は未実装です。',
+    '部分已编写：音频链状态、读取令牌、账户和更新功能已编写，仅经过测试和仿真验证；其他计划功能尚未编写。',
+    'Escrito em parte: o estado da cadeia de áudio, o token de leitura, as contas e as atualizações estão escritos e experimentados apenas com testes e em simulação; outras funções previstas não estão escritas.',
+]
+
+
+def service_status_rows(rows):
+    """The partial state rows with the software row of the server and Studio."""
+    partial = partial_status_rows(rows)
+    light, areas, _ = partial[0]
+    return [(light, areas, _SERVICE_SOFTWARE), *partial[1:]]
