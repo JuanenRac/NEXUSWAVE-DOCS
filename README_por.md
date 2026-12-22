@@ -31,7 +31,7 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-**Ponto da situação:** a versão 0.0.1 é um esqueleto. O que existe é uma estrutura mínima com os seus testes; as funções descritas abaixo estão previstas. Nada foi experimentado em hardware real.
+**Ponto da situação:** versão 0.0.1. Para além do esqueleto, há umas primeiras peças que funcionam, experimentadas apenas com testes automáticos num PC; as restantes funções descritas abaixo estão previstas. Nada foi experimentado em hardware real.
 
 ## Resumo
 
@@ -51,8 +51,8 @@ O monograma DT do logótipo é da Digit@lion Technologies.
 
 | Área | Estado | O que significa aqui |
 |---|---|---|
-| Software | 🟠 | Esqueleto mínimo; as funções previstas não estão escritas. |
-| Testes | 🟠 | Os testes cobrem apenas o esqueleto. |
+| Software | 🟠 | Escrito em parte: existem as primeiras peças; as restantes funções previstas não estão escritas. |
+| Testes | 🟠 | Testes automáticos num PC com dados inventados; sem equipamento real. |
 | Hardware | 🔴 | Nada correu em hardware real. |
 | Documentação | 🟠 | Oito README e primeiras notas; crescerá com o código. |
 

@@ -21,7 +21,7 @@ HIDDEN = {".git", "build", "node_modules", "__pycache__", "dist", ".gradle"}
 ABOUT = {
     ".github": "Workflows, issue forms, pull request template", "app": "Android application", "asyncapi": "Event contract (WebSocket, MQTT)",
     "brand": "Logo and icon of the ecosystem", "CAD": "Mechanical design", "components": "Firmware components", "conformance": "Accepted and rejected examples",
-    "core": "Hardware-independent C++ core", "data": "Runtime data (not committed)", "docs": "Notes and design records", "e2e": "End-to-end tests",
+    "core": "Hardware-independent C++ core", "config": "Configuration files", "data": "Runtime data (not committed)", "docs": "Notes and design records", "e2e": "End-to-end tests",
     "EDA": "Electronic design", "examples": "Examples", "firmware_base": "Shared firmware base", "gradle": "Gradle wrapper", "images": "Banner, icon and figures",
     "main": "ESP-IDF firmware entry", "nginx": "Web server settings", "openapi": "HTTP contract", "panel": "Web panel of the node", "public": "Static web files",
     "python": "Python client", "reference": "Python reference model", "schemas": "JSON schemas", "secrets": "Local secrets (not committed)",

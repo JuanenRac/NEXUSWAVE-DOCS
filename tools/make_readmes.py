@@ -25,6 +25,9 @@ GITHUB = "https://github.com/JuanenRac/"
 _PARTIAL = ("NODE-IP-MPX", "API", "SERVER", "STUDIO", "SDK", "CORE", "MONITORING", "UI", "TOOLS")
 HONESTY_BY_REPO = {**common.HONESTY_BY_REPO, **{key: today.PARTIAL_HONESTY for key in _PARTIAL}}
 STATUS_BY_REPO = {**common.STATUS_BY_REPO, **{key: today.partial_status_rows(common.STATUS_ROWS) for key in _PARTIAL}}
+_PIECES = ("DOCS", "FIRMWARE", "HMI-LOCAL", "NETWORK", "NODE-AUDIO-PROCESSOR", "NODE-MONITOR", "NODE-RDS", "NODE-TRANSMITTER-CONTROL", "TEST")
+HONESTY_BY_REPO.update({key: today.PIECES_HONESTY for key in _PIECES})
+STATUS_BY_REPO.update({key: today.pieces_status_rows(common.STATUS_ROWS) for key in _PIECES})
 
 
 AUTHOR_HEAD = """<!-- =============================================================================

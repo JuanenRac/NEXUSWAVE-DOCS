@@ -109,6 +109,96 @@ EXTRA_TODAY = {
         "两个客户端都会严格读取 GET /api/v1/chain，抛出带服务器错误码的类型化错误，并构造有效的消息信封；仅针对仿真中的替身服务器测试过。",
         "Ambos os clientes leem GET /api/v1/chain de forma estrita, geram erros tipados com o código do servidor e constroem envelopes de mensagem válidos; experimentado apenas contra um servidor de substituição em simulação.",
     ],
+    "FIRMWARE": [
+        "Today the portable core has, tried only with host tests: the topic builder, the guard against expired or repeated commands, the health state and a model of the boot sequence and watchdog, which uses no timer or reset line.",
+        "Hoy el núcleo portable tiene, probado solo con pruebas en el PC: el constructor de topics, la guarda contra órdenes caducadas o repetidas, el estado de salud y un modelo de la secuencia de arranque y del perro guardián, que no usa ningún temporizador ni línea de reinicio.",
+        "Heute hat der portable Kern, nur mit Tests am PC erprobt: den Topic-Bilder, die Abwehr abgelaufener oder wiederholter Befehle, den Gesundheitszustand und ein Modell der Startfolge und des Watchdogs, das weder Timer noch Reset-Leitung nutzt.",
+        "Aujourd'hui le cœur portable contient, essayé uniquement avec des tests sur PC : le constructeur de topics, la garde contre les ordres expirés ou répétés, l'état de santé et un modèle de la séquence de démarrage et du chien de garde, qui n'utilise ni minuterie ni ligne de réinitialisation.",
+        "Oggi il nucleo portabile contiene, provati solo con test su PC: il costruttore dei topic, la protezione contro comandi scaduti o ripetuti, lo stato di salute e un modello della sequenza di avvio e del watchdog, che non usa timer né linee di reset.",
+        "現在、移植可能なコアにはPC上のテストでのみ確認した次のものがあります: トピックの組み立て、期限切れや重複した命令を拒む仕組み、健全性の状態、そしてタイマーやリセット線を使わない起動シーケンスとウォッチドッグのモデル。",
+        "目前可移植内核包含（仅在 PC 上测试过）：主题构造器、拒绝过期或重复命令的保护、健康状态，以及启动序列与看门狗的模型（不使用任何定时器或复位线）。",
+        "Hoje o núcleo portável tem, experimentado apenas com testes no PC: o construtor de tópicos, a proteção contra ordens expiradas ou repetidas, o estado de saúde e um modelo da sequência de arranque e do watchdog, que não usa temporizador nem linha de reinício.",
+    ],
+    "HMI-LOCAL": [
+        "Today it has, tried only with host tests: the two-touch confirmation of an operator action, a model of the chain status screen that draws and sends nothing, and a static skeleton of a panel. No screen is drawn on a display.",
+        "Hoy tiene, probado solo con pruebas en el PC: la confirmación en dos toques de una acción del operador, un modelo de la pantalla de estado de la cadena que no dibuja ni envía nada y un esqueleto estático de panel. No se dibuja nada en ninguna pantalla.",
+        "Heute gibt es, nur mit Tests am PC erprobt: die Bestätigung einer Bedienaktion durch zweimaliges Berühren, ein Modell des Bildschirms für den Kettenzustand, das nichts zeichnet und nichts sendet, und ein statisches Grundgerüst eines Panels. Auf einem Display wird nichts dargestellt.",
+        "Aujourd'hui il y a, essayé uniquement avec des tests sur PC : la confirmation en deux touches d'une action de l'opérateur, un modèle de l'écran d'état de la chaîne qui ne dessine et n'envoie rien, et une ébauche statique de panneau. Rien n'est affiché sur un écran.",
+        "Oggi ci sono, provati solo con test su PC: la conferma in due tocchi di un'azione dell'operatore, un modello della schermata di stato della catena che non disegna né invia nulla e uno scheletro statico di pannello. Nulla viene disegnato su un display.",
+        "現在あるもの（PC上のテストでのみ確認）: 操作の2回タッチ確認、何も描画せず送信もしないチェーン状態画面のモデル、静的なパネルの骨組み。ディスプレイには何も描画していません。",
+        "目前已有（仅在 PC 上测试过）：操作员动作的两次触摸确认、不绘制也不发送任何内容的链状态屏幕模型，以及静态面板骨架。尚未在任何显示屏上绘制内容。",
+        "Hoje tem, experimentado apenas com testes no PC: a confirmação em dois toques de uma ação do operador, um modelo do ecrã de estado da cadeia que não desenha nem envia nada e um esqueleto estático de painel. Nada é desenhado num ecrã físico.",
+    ],
+    "NETWORK": [
+        "Today it has, tried only with host tests: the rule that accepts or refuses a server or broker address, with its command line, and a model of discovery and link state that sends nothing and opens no connection.",
+        "Hoy tiene, probado solo con pruebas en el PC: la regla que acepta o rechaza la dirección de un servidor o broker, con su línea de comandos, y un modelo de descubrimiento y estado del enlace que no envía nada ni abre ninguna conexión.",
+        "Heute gibt es, nur mit Tests am PC erprobt: die Regel, die eine Server- oder Broker-Adresse annimmt oder ablehnt, mit ihrer Kommandozeile, und ein Modell von Erkennung und Verbindungszustand, das nichts sendet und keine Verbindung öffnet.",
+        "Aujourd'hui il y a, essayé uniquement avec des tests sur PC : la règle qui accepte ou refuse l'adresse d'un serveur ou d'un broker, avec sa ligne de commande, et un modèle de découverte et d'état de liaison qui n'envoie rien et n'ouvre aucune connexion.",
+        "Oggi ci sono, provati solo con test su PC: la regola che accetta o rifiuta l'indirizzo di un server o broker, con la sua riga di comando, e un modello di rilevamento e stato del collegamento che non invia nulla e non apre connessioni.",
+        "現在あるもの（PC上のテストでのみ確認）: サーバーやブローカーのアドレスを受け付けるか拒否する規則とそのコマンドライン、そして何も送信せず接続も開かない探索とリンク状態のモデル。",
+        "目前已有（仅在 PC 上测试过）：接受或拒绝服务器与代理地址的规则及其命令行，以及不发送任何内容、不建立任何连接的发现与链路状态模型。",
+        "Hoje tem, experimentado apenas com testes no PC: a regra que aceita ou recusa o endereço de um servidor ou broker, com a sua linha de comandos, e um modelo de descoberta e estado da ligação que não envia nada nem abre qualquer ligação.",
+    ],
+    "NODE-AUDIO-PROCESSOR": [
+        "Today it has, tried only with host tests: a silence detector and a selector between a primary and a backup source, fed with levels given by the caller. No audio input is read and AUDIO-DSP is not used yet.",
+        "Hoy tiene, probado solo con pruebas en el PC: un detector de silencio y un selector entre fuente principal y de reserva, alimentados con niveles que da quien los llama. No se lee ninguna entrada de audio y aún no usa AUDIO-DSP.",
+        "Heute gibt es, nur mit Tests am PC erprobt: einen Stilledetektor und eine Umschaltung zwischen Haupt- und Reservequelle, gespeist mit Pegeln, die der Aufrufer übergibt. Kein Audioeingang wird gelesen, und AUDIO-DSP wird noch nicht verwendet.",
+        "Aujourd'hui il y a, essayé uniquement avec des tests sur PC : un détecteur de silence et un sélecteur entre source principale et de secours, alimentés par des niveaux fournis par l'appelant. Aucune entrée audio n'est lue et AUDIO-DSP n'est pas encore utilisé.",
+        "Oggi ci sono, provati solo con test su PC: un rilevatore di silenzio e un selettore tra sorgente principale e di riserva, alimentati con livelli forniti dal chiamante. Nessun ingresso audio viene letto e AUDIO-DSP non è ancora usato.",
+        "現在あるもの（PC上のテストでのみ確認）: 無音検出器と主系・予備系の音源切替器。レベルは呼び出し側が与えます。音声入力は読み取らず、AUDIO-DSPもまだ使っていません。",
+        "目前已有（仅在 PC 上测试过）：静音检测器，以及主用与备用音源之间的切换器，电平由调用方给出。尚未读取任何音频输入，也尚未使用 AUDIO-DSP。",
+        "Hoje tem, experimentado apenas com testes no PC: um detetor de silêncio e um seletor entre fonte principal e de reserva, alimentados com níveis dados por quem os chama. Não se lê nenhuma entrada de áudio e o AUDIO-DSP ainda não é usado.",
+    ],
+    "NODE-MONITOR": [
+        "Today it has, tried only with host tests: alarm thresholds for the audio level, the pilot and the RDS read from a settings file, and the status that follows from readings given by the caller. It measures no signal.",
+        "Hoy tiene, probado solo con pruebas en el PC: umbrales de alarma del nivel de audio, el piloto y el RDS leídos de un fichero de ajustes, y el estado que resulta de las lecturas que le dan. No mide ninguna señal.",
+        "Heute gibt es, nur mit Tests am PC erprobt: Alarmschwellen für Audiopegel, Pilotton und RDS aus einer Einstellungsdatei und den Zustand, der sich aus übergebenen Messwerten ergibt. Es wird kein Signal gemessen.",
+        "Aujourd'hui il y a, essayé uniquement avec des tests sur PC : des seuils d'alarme du niveau audio, du pilote et du RDS lus dans un fichier de réglages, et l'état qui découle des relevés fournis. Aucun signal n'est mesuré.",
+        "Oggi ci sono, provati solo con test su PC: soglie di allarme per livello audio, pilota e RDS lette da un file di impostazioni e lo stato che risulta dalle letture fornite. Non misura alcun segnale.",
+        "現在あるもの（PC上のテストでのみ確認）: 設定ファイルから読み込む音声レベル、パイロット、RDSの警報しきい値と、与えられた読み値から決まる状態。信号の測定は行いません。",
+        "目前已有（仅在 PC 上测试过）：从设置文件读取的音频电平、导频和 RDS 告警阈值，以及由给定读数得出的状态。尚未测量任何信号。",
+        "Hoje tem, experimentado apenas com testes no PC: limiares de alarme do nível de áudio, do piloto e do RDS lidos de um ficheiro de definições, e o estado que resulta das leituras que lhe são dadas. Não mede qualquer sinal.",
+    ],
+    "NODE-RDS": [
+        "Today it has, tried only with host tests: the three data profiles, the block coding of group 0A and a sequencer of the programme name. This coder is the node's own, not the engine of AUDIO-DSP, and no receiver has decoded it.",
+        "Hoy tiene, probado solo con pruebas en el PC: los tres perfiles de datos, la codificación de bloques del grupo 0A y un secuenciador del nombre del programa. Este codificador es propio del nodo, no el motor de AUDIO-DSP, y ningún receptor lo ha decodificado.",
+        "Heute gibt es, nur mit Tests am PC erprobt: die drei Datenprofile, die Blockcodierung der Gruppe 0A und einen Sequenzer für den Programmnamen. Dieser Codierer gehört zum Knoten, nicht zur Engine von AUDIO-DSP, und kein Empfänger hat ihn decodiert.",
+        "Aujourd'hui il y a, essayé uniquement avec des tests sur PC : les trois profils de données, le codage des blocs du groupe 0A et un séquenceur du nom de programme. Ce codeur est propre au nœud, ce n'est pas le moteur d'AUDIO-DSP, et aucun récepteur ne l'a décodé.",
+        "Oggi ci sono, provati solo con test su PC: i tre profili di dati, la codifica a blocchi del gruppo 0A e un sequenziatore del nome del programma. Questo codificatore è proprio del nodo, non il motore di AUDIO-DSP, e nessun ricevitore lo ha decodificato.",
+        "現在あるもの（PC上のテストでのみ確認）: 3つのデータプロファイル、グループ0Aのブロック符号化、番組名のシーケンサー。この符号化器はAUDIO-DSPのエンジンではなくノード独自のもので、受信機で復号した例はありません。",
+        "目前已有（仅在 PC 上测试过）：三种数据配置、0A 组的分块编码以及节目名称序列器。该编码器是节点自带的，并非 AUDIO-DSP 的引擎，也尚未有接收机解码过。",
+        "Hoje tem, experimentado apenas com testes no PC: os três perfis de dados, a codificação de blocos do grupo 0A e um sequenciador do nome do programa. Este codificador é próprio do nó, não o motor do AUDIO-DSP, e nenhum recetor o descodificou.",
+    ],
+    "NODE-TRANSMITTER-CONTROL": [
+        "Today it has, tried only with host tests: the interlock state machine and a simulated power sequence with inhibit, trips and timings read from a settings file. It drives no device and speaks to no transmitter.",
+        "Hoy tiene, probado solo con pruebas en el PC: la máquina de estados de enclavamientos y una secuencia de potencia simulada con inhibición, disparos y tiempos leídos de un fichero de ajustes. No gobierna ningún dispositivo ni habla con ningún transmisor.",
+        "Heute gibt es, nur mit Tests am PC erprobt: den Zustandsautomaten der Verriegelungen und eine simulierte Einschaltfolge mit Sperre, Abschaltungen und Zeiten aus einer Einstellungsdatei. Sie steuert kein Gerät und spricht mit keinem Sender.",
+        "Aujourd'hui il y a, essayé uniquement avec des tests sur PC : la machine à états des verrouillages et une séquence de puissance simulée avec inhibition, déclenchements et temps lus dans un fichier de réglages. Elle ne commande aucun appareil et ne parle à aucun émetteur.",
+        "Oggi ci sono, provati solo con test su PC: la macchina a stati degli interblocchi e una sequenza di potenza simulata con inibizione, scatti e tempi letti da un file di impostazioni. Non comanda alcun dispositivo e non dialoga con alcun trasmettitore.",
+        "現在あるもの（PC上のテストでのみ確認）: インターロックの状態機械と、抑止、遮断、設定ファイルから読む時間を持つ模擬的な電源シーケンス。機器は一切駆動せず、送信機との通信もありません。",
+        "目前已有（仅在 PC 上测试过）：联锁状态机，以及带禁止、跳闸和从设置文件读取时序的模拟上电序列。不驱动任何设备，也不与任何发射机通信。",
+        "Hoje tem, experimentado apenas com testes no PC: a máquina de estados dos encravamentos e uma sequência de potência simulada com inibição, disparos e tempos lidos de um ficheiro de definições. Não comanda nenhum dispositivo nem comunica com nenhum emissor.",
+    ],
+    "TEST": [
+        "Today it has a node simulator and a simulated chain with deterministic scenarios and injected faults (lost packets, jitter, clock drift, limiter). It is a simulation: there are no signal vectors and no bench yet.",
+        "Hoy tiene un simulador de nodo y una cadena simulada con escenarios deterministas y fallos inyectados (paquetes perdidos, fluctuación, deriva de reloj, limitador). Es una simulación: todavía no hay vectores de señal ni banco.",
+        "Heute gibt es einen Knotensimulator und eine simulierte Kette mit deterministischen Szenarien und eingespeisten Fehlern (Paketverlust, Jitter, Taktabweichung, Begrenzer). Es ist eine Simulation: Signalvektoren und Prüfstand gibt es noch nicht.",
+        "Aujourd'hui il y a un simulateur de nœud et une chaîne simulée avec des scénarios déterministes et des pannes injectées (paquets perdus, gigue, dérive d'horloge, limiteur). C'est une simulation : il n'y a encore ni vecteurs de signal ni banc.",
+        "Oggi ci sono un simulatore di nodo e una catena simulata con scenari deterministici e guasti iniettati (pacchetti persi, jitter, deriva del clock, limitatore). È una simulazione: non ci sono ancora vettori di segnale né banco.",
+        "現在はノードシミュレーターと、障害を注入する決定的なシナリオを持つ模擬チェーン（パケット損失、ジッター、クロックのずれ、リミッター）があります。これはシミュレーションで、信号ベクトルもベンチもまだありません。",
+        "目前已有节点模拟器，以及带确定性场景和注入故障（丢包、抖动、时钟漂移、限幅器）的模拟链。这只是仿真：尚无信号向量，也没有测试台。",
+        "Hoje tem um simulador de nó e uma cadeia simulada com cenários determinísticos e falhas injetadas (pacotes perdidos, jitter, desvio do relógio, limitador). É uma simulação: ainda não há vetores de sinal nem bancada.",
+    ],
+    "UPDATER": [
+        "It also holds a model of the check of a signed update package for a node and of the rollback of a bad one; nothing uses it yet and it reads no device or network.",
+        "Tiene además un modelo de la comprobación de un paquete de actualización firmado para un nodo y de la vuelta atrás de uno defectuoso; todavía nada lo usa y no lee ningún dispositivo ni red.",
+        "Außerdem enthält er ein Modell der Prüfung eines signierten Aktualisierungspakets für einen Knoten und des Zurücksetzens eines fehlerhaften; noch nutzt es nichts, und es liest weder Gerät noch Netz.",
+        "Il contient aussi un modèle de la vérification d'un paquet de mise à jour signé pour un nœud et du retour arrière d'un paquet défectueux ; rien ne l'utilise encore et il ne lit ni appareil ni réseau.",
+        "Contiene inoltre un modello della verifica di un pacchetto di aggiornamento firmato per un nodo e del ripristino di uno difettoso; ancora nulla lo usa e non legge alcun dispositivo né rete.",
+        "ノード向けの署名付き更新パッケージの検証と、不良パッケージのロールバックのモデルもあります。まだどこからも使われておらず、機器やネットワークは読みません。",
+        "还包含节点签名更新包校验与故障包回滚的模型；目前尚无任何代码使用它，也不读取任何设备或网络。",
+        "Tem ainda um modelo da verificação de um pacote de atualização assinado para um nó e da reversão de um pacote defeituoso; ainda nada o usa e não lê qualquer dispositivo nem rede.",
+    ],
 }
 
 PARTIAL_HONESTY = [
@@ -143,3 +233,42 @@ _TESTS = ["Automated tests with synthetic data and stand-ins; no real equipment,
 def partial_status_rows(status_rows):
     """The default rows with the software and tests lines replaced."""
     return [("🟠", status_rows[0][1], _SOFTWARE), ("🟠", status_rows[1][1], _TESTS), status_rows[2], status_rows[3]]
+
+
+# The same for the repositories whose first pieces are not the audio chain.
+PIECES_HONESTY = [
+    "**Where it stands:** version 0.0.1. Beyond the skeleton there are first working pieces, tried only with automated tests on a PC; the rest of the features below are planned. Nothing has been tried on real hardware.",
+    "**Dónde está:** versión 0.0.1. Además del esqueleto hay unas primeras piezas que funcionan, probadas solo con pruebas automáticas en un PC; el resto de las funciones de abajo están previstas. Nada se ha probado en hardware real.",
+    "**Stand:** Version 0.0.1. Über das Grundgerüst hinaus gibt es erste funktionierende Teile, nur mit automatischen Tests am PC erprobt; die übrigen unten beschriebenen Funktionen sind geplant. Nichts wurde auf echter Hardware erprobt.",
+    "**Où en est le projet :** version 0.0.1. Au-delà de l'ébauche, il y a de premières pièces qui fonctionnent, essayées seulement avec des tests automatiques sur PC ; les autres fonctions décrites ci-dessous sont prévues. Rien n'a été essayé sur du matériel réel.",
+    "**A che punto è:** versione 0.0.1. Oltre allo scheletro ci sono i primi pezzi funzionanti, provati solo con test automatici su PC; le altre funzioni descritte sotto sono previste. Nulla è stato provato su hardware reale.",
+    "**現状:** バージョン0.0.1。骨組みに加えて、動作する最初の部品があり、PC上の自動テストでのみ確認しています。以下のその他の機能は予定です。実機では何も試していません。",
+    "**现状：** 0.0.1 版本。除骨架外，已有首批可运行的部分，仅在 PC 上通过自动化测试验证；下述其余功能均为计划内容。尚未在真实硬件上做任何试验。",
+    "**Ponto da situação:** versão 0.0.1. Para além do esqueleto, há umas primeiras peças que funcionam, experimentadas apenas com testes automáticos num PC; as restantes funções descritas abaixo estão previstas. Nada foi experimentado em hardware real.",
+]
+
+_PIECES_SOFTWARE = [
+    "Partly written: the first pieces exist; the rest of the planned features are not written.",
+    "Escrito en parte: existen las primeras piezas; el resto de las funciones previstas no está escrito.",
+    "Teilweise geschrieben: die ersten Teile sind da; die übrigen geplanten Funktionen fehlen.",
+    "Écrit en partie : les premières pièces existent ; les autres fonctions prévues ne sont pas écrites.",
+    "Scritto in parte: esistono i primi pezzi; le altre funzioni previste non sono scritte.",
+    "一部実装済み。最初の部品はありますが、その他の予定機能は未実装です。",
+    "部分已编写：首批部分已有，其余计划功能尚未编写。",
+    "Escrito em parte: existem as primeiras peças; as restantes funções previstas não estão escritas.",
+]
+_PIECES_TESTS = [
+    "Automated tests on a PC with made-up data; no real equipment.",
+    "Pruebas automáticas en un PC con datos inventados; sin equipos reales.",
+    "Automatische Tests am PC mit erfundenen Daten; keine echten Geräte.",
+    "Tests automatiques sur PC avec des données inventées ; aucun matériel réel.",
+    "Test automatici su PC con dati inventati; nessun apparecchio reale.",
+    "PC上で作成したデータによる自動テスト。実機は使っていません。",
+    "在 PC 上使用构造数据的自动化测试；未使用真实设备。",
+    "Testes automáticos num PC com dados inventados; sem equipamento real.",
+]
+
+
+def pieces_status_rows(status_rows):
+    """The default rows with the software and tests lines of a repository with first pieces."""
+    return [("🟠", status_rows[0][1], _PIECES_SOFTWARE), ("🟠", status_rows[1][1], _PIECES_TESTS), status_rows[2], status_rows[3]]

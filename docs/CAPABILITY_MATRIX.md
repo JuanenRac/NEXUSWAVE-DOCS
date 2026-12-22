@@ -1,6 +1,6 @@
 # Capability matrix
 
-Every repository is in scaffolding maturity: a minimal structure with tests, no validated function.
+Every repository is in scaffolding maturity: nothing is validated on real hardware. Some hold first working pieces, tried only with automated tests and in simulation; each README says which.
 
 | Repository | Role | Stack | Family |
 |---|---|---|---|
