@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- The README generator states what the chain status work added to NEXUSWAVE-CORE (chain status contract and version compatibility), NEXUSWAVE-MONITORING (chain alarm rules and configuration file), NEXUSWAVE-UI (chain view component) and NEXUSWAVE-TOOLS (manifest check command), and that the NEXUSWAVE-STUDIO refresh interval and API errors are now configured and typed, in the eight languages, with the state line and state rows that say the work is partial and tried only in simulation.
 - The README generator states what the audio chain work added to NEXUSWAVE-AUDIO-DSP (chain status model), NEXUSWAVE-NODE-IP-MPX (RTP audio input, buffer, chain status publisher), NEXUSWAVE-API (chain route and MQTT topic), NEXUSWAVE-SERVER (chain route and subscriber), NEXUSWAVE-STUDIO (chain view) and NEXUSWAVE-SDK (chain client), in the eight languages, with a state line and state rows that say the work is partial and tried only in simulation.
 - The decisions list the audio over IP format and where the audio chain status is published, served and read.
 - The README generator states that NEXUSWAVE-AUDIO-DSP has an optional peak limiter for the composite, off by default, in the status row and the feature list, in the eight languages.

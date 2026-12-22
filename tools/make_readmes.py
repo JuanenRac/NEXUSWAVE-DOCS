@@ -22,7 +22,7 @@ TEXT = {**text_a.TEXT, **text_b.TEXT, **text_c.TEXT}
 GITHUB = "https://github.com/JuanenRac/"
 
 # Repositories that are beyond the skeleton without being finished: a state line and rows that say so.
-_PARTIAL = ("NODE-IP-MPX", "API", "SERVER", "STUDIO", "SDK")
+_PARTIAL = ("NODE-IP-MPX", "API", "SERVER", "STUDIO", "SDK", "CORE", "MONITORING", "UI", "TOOLS")
 HONESTY_BY_REPO = {**common.HONESTY_BY_REPO, **{key: today.PARTIAL_HONESTY for key in _PARTIAL}}
 STATUS_BY_REPO = {**common.STATUS_BY_REPO, **{key: today.partial_status_rows(common.STATUS_ROWS) for key in _PARTIAL}}
 
