@@ -31,7 +31,7 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-**Stand:** Version 0.0.1 ist ein Grundgerüst. Vorhanden ist eine minimale Struktur mit ihren Tests; die unten beschriebenen Funktionen sind geplant. Nichts wurde auf echter Hardware erprobt.
+**Stand:** Version 0.0.1. Über das Grundgerüst hinaus gibt es erste funktionierende Teile, nur mit automatischen Tests am PC erprobt; die übrigen unten beschriebenen Funktionen sind geplant. Nichts wurde auf echter Hardware erprobt.
 
 ## Überblick
 
@@ -51,8 +51,8 @@ Das DT-Monogramm des Logos gehört zu Digit@lion Technologies.
 
 | Bereich | Stand | Bedeutung |
 |---|---|---|
-| Software | 🟠 | Minimales Grundgerüst; die geplanten Funktionen fehlen. |
-| Tests | 🟠 | Die Tests decken nur das Grundgerüst ab. |
+| Software | 🟠 | Teilweise geschrieben: die ersten Teile sind da; die übrigen geplanten Funktionen fehlen. |
+| Tests | 🟠 | Automatische Tests am PC mit erfundenen Daten; keine echten Geräte. |
 | Hardware | 🔴 | Nichts lief auf echter Hardware. |
 | Dokumentation | 🟠 | Acht README und erste Notizen; wächst mit dem Code. |
 
