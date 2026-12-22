@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.0.2] - First release
+
 - The README generator writes the version of each repository, read from its manifest, instead of one number for the whole family; the compatibility and security pages no longer say that every repository is at 0.0.1 or that no release key is configured.
 - The generator of the READMEs says that the updater ships the public release key of the family, in the eight languages.
 
