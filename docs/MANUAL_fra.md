@@ -104,7 +104,7 @@ La langue se choisit en haut (huit langues), à côté du thème de couleurs.
 * **Alarmes** : les actives, les plus graves d'abord, avec la marche à suivre, et l'historique.
 * **Chaîne audio** : niveau, dérive d'horloge, paquets reçus et perdus, limiteur de crêtes et RDS de chaque nœud. Les valeurs marquées comme simulées n'ont pas été mesurées. Les vrais nœuds n'arrivent dans cette vue que par un broker MQTT (`NEXUSWAVE_MQTT_URL`), et aucun micrologiciel de nœud n'y publie encore.
 * **Comptes**, **Mises à jour**, **Système** et **Aide et à propos**.
-* **RDS** : vérifie les réglages RDS d'une station, les enregistre dans un fichier et le rouvre. Il n'envoie rien à aucun nœud et n'a pas été essayé dans un navigateur ; NEXUSWAVE-NODE-RDS décrit le fichier dans `docs/RDS.md`, et son codeur ne fonctionne que dans des tests sur ordinateur.
+* **RDS** : vérifie les réglages RDS d'une station, les enregistre dans un fichier et le rouvre. Un opérateur, technicien ou administrateur connecté peut aussi les envoyer à un nœud RDS par le serveur, après avoir choisi le nœud et confirmé ; la réponse du nœud figure avec les ordres aux nœuds. L'envoi n'a pas été essayé avec un nœud réel ; NEXUSWAVE-NODE-RDS décrit les réglages dans `docs/RDS.md`, et la sous-porteuse n'est pas encore produite sur sa puce.
 
 Dans Studio, un administrateur, technicien ou opérateur connecté peut identifier un nœud et arrêter un émetteur (le redémarrage n'est proposé qu'aux administrateurs et aux techniciens). Studio ne démarre jamais un émetteur.
 
