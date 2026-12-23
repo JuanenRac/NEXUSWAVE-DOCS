@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- README texts of NEXUSWAVE-NODE-RDS and NEXUSWAVE-STUDIO: the RDS coder, its settings and the RDS editor.
 - Common documentation: installation, ports and settings that have to agree, sequences and tests of the ecosystem; the interfaces and the threat model are now tables and the architecture has a diagram. Tests check the links, the capability matrix against the catalogue and, with the server next to it, the routes and ports named.
 
 ### Changed
