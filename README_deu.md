@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 
 NEXUSWAVE ist eine modulare Plattform aus Knoten, Teilsystemen und Werkzeugen, um analogen UKW-Rundfunk zu erzeugen, zu verarbeiten, zu verteilen, zu überwachen und zu steuern. Sie arbeitet mit MPX im Basisband; sie erzeugt und verstärkt kein HF-Signal.
 
-Dieses Repository enthält die öffentliche Dokumentation des Ökosystems, die Marke und die Skripte, die die acht README-Dateien, die Banner und die Diagramme jedes NEXUSWAVE-Repositorys erzeugen, damit sie bei Änderungen neu erstellt werden können.
+Dieses Repository enthält die öffentliche Dokumentation des Ökosystems, die Marke und die Skripte, die die acht README-Dateien, die Banner und die Diagramme jedes NEXUSWAVE-Repositorys erzeugen, damit sie bei Änderungen neu erstellt werden können. Das [Benutzer- und Installationshandbuch](docs/MANUAL_deu.md) beschreibt, wie man das Vorhandene ausprobiert und installiert.
 
 Das DT-Monogramm des Logos gehört zu Digit@lion Technologies.
 
