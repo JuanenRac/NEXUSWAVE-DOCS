@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Common documentation: installation, ports and settings that have to agree, sequences and tests of the ecosystem; the interfaces and the threat model are now tables and the architecture has a diagram. Tests check the links, the capability matrix against the catalogue and, with the server next to it, the routes and ports named.
+
 ### Changed
 
 - Screenshot entries for the NEXUSWAVE-HMI-LOCAL screens and for the accounts, second factor, updates and theme pictures of NEXUSWAVE-STUDIO, in eight languages.

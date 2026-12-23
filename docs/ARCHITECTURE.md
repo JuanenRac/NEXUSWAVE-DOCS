@@ -10,3 +10,13 @@ Nodes do the signal work and keep working on their own. NEXUSWAVE-SERVER knows t
 - Accounts and data: kept by NEXUSWAVE-SERVER in its data folder; the accounts panel is in NEXUSWAVE-STUDIO.
 - Updates of the server and Studio: a maintenance helper of NEXUSWAVE-SERVER that listens on a local socket verifies and installs them; off by default.
 - RF generation and amplification are outside the platform.
+
+```
+ audio source --RTP--> node --MPX--> (outside the platform: transmitter)
+                        |
+                        | MQTT or HTTP
+                        v
+                  NEXUSWAVE-SERVER <--HTTP/WebSocket-- Studio, phone, watch, screen, SDK
+```
+
+See [INTERFACES.md](INTERFACES.md), [SEQUENCES.md](SEQUENCES.md), [CONFIGURATION.md](CONFIGURATION.md), [INSTALL.md](INSTALL.md), [SECURITY_BASELINE.md](SECURITY_BASELINE.md), [THREAT_MODEL.md](THREAT_MODEL.md) and [TESTING.md](TESTING.md).

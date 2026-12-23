@@ -1,3 +1,15 @@
 # Threat model
 
-First version. Assets: control of broadcast equipment, the audio chain, credentials. Threats: unauthenticated commands, replayed commands, a false node, tampered updates, exposure of the server to an untrusted network. A bearer token protects the HTTP message route of the server. The server leaves reading open by default; a read token or a login can be required, both off by default in the server, and the installer turns the login on. Accounts with roles, an optional second factor and an audit log exist when the server has a data folder, and have not been run on a real machine. The server itself speaks plain HTTP, so reach it over a network only through HTTPS. Node identity is not implemented and the server adds no authentication of its own to MQTT. Use it only on a trusted bench.
+First version. Assets: control of broadcast equipment, the audio chain, credentials. Nothing here has been checked on a real installation or by an outside review.
+
+| Threat | What exists | What is missing |
+|---|---|---|
+| Orders without authorisation | no running node takes commands; a command guard exists in the firmware base | authentication of orders |
+| Replayed orders | request identifier and expiry in the contract and the guard | use by a running node |
+| A false node | the ingest token for HTTP | identity of each node; authentication of MQTT |
+| False audio | none | protection of the RTP stream |
+| Tampered updates | signature and SHA-256 checked before installing; off by default | trial on a real machine |
+| Server exposed to an untrusted network | loopback by default, HTTPS front, login in an installation, limit of failed attempts | outside review |
+| Stolen data folder | scrypt hashes, encrypted second factor secrets | the key sits beside them |
+
+Critical protections of equipment are physical or in an independent controller. Use the platform only on a trusted bench.
