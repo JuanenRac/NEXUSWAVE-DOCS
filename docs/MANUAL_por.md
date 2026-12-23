@@ -16,9 +16,9 @@
 | NEXUSWAVE-STUDIO | consola web: nós, alarmes, cadeia de áudio, contas, atualizações, sistema |
 | NEXUSWAVE-MONITORING | um programa que gera alarmes a partir das leituras dos nós |
 | Firmware dos nós (ESP32-P4-ETH) | rede, definições pela porta série e atualizações assinadas; a função de cada nó não corre na placa (o NODE-IP-MPX calcula a sua cadeia de áudio e descarta-a) |
-| NEXUSWAVE-HMI-LOCAL | primeiro firmware de um ecrã de estado de 7 polegadas; não executado na placa |
-| NEXUSWAVE-ANDROID | aplicação do telemóvel: estado da ligação e nós; sem versão publicada, compila-se |
-| NEXUSWAVE-WATCH-ANDROID | ainda não se liga a nada |
+| NEXUSWAVE-HMI-LOCAL | estado, alarmes e, se ativadas, ações do operador num ecrã de 7 polegadas; não executado na placa |
+| NEXUSWAVE-ANDROID | aplicação do telemóvel: estado, alarmes, cadeias e ordens confirmadas; sem versão publicada, compila-se |
+| NEXUSWAVE-WATCH-ANDROID | estado, alarmes, cadeias e RDS; confirma alarmes após uma confirmação; sem release, compilada a partir do código |
 | NEXUSWAVE-AUDIO-DSP | bibliotecas: MPX, RDS e um processador de áudio para radiodifusão; sem interface própria |
 
 ## Experimentar num só computador
@@ -145,9 +145,9 @@ Um nó não se anuncia ao servidor: não aparecerá no Studio. O NODE-IP-MPX pod
 
 ## Ecrã, telemóvel e relógio
 
-* **Ecrã** (Guition JC1060P470C): mostra a cadeia de áudio lida do servidor por HTTP sem cifra e apenas lê. Compile com o fluxo `Firmware check` e siga `docs/SCREEN.md`; guarde antes uma cópia da memória flash. As definições, com a palavra-passe do Wi-Fi e o token, são guardadas sem cifra. O servidor de uma instalação só aceita HTTP sem cifra na própria máquina, pelo que, tal como fica instalado, um ecrã na rede não consegue alcançá-lo.
-* **Telemóvel** (Android 8 ou posterior): compile com `./gradlew assembleDebug` (SDK do Android e JDK 21) e instale o APK. Introduza o endereço HTTPS (porto 18543) e a impressão digital do certificado e inicie sessão. Mostra a ligação e os nós e permite aos papéis autorizados procurar e instalar atualizações e guardar uma cópia. Não mostra os alarmes e nunca inicia uma emissão.
-* **Relógio**: a aplicação ainda não tem ligação ao servidor.
+* **Ecrã** (Guition JC1060P470C): Lê do servidor, por HTTP sem cifra, a cadeia de áudio, os nós e os alarmes; só lê enquanto as ações do operador não forem ativadas. Compile com o fluxo `Firmware check` e siga `docs/SCREEN.md`; guarde antes uma cópia da memória flash. As definições, com a palavra-passe do Wi-Fi e o token, são guardadas sem cifra. O servidor de uma instalação só aceita HTTP sem cifra na própria máquina, pelo que, tal como fica instalado, um ecrã na rede não consegue alcançá-lo.
+* **Telemóvel** (Android 8 ou posterior): compile com `./gradlew assembleDebug` (SDK do Android e JDK 21) e instale o APK. Introduza o endereço HTTPS (porto 18543) e a impressão digital do certificado e inicie sessão. Mostra a ligação, os nós, os alarmes, o áudio e o RDS e as cadeias principal e de reserva; os papéis autorizados confirmam alarmes, dão ordens, procuram e instalam atualizações e guardam uma cópia. Uma emissão só arranca se a permitir na página de ordens e a confirmar.
+* **Relógio**: compile com `./gradlew -PnexuswaveWear :wear:assembleDebug` e instale o APK. Liga-se por HTTPS (porta 18543) depois de comparar a impressão digital do certificado, inicia sessão ou recebe a sessão enviada pelo telemóvel. Mostra os nós, os níveis de áudio e o RDS, os alarmes e as cadeias, e confirma um alarme após uma confirmação se o papel o permitir; não envia ordens a nós nem a cadeias. Não foi executada num relógio.
 
 ## Atualizador e ferramentas
 

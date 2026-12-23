@@ -16,9 +16,9 @@
 | NEXUSWAVE-STUDIO | web console: nodes, alarms, audio chain, accounts, updates, system |
 | NEXUSWAVE-MONITORING | a program that raises alarms from the readings of the nodes |
 | Node firmware (ESP32-P4-ETH) | network, settings on the serial port and signed updates; the function of each node is not running on the board (NODE-IP-MPX computes its audio chain and discards it) |
-| NEXUSWAVE-HMI-LOCAL | first firmware of a 7-inch status screen; not run on the board |
-| NEXUSWAVE-ANDROID | phone app: link state and nodes; no release, built from source |
-| NEXUSWAVE-WATCH-ANDROID | does not connect to anything yet |
+| NEXUSWAVE-HMI-LOCAL | status, alarms and, when switched on, operator actions on a 7-inch screen; not run on the board |
+| NEXUSWAVE-ANDROID | phone app: state, alarms, chains and confirmed orders; no release, built from source |
+| NEXUSWAVE-WATCH-ANDROID | state, alarms, chains and RDS; acknowledges alarms after a confirmation; no release, built from source |
 | NEXUSWAVE-AUDIO-DSP | libraries: MPX, RDS and a broadcast audio processor; no screen of its own |
 
 ## Try it on one computer
@@ -145,9 +145,9 @@ A node does not announce itself to the server: it will not appear in Studio. NOD
 
 ## Screen, phone and watch
 
-* **Screen** (Guition JC1060P470C): shows the audio chain read from the server over plain HTTP and only reads. Build it with the `Firmware check` workflow and follow `docs/SCREEN.md`; keep a copy of the flash first. Its settings, with the Wi-Fi password and the token, are stored unencrypted. The server of an installation listens in plain HTTP only on its own machine, so a screen on the network cannot reach it as installed; this has not been solved yet.
-* **Phone** (Android 8 or later): build with `./gradlew assembleDebug` (Android SDK and JDK 21) and install the APK. Enter the HTTPS address (port 18543) and the certificate fingerprint, then sign in. It shows the link and the nodes, and lets the roles that may do it check and install updates and save a backup. It does not show alarms and never starts a transmission.
-* **Watch**: the application has no connection to the server yet.
+* **Screen** (Guition JC1060P470C): shows the audio chain, the nodes and the alarms read from the server over plain HTTP; it only reads unless the operator actions are switched on. Build it with the `Firmware check` workflow and follow `docs/SCREEN.md`; keep a copy of the flash first. Its settings, with the Wi-Fi password and the token, are stored unencrypted. The server of an installation listens in plain HTTP only on its own machine, so a screen on the network cannot reach it as installed; this has not been solved yet.
+* **Phone** (Android 8 or later): build with `./gradlew assembleDebug` (Android SDK and JDK 21) and install the APK. Enter the HTTPS address (port 18543) and the certificate fingerprint, then sign in. It shows the link, the nodes, the alarms, the audio and RDS and the main and backup chains; the roles that may do it acknowledge alarms, give orders, check and install updates and save a backup. A transmission is only started after you allow it on the orders page and confirm it.
+* **Watch**: build with `./gradlew -PnexuswaveWear :wear:assembleDebug` and install the APK. It connects over HTTPS (port 18543) after you compare the certificate fingerprint, signs in or takes the session sent by the phone. It shows the nodes, the audio levels and RDS, the alarms and the chains, and acknowledges an alarm after a confirmation if the role may; it sends no order to a node or a chain. It has not run on a watch.
 
 ## Updater and tools
 
