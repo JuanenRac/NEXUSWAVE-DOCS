@@ -104,7 +104,7 @@ The language is chosen at the top (eight languages), beside the colour theme.
 * **Alarms**: the active ones, worst first, with what to do, and the history.
 * **Audio chain**: level, clock drift, packets received and lost, peak limiter and RDS of each node. Values marked as simulated were not measured. Real nodes reach this view only through an MQTT broker (`NEXUSWAVE_MQTT_URL`), and no node firmware publishes to it yet.
 * **Accounts**, **Updates**, **System**, and **Help and about**.
-* **RDS**: checks the RDS settings of a station, saves them to a file and opens it again. It sends nothing to any node and has not been tried in a browser; NEXUSWAVE-NODE-RDS describes the file in `docs/RDS.md`, and its coder runs only in tests on a computer.
+* **RDS**: checks the RDS settings of a station, saves them to a file and opens it again. A signed in operator, technician or administrator can also send them to an RDS node through the server, after choosing the node and confirming; the answer of the node appears with the node orders. Sending has not been tried with a real node; NEXUSWAVE-NODE-RDS describes the settings in `docs/RDS.md`, and the subcarrier is not generated on its chip yet.
 
 In Studio, a signed-in administrator, technician or operator can identify a node and stop a transmitter (restart is offered to administrators and technicians only). Studio never starts a transmitter.
 
