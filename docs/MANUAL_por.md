@@ -102,6 +102,7 @@ O idioma escolhe-se no topo (oito idiomas), ao lado do tema de cores.
 * **Alarmes**: os ativos, os piores primeiro, com o que fazer, e o histórico.
 * **Cadeia de áudio**: nível, desvio do relógio, pacotes recebidos e perdidos, limitador de picos e RDS de cada nó. Os valores marcados como simulados não foram medidos. Os nós reais só chegam a esta vista através de um broker MQTT (`NEXUSWAVE_MQTT_URL`), e nenhum firmware de nó publica ainda nele.
 * **Contas**, **Atualizações**, **Sistema** e **Ajuda e acerca de**.
+* **RDS**: verifica as definições RDS de uma estação, guarda-as num ficheiro e volta a abri-lo. Não envia nada a nenhum nó e não foi experimentado num navegador; o NEXUSWAVE-NODE-RDS descreve o ficheiro em `docs/RDS.md`, e o seu codificador só funciona em testes no computador.
 
 O Studio não tem controlos para enviar ordens a um nó.
 

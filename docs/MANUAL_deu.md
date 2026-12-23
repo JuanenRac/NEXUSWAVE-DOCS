@@ -102,6 +102,7 @@ Die Sprache wird oben gewählt (acht Sprachen), neben dem Farbschema.
 * **Alarme**: die aktiven, die schwersten zuerst, mit Handlungshinweis, und der Verlauf.
 * **Audiokette**: Pegel, Taktabweichung, empfangene und verlorene Pakete, Spitzenbegrenzer und RDS jedes Knotens. Als simuliert markierte Werte wurden nicht gemessen. Echte Knoten erreichen diese Ansicht nur über einen MQTT-Broker (`NEXUSWAVE_MQTT_URL`), und noch keine Knoten-Firmware veröffentlicht dorthin.
 * **Konten**, **Updates**, **System** sowie **Hilfe und Info**.
+* **RDS**: prüft die RDS-Einstellungen eines Senders, speichert sie in eine Datei und öffnet diese wieder. An Knoten wird nichts gesendet, und er ist in keinem Browser erprobt; NEXUSWAVE-NODE-RDS beschreibt die Datei in `docs/RDS.md`, und sein Coder läuft nur in Tests auf dem Rechner.
 
 Studio hat keine Bedienelemente, um Befehle an Knoten zu senden.
 

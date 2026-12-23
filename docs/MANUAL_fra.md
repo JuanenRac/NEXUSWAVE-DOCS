@@ -102,6 +102,7 @@ La langue se choisit en haut (huit langues), à côté du thème de couleurs.
 * **Alarmes** : les actives, les plus graves d'abord, avec la marche à suivre, et l'historique.
 * **Chaîne audio** : niveau, dérive d'horloge, paquets reçus et perdus, limiteur de crêtes et RDS de chaque nœud. Les valeurs marquées comme simulées n'ont pas été mesurées. Les vrais nœuds n'arrivent dans cette vue que par un broker MQTT (`NEXUSWAVE_MQTT_URL`), et aucun micrologiciel de nœud n'y publie encore.
 * **Comptes**, **Mises à jour**, **Système** et **Aide et à propos**.
+* **RDS** : vérifie les réglages RDS d'une station, les enregistre dans un fichier et le rouvre. Il n'envoie rien à aucun nœud et n'a pas été essayé dans un navigateur ; NEXUSWAVE-NODE-RDS décrit le fichier dans `docs/RDS.md`, et son codeur ne fonctionne que dans des tests sur ordinateur.
 
 Studio n'a pas de commandes pour envoyer des ordres à un nœud.
 
