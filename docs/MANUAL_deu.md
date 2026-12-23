@@ -105,7 +105,7 @@ Die Sprache wird oben gewählt (acht Sprachen), neben dem Farbschema.
 * **Alarme**: die aktiven, die schwersten zuerst, mit Handlungshinweis, und der Verlauf.
 * **Audiokette**: Pegel, Taktabweichung, empfangene und verlorene Pakete, Spitzenbegrenzer und RDS jedes Knotens. Als simuliert markierte Werte wurden nicht gemessen. Echte Knoten erreichen diese Ansicht nur über einen MQTT-Broker (`NEXUSWAVE_MQTT_URL`), und noch keine Knoten-Firmware veröffentlicht dorthin.
 * **Konten**, **Updates**, **System** sowie **Hilfe und Info**.
-* **RDS**: prüft die RDS-Einstellungen eines Senders, speichert sie in eine Datei und öffnet diese wieder. An Knoten wird nichts gesendet, und er ist in keinem Browser erprobt; NEXUSWAVE-NODE-RDS beschreibt die Datei in `docs/RDS.md`, und sein Coder läuft nur in Tests auf dem Rechner.
+* **RDS**: prüft die RDS-Einstellungen eines Senders, speichert sie in eine Datei und öffnet diese wieder. Ein angemeldeter Bediener, Techniker oder Administrator kann sie auch über den Server an einen RDS-Knoten senden, nach Wahl des Knotens und Bestätigung; die Antwort des Knotens erscheint bei den Befehlen an Knoten. Das Senden wurde nicht mit einem echten Knoten erprobt; NEXUSWAVE-NODE-RDS beschreibt die Einstellungen in `docs/RDS.md`, und der Hilfsträger wird auf seinem Chip noch nicht erzeugt.
 
 In Studio kann ein angemeldeter Administrator, Techniker oder Bediener einen Knoten identifizieren und einen Sender stoppen (Neustart wird nur Administratoren und Technikern angeboten). Studio startet nie einen Sender.
 

@@ -105,7 +105,7 @@ La lingua si sceglie in alto (otto lingue), accanto al tema di colori.
 * **Allarmi**: quelli attivi, i peggiori per primi, con cosa fare, e la cronologia.
 * **Catena audio**: livello, deriva del clock, pacchetti ricevuti e persi, limitatore di picco e RDS di ogni nodo. I valori indicati come simulati non sono stati misurati. I nodi reali arrivano in questa vista solo tramite un broker MQTT (`NEXUSWAVE_MQTT_URL`), e nessun firmware di nodo vi pubblica ancora.
 * **Account**, **Aggiornamenti**, **Sistema** e **Aiuto e informazioni**.
-* **RDS**: controlla le impostazioni RDS di un'emittente, le salva in un file e lo riapre. Non invia nulla a nessun nodo e non è stato provato in un browser; NEXUSWAVE-NODE-RDS descrive il file in `docs/RDS.md`, e il suo codificatore funziona solo nei test sul computer.
+* **RDS**: controlla le impostazioni RDS di un'emittente, le salva in un file e lo riapre. Un operatore, tecnico o amministratore connesso può anche inviarle a un nodo RDS tramite il server, dopo aver scelto il nodo e confermato; la risposta del nodo compare tra gli ordini ai nodi. L'invio non è stato provato con un nodo reale; NEXUSWAVE-NODE-RDS descrive le impostazioni in `docs/RDS.md`, e la sottoportante non è ancora generata sul suo chip.
 
 In Studio un amministratore, tecnico o operatore che ha effettuato l'accesso può identificare un nodo e fermare un trasmettitore (il riavvio è offerto solo ad amministratori e tecnici). Studio non avvia mai un trasmettitore.
 

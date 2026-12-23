@@ -3,6 +3,8 @@
 ## [Unreleased]
 
 - NEXUSWAVE-IOS, the iPhone application, in the list of repositories, with its README words in eight languages, its figures, its workflows on macOS (tests, build for the simulator and a manual unsigned build) and its launchers.
+- README sources: the RDS settings can be sent from Studio through the server to an RDS node (not tried on real hardware).
+
 ### Changed
 
 - Manual (eight languages): an operator may not restart a node, the server limits each address to 300 requests a minute by default, the node orders panel of Studio, and the screen signs an idle operator out after 15 minutes.
