@@ -92,6 +92,8 @@ There is no default account. An installation asks for a sign-in to read.
 | operator | yes | yes | no | no |
 | observer | yes | no | no | no |
 
+An operator sends every order except `restart`: only an administrator or a technician restarts a node. The server also answers at most 300 requests a minute to one address (`NEXUSWAVE_RATE_LIMIT_PER_MINUTE`, `0`: no limit).
+
 The session lives only in the page: reloading signs you out. The administrator token keeps working and is the way back in if a password or a second factor is lost.
 
 ## Using Studio
@@ -104,7 +106,7 @@ The language is chosen at the top (eight languages), beside the colour theme.
 * **Accounts**, **Updates**, **System**, and **Help and about**.
 * **RDS**: checks the RDS settings of a station, saves them to a file and opens it again. It sends nothing to any node and has not been tried in a browser; NEXUSWAVE-NODE-RDS describes the file in `docs/RDS.md`, and its coder runs only in tests on a computer.
 
-Studio has no controls to send orders to a node.
+In Studio, a signed-in administrator, technician or operator can identify a node and stop a transmitter (restart is offered to administrators and technicians only). Studio never starts a transmitter.
 
 ## Alarms
 
@@ -145,7 +147,7 @@ A node does not announce itself to the server: it will not appear in Studio. NOD
 
 ## Screen, phone and watch
 
-* **Screen** (Guition JC1060P470C): shows the audio chain, the nodes and the alarms read from the server over plain HTTP; it only reads unless the operator actions are switched on. Build it with the `Firmware check` workflow and follow `docs/SCREEN.md`; keep a copy of the flash first. Its settings, with the Wi-Fi password and the token, are stored unencrypted. The server of an installation listens in plain HTTP only on its own machine, so a screen on the network cannot reach it as installed; this has not been solved yet.
+* **Screen** (Guition JC1060P470C): shows the audio chain, the nodes and the alarms read from the server over plain HTTP; it only reads unless the operator actions are switched on. Build it with the `Firmware check` workflow and follow `docs/SCREEN.md`; keep a copy of the flash first. Its settings, with the Wi-Fi password and the token, are stored unencrypted. The server of an installation listens in plain HTTP only on its own machine, so a screen on the network cannot reach it as installed; this has not been solved yet. A signed-in operator is signed out after 15 minutes without a touch (set on the screen; 0: never), and restarting a node is not offered to the operator role.
 * **Phone** (Android 8 or later): build with `./gradlew assembleDebug` (Android SDK and JDK 21) and install the APK. Enter the HTTPS address (port 18543) and the certificate fingerprint, then sign in. It shows the link, the nodes, the alarms, the audio and RDS and the main and backup chains; the roles that may do it acknowledge alarms, give orders, check and install updates and save a backup. A transmission is only started after you allow it on the orders page and confirm it.
 * **Watch**: build with `./gradlew -PnexuswaveWear :wear:assembleDebug` and install the APK. It connects over HTTPS (port 18543) after you compare the certificate fingerprint, signs in or takes the session sent by the phone. It shows the nodes, the audio levels and RDS, the alarms and the chains, and acknowledges an alarm after a confirmation if the role may; it sends no order to a node or a chain. It has not run on a watch.
 
