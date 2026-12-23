@@ -93,6 +93,8 @@ Il n'y a aucun compte par défaut. Une installation exige une connexion pour lir
 | opérateur | oui | oui | non | non |
 | observateur | oui | non | non | non |
 
+Un opérateur envoie tous les ordres sauf `restart` : seul un administrateur ou un technicien redémarre un nœud. De plus, le serveur répond au plus à 300 requêtes par minute d'une même adresse (`NEXUSWAVE_RATE_LIMIT_PER_MINUTE`, `0` : aucune limite).
+
 La session n'existe que dans la page : un rechargement déconnecte. Le jeton d'administrateur reste valable et permet de revenir si un mot de passe ou un second facteur est perdu.
 
 ## Utiliser Studio
@@ -105,7 +107,7 @@ La langue se choisit en haut (huit langues), à côté du thème de couleurs.
 * **Comptes**, **Mises à jour**, **Système** et **Aide et à propos**.
 * **RDS** : vérifie les réglages RDS d'une station, les enregistre dans un fichier et le rouvre. Il n'envoie rien à aucun nœud et n'a pas été essayé dans un navigateur ; NEXUSWAVE-NODE-RDS décrit le fichier dans `docs/RDS.md`, et son codeur ne fonctionne que dans des tests sur ordinateur.
 
-Studio n'a pas de commandes pour envoyer des ordres à un nœud.
+Dans Studio, un administrateur, technicien ou opérateur connecté peut identifier un nœud et arrêter un émetteur (le redémarrage n'est proposé qu'aux administrateurs et aux techniciens). Studio ne démarre jamais un émetteur.
 
 ## Alarmes
 
@@ -146,7 +148,7 @@ Un nœud ne s'annonce pas au serveur : il n'apparaîtra pas dans Studio. NODE-IP
 
 ## Écran, téléphone et montre
 
-* **Écran** (Guition JC1060P470C) : Lit sur le serveur, en HTTP non chiffré, la chaîne audio, les nœuds et les alarmes ; il ne fait que lire tant que les actions de l'opérateur ne sont pas activées. Compilez avec le workflow `Firmware check` et suivez `docs/SCREEN.md` ; sauvegardez d'abord la mémoire flash. Ses réglages, avec le mot de passe Wi-Fi et le jeton, sont stockés en clair. Le serveur d'une installation n'accepte le HTTP non chiffré que sur sa propre machine : tel qu'il est installé, un écran sur le réseau ne peut pas l'atteindre.
+* **Écran** (Guition JC1060P470C) : Lit sur le serveur, en HTTP non chiffré, la chaîne audio, les nœuds et les alarmes ; il ne fait que lire tant que les actions de l'opérateur ne sont pas activées. Compilez avec le workflow `Firmware check` et suivez `docs/SCREEN.md` ; sauvegardez d'abord la mémoire flash. Ses réglages, avec le mot de passe Wi-Fi et le jeton, sont stockés en clair. Le serveur d'une installation n'accepte le HTTP non chiffré que sur sa propre machine : tel qu'il est installé, un écran sur le réseau ne peut pas l'atteindre. Un opérateur connecté est déconnecté après 15 minutes sans toucher l'écran (réglable sur l'écran ; 0 : jamais), et le redémarrage d'un nœud n'est pas proposé au rôle opérateur.
 * **Téléphone** (Android 8 ou plus récent) : compilez avec `./gradlew assembleDebug` (SDK Android et JDK 21) et installez l'APK. Saisissez l'adresse HTTPS (port 18543) et l'empreinte du certificat, puis connectez-vous. Montre la liaison, les nœuds, les alarmes, l'audio et le RDS et les chaînes principale et de secours ; les rôles autorisés acquittent les alarmes, donnent des ordres, cherchent et installent les mises à jour et enregistrent une sauvegarde. Une émission ne démarre que si vous l'autorisez sur la page des ordres et la confirmez.
 * **Montre** : compilez avec `./gradlew -PnexuswaveWear :wear:assembleDebug` et installez l'APK. L'application se connecte en HTTPS (port 18543) après comparaison de l'empreinte du certificat, ouvre une session ou reprend celle envoyée par le téléphone. Elle montre les nœuds, les niveaux audio et le RDS, les alarmes et les chaînes, et acquitte une alarme après confirmation si le rôle le permet ; elle n'envoie aucun ordre à un nœud ni à une chaîne. Elle n'a pas tourné sur une montre.
 

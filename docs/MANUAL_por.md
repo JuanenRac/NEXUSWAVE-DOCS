@@ -93,6 +93,8 @@ Não existe nenhuma conta por omissão. Uma instalação exige iniciar sessão p
 | operador | sim | sim | não | não |
 | observador | sim | não | não | não |
 
+Um operador envia todas as ordens exceto `restart`: só um administrador ou um técnico reinicia um nó. Além disso, o servidor responde no máximo a 300 pedidos por minuto de um mesmo endereço (`NEXUSWAVE_RATE_LIMIT_PER_MINUTE`, `0`: sem limite).
+
 A sessão existe apenas na página: ao recarregar termina. O token de administrador continua válido e é a forma de voltar a entrar se se perder uma palavra-passe ou um segundo fator.
 
 ## Usar o Studio
@@ -105,7 +107,7 @@ O idioma escolhe-se no topo (oito idiomas), ao lado do tema de cores.
 * **Contas**, **Atualizações**, **Sistema** e **Ajuda e acerca de**.
 * **RDS**: verifica as definições RDS de uma estação, guarda-as num ficheiro e volta a abri-lo. Não envia nada a nenhum nó e não foi experimentado num navegador; o NEXUSWAVE-NODE-RDS descreve o ficheiro em `docs/RDS.md`, e o seu codificador só funciona em testes no computador.
 
-O Studio não tem controlos para enviar ordens a um nó.
+No Studio, um administrador, técnico ou operador com sessão iniciada pode identificar um nó e parar um transmissor (reiniciar só é oferecido a administradores e técnicos). O Studio nunca arranca um transmissor.
 
 ## Alarmes
 
@@ -146,7 +148,7 @@ Um nó não se anuncia ao servidor: não aparecerá no Studio. O NODE-IP-MPX pod
 
 ## Ecrã, telemóvel e relógio
 
-* **Ecrã** (Guition JC1060P470C): Lê do servidor, por HTTP sem cifra, a cadeia de áudio, os nós e os alarmes; só lê enquanto as ações do operador não forem ativadas. Compile com o fluxo `Firmware check` e siga `docs/SCREEN.md`; guarde antes uma cópia da memória flash. As definições, com a palavra-passe do Wi-Fi e o token, são guardadas sem cifra. O servidor de uma instalação só aceita HTTP sem cifra na própria máquina, pelo que, tal como fica instalado, um ecrã na rede não consegue alcançá-lo.
+* **Ecrã** (Guition JC1060P470C): Lê do servidor, por HTTP sem cifra, a cadeia de áudio, os nós e os alarmes; só lê enquanto as ações do operador não forem ativadas. Compile com o fluxo `Firmware check` e siga `docs/SCREEN.md`; guarde antes uma cópia da memória flash. As definições, com a palavra-passe do Wi-Fi e o token, são guardadas sem cifra. O servidor de uma instalação só aceita HTTP sem cifra na própria máquina, pelo que, tal como fica instalado, um ecrã na rede não consegue alcançá-lo. A sessão do operador termina após 15 minutos sem tocar no ecrã (ajusta-se no ecrã; 0: nunca) e ao papel de operador não é oferecido reiniciar um nó.
 * **Telemóvel** (Android 8 ou posterior): compile com `./gradlew assembleDebug` (SDK do Android e JDK 21) e instale o APK. Introduza o endereço HTTPS (porto 18543) e a impressão digital do certificado e inicie sessão. Mostra a ligação, os nós, os alarmes, o áudio e o RDS e as cadeias principal e de reserva; os papéis autorizados confirmam alarmes, dão ordens, procuram e instalam atualizações e guardam uma cópia. Uma emissão só arranca se a permitir na página de ordens e a confirmar.
 * **Relógio**: compile com `./gradlew -PnexuswaveWear :wear:assembleDebug` e instale o APK. Liga-se por HTTPS (porta 18543) depois de comparar a impressão digital do certificado, inicia sessão ou recebe a sessão enviada pelo telemóvel. Mostra os nós, os níveis de áudio e o RDS, os alarmes e as cadeias, e confirma um alarme após uma confirmação se o papel o permitir; não envia ordens a nós nem a cadeias. Não foi executada num relógio.
 

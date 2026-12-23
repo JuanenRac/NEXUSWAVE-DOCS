@@ -93,6 +93,8 @@ No hay ninguna cuenta por defecto. Una instalación pide iniciar sesión para le
 | operador | sí | sí | no | no |
 | observador | sí | no | no | no |
 
+Un operador envía todas las órdenes salvo `restart`: solo un administrador o un técnico reinician un nodo. Además, el servidor atiende como máximo 300 peticiones por minuto de una misma dirección (`NEXUSWAVE_RATE_LIMIT_PER_MINUTE`, `0`: sin límite).
+
 La sesión vive solo en la página: al recargar se cierra. El token de administrador sigue valiendo y es la forma de volver a entrar si se pierde una contraseña o un segundo factor.
 
 ## Usar Studio
@@ -105,7 +107,7 @@ El idioma se elige arriba (ocho idiomas), junto al tema de colores.
 * **Cuentas**, **Actualizaciones**, **Sistema** y **Ayuda y acerca de**.
 * **RDS**: comprueba los ajustes RDS de una emisora, los guarda en un fichero y lo vuelve a abrir. No envía nada a ningún nodo y no se ha probado en un navegador; NEXUSWAVE-NODE-RDS describe el fichero en `docs/RDS.md`, y su codificador solo funciona en pruebas en el ordenador.
 
-Studio no tiene controles para enviar órdenes a un nodo.
+En Studio, un administrador, técnico u operador con sesión puede identificar un nodo y parar un transmisor (reiniciar solo se ofrece a administradores y técnicos). Studio nunca arranca un transmisor.
 
 ## Alarmas
 
@@ -146,7 +148,7 @@ Un nodo no se anuncia al servidor: no aparecerá en Studio. NODE-IP-MPX puede ab
 
 ## Pantalla, teléfono y reloj
 
-* **Pantalla** (Guition JC1060P470C): muestra la cadena de audio, los nodos y las alarmas leídos del servidor por HTTP sin cifrar; solo lee salvo que se activen las acciones del operador. Compílala con el flujo `Firmware check` y sigue `docs/SCREEN.md`; guarda antes una copia de la memoria flash. Sus ajustes, con la contraseña del Wi-Fi y el token, se guardan sin cifrar. El servidor de una instalación solo escucha HTTP sin cifrar en su propia máquina, así que tal como queda instalado una pantalla en la red no puede alcanzarlo.
+* **Pantalla** (Guition JC1060P470C): muestra la cadena de audio, los nodos y las alarmas leídos del servidor por HTTP sin cifrar; solo lee salvo que se activen las acciones del operador. Compílala con el flujo `Firmware check` y sigue `docs/SCREEN.md`; guarda antes una copia de la memoria flash. Sus ajustes, con la contraseña del Wi-Fi y el token, se guardan sin cifrar. El servidor de una instalación solo escucha HTTP sin cifrar en su propia máquina, así que tal como queda instalado una pantalla en la red no puede alcanzarlo. La sesión del operador se cierra a los 15 minutos sin tocar la pantalla (se ajusta en ella; 0: nunca) y al rol operador no se le ofrece reiniciar un nodo.
 * **Teléfono** (Android 8 o posterior): compila con `./gradlew assembleDebug` (SDK de Android y JDK 21) e instala el APK. Escribe la dirección HTTPS (puerto 18543) y la huella del certificado, y entra. Muestra el enlace, los nodos, las alarmas, el audio y el RDS y las cadenas principal y de reserva; los roles autorizados reconocen alarmas, dan órdenes, buscan e instalan actualizaciones y guardan una copia. Una emisión solo arranca si la permites en la página de órdenes y la confirmas.
 * **Reloj**: compila con `./gradlew -PnexuswaveWear :wear:assembleDebug` e instala el APK. Se conecta por HTTPS (puerto 18543) después de que compares la huella del certificado, inicia sesión o toma la sesión que envía el móvil. Muestra los nodos, los niveles de audio y el RDS, las alarmas y las cadenas, y reconoce una alarma tras una confirmación si el rol puede; no envía órdenes a nodos ni a cadenas. No ha funcionado en un reloj.
 
