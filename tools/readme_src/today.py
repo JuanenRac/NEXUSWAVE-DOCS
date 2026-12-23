@@ -479,6 +479,72 @@ _NOW = {
 for key, text in _NOW.items():
     EXTRA_TODAY[key] = [f"{old}{new}" if old else new.strip() for old, new in zip(EXTRA_TODAY.get(key, [""] * 8), text)]
 
+# The main and backup chains and the shared themes.
+_LEGS = {
+    'CORE': [
+        ' It also has a model of the main and backup chains, for simulation: the health of each leg, switching rules with locks and manual override, detection of split brain and an event log; it only selects a leg and never switches RF on.',
+        ' Tiene además un modelo de las cadenas principal y de reserva, para simulación: la salud de cada rama, reglas de conmutación con bloqueos y mando manual, detección de doble activo y un registro de eventos; solo elige una rama y nunca enciende la RF.',
+        ' Außerdem gibt es ein Modell der Haupt- und Reservekette für die Simulation: Zustand jedes Zweigs, Umschaltregeln mit Sperren und manuellem Eingriff, Erkennung von Split-Brain und ein Ereignisprotokoll; es wählt nur einen Zweig und schaltet nie HF ein.',
+        " Il a aussi un modèle des chaînes principale et de secours, pour la simulation : l'état de chaque branche, des règles de commutation avec verrous et commande manuelle, la détection du double actif et un journal des événements ; il choisit seulement une branche et ne met jamais la RF en marche.",
+        ' Ha anche un modello delle catene principale e di riserva, per la simulazione: lo stato di ogni ramo, regole di commutazione con blocchi e comando manuale, rilevamento del doppio attivo e un registro degli eventi; sceglie solo un ramo e non accende mai la RF.',
+        'シミュレーション用の主系・予備系チェーンのモデルもあります。各系の健全性、ロックと手動操作を備えた切り替え規則、スプリットブレインの検出、イベントログを扱い、系を選ぶだけで RF をオンにすることはありません。',
+        '还包含用于仿真的主备链路模型：各支路的健康状态、带锁定和手动接管的切换规则、脑裂检测和事件日志；它只选择支路，从不开启射频。',
+        ' Tem ainda um modelo das cadeias principal e de reserva, para simulação: o estado de cada ramo, regras de comutação com bloqueios e comando manual, deteção de duplo ativo e um registo de eventos; apenas escolhe um ramo e nunca liga a RF.',
+    ],
+    'API': [
+        ' It declares the routes of the main and backup chains too (state, events and orders); none of these orders switches RF on.',
+        ' Declara también las rutas de las cadenas principal y de reserva (estado, eventos y órdenes); ninguna de esas órdenes enciende la RF.',
+        ' Er beschreibt auch die Routen der Haupt- und Reservekette (Zustand, Ereignisse und Befehle); keiner dieser Befehle schaltet HF ein.',
+        ' Il déclare aussi les routes des chaînes principale et de secours (état, événements et ordres) ; aucun de ces ordres ne met la RF en marche.',
+        ' Dichiara anche le rotte delle catene principale e di riserva (stato, eventi e comandi); nessuno di questi comandi accende la RF.',
+        '主系・予備系チェーンのルート（状態、イベント、命令）も定義しています。これらの命令が RF をオンにすることはありません。',
+        '还声明了主备链路的路由（状态、事件和命令）；这些命令都不会开启射频。',
+        ' Declara também as rotas das cadeias principal e de reserva (estado, eventos e ordens); nenhuma dessas ordens liga a RF.',
+    ],
+    'SERVER': [
+        ' It also answers the routes of the main and backup chains, on a simulated chain only; an order only selects a leg and never switches RF on.',
+        ' Responde además a las rutas de las cadenas principal y de reserva, solo sobre una cadena simulada; una orden solo elige una rama y nunca enciende la RF.',
+        ' Er beantwortet auch die Routen der Haupt- und Reservekette, nur für eine simulierte Kette; ein Befehl wählt nur einen Zweig und schaltet nie HF ein.',
+        ' Il répond aussi aux routes des chaînes principale et de secours, sur une chaîne simulée seulement ; un ordre choisit seulement une branche et ne met jamais la RF en marche.',
+        ' Risponde anche alle rotte delle catene principale e di riserva, solo su una catena simulata; un comando sceglie solo un ramo e non accende mai la RF.',
+        '主系・予備系チェーンのルートにも応答しますが、対象はシミュレートされたチェーンのみです。命令は系を選ぶだけで、RF をオンにすることはありません。',
+        '它还响应主备链路的路由，但仅针对仿真链路；命令只选择支路，从不开启射频。',
+        ' Responde também às rotas das cadeias principal e de reserva, apenas sobre uma cadeia simulada; uma ordem só escolhe um ramo e nunca liga a RF.',
+    ],
+    'SDK': [
+        ' Both also have the calls for the main and backup chains, which only select a leg.',
+        ' Los dos tienen además las llamadas de las cadenas principal y de reserva, que solo eligen una rama.',
+        ' Beide haben auch die Aufrufe für die Haupt- und Reservekette, die nur einen Zweig wählen.',
+        ' Les deux ont aussi les appels des chaînes principale et de secours, qui choisissent seulement une branche.',
+        ' Entrambi hanno anche le chiamate per le catene principale e di riserva, che scelgono solo un ramo.',
+        'どちらにも主系・予備系チェーン用の呼び出しがあり、系を選ぶだけです。',
+        '两者还提供主备链路的调用，仅用于选择支路。',
+        ' Ambos têm ainda as chamadas das cadeias principal e de reserva, que apenas escolhem um ramo.',
+    ],
+    'NETWORK': [
+        ' It also gives the link state of one leg of a main and backup chain, tried with injected faults on a simulated channel.',
+        ' Da además el estado del enlace de una rama de una cadena principal y de reserva, probado con fallos inyectados en un canal simulado.',
+        ' Außerdem liefert es den Verbindungszustand eines Zweigs einer Haupt- und Reservekette, mit eingespeisten Fehlern auf einem simulierten Kanal erprobt.',
+        " Il donne aussi l'état de la liaison d'une branche d'une chaîne principale et de secours, essayé avec des pannes injectées sur un canal simulé.",
+        ' Fornisce anche lo stato del collegamento di un ramo di una catena principale e di riserva, provato con guasti iniettati su un canale simulato.',
+        '主系・予備系チェーンの片方の系のリンク状態も返します。シミュレートした通信路に障害を注入して確認しています。',
+        '还提供主备链路中某一支路的链接状态，已在仿真信道上注入故障进行验证。',
+        ' Dá ainda o estado da ligação de um ramo de uma cadeia principal e de reserva, experimentado com falhas injetadas num canal simulado.',
+    ],
+    'UI': [
+        ' It also holds the colour themes shared with Studio (the brand one, seven more families and two of high contrast) and their selector; not tried with a screen reader.',
+        ' Contiene además los temas de color compartidos con Studio (el de la marca, siete familias más y dos de alto contraste) y su selector; no se ha probado con un lector de pantalla.',
+        ' Außerdem enthält es die mit Studio geteilten Farbthemen (das Markenthema, sieben weitere Familien und zwei mit hohem Kontrast) samt Auswahl; mit einem Screenreader nicht erprobt.',
+        " Il contient aussi les thèmes de couleur partagés avec Studio (celui de la marque, sept autres familles et deux à contraste élevé) et leur sélecteur ; non essayé avec un lecteur d'écran.",
+        ' Contiene anche i temi colore condivisi con Studio (quello del marchio, altre sette famiglie e due ad alto contrasto) e il loro selettore; non provato con un lettore di schermo.',
+        'Studio と共有する配色テーマ（ブランドテーマ、ほかに 7 系統、高コントラスト 2 種）と選択部品もあります。スクリーンリーダーでは確認していません。',
+        '还包含与 Studio 共享的配色主题（品牌主题、另外七个系列和两个高对比度主题）及其选择器；尚未用屏幕阅读器验证。',
+        ' Contém ainda os temas de cor partilhados com o Studio (o da marca, mais sete famílias e dois de alto contraste) e o respetivo seletor; não experimentado com um leitor de ecrã.',
+    ],
+}
+for key, text in _LEGS.items():
+    EXTRA_TODAY[key] = [f"{old}{new}" if old else new.strip() for old, new in zip(EXTRA_TODAY.get(key, [""] * 8), text)]
+
 # The state of the server and of Studio, which have more than the other partial repositories.
 SERVICE_HONESTY = [
     '**Where it stands:** version 0.0.1. Beyond the skeleton there are the first pieces of the audio chain, optional accounts and updates that are off by default, tried only with automated tests and in simulation; the rest of the features below are planned. Nothing has been tried on real hardware.',
