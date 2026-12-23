@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- User and installation manual in eight languages (`docs/MANUAL.md` and its translations): what works today and how to try it and install it. Nothing of it has been tried on real hardware.
+- README sources: the broadcast audio processor of NEXUSWAVE-AUDIO-DSP and its node, the monitoring service, the alarms and the orders to nodes, in eight languages; the README of this repository links the manual.
 - README texts of NEXUSWAVE-NODE-RDS and NEXUSWAVE-STUDIO: the RDS coder, its settings and the RDS editor.
 - Common documentation: installation, ports and settings that have to agree, sequences and tests of the ecosystem; the interfaces and the threat model are now tables and the architecture has a diagram. Tests check the links, the capability matrix against the catalogue and, with the server next to it, the routes and ports named.
 

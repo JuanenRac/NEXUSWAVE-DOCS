@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 
 O NEXUSWAVE é uma plataforma modular de nós, subsistemas e ferramentas para gerar, processar, distribuir, supervisionar e controlar a radiodifusão FM analógica. Trabalha com MPX em banda base; não gera nem amplifica RF.
 
-Este repositório guarda a documentação pública do ecossistema, a marca e os scripts que escrevem os oito README, os banners e os diagramas de cada repositório NEXUSWAVE, para os voltar a gerar quando a informação mudar.
+Este repositório guarda a documentação pública do ecossistema, a marca e os scripts que escrevem os oito README, os banners e os diagramas de cada repositório NEXUSWAVE, para os voltar a gerar quando a informação mudar. O [manual de utilização e instalação](docs/MANUAL_por.md) explica como experimentar e instalar o que existe.
 
 O monograma DT do logótipo é da Digit@lion Technologies.
 
