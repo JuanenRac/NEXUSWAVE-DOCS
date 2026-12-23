@@ -92,6 +92,8 @@ Es gibt kein voreingestelltes Konto. Eine Installation verlangt zum Lesen eine A
 | Bediener | ja | ja | nein | nein |
 | Beobachter | ja | nein | nein | nein |
 
+Ein Bediener sendet alle Befehle außer `restart`: Nur ein Administrator oder ein Techniker startet einen Knoten neu. Außerdem beantwortet der Server höchstens 300 Anfragen pro Minute von einer Adresse (`NEXUSWAVE_RATE_LIMIT_PER_MINUTE`, `0`: keine Grenze).
+
 Die Sitzung lebt nur in der Seite: Neuladen meldet ab. Das Administrator-Token gilt weiter und ist der Weg zurück, wenn Passwort oder zweiter Faktor verloren gehen.
 
 ## Studio bedienen
@@ -104,7 +106,7 @@ Die Sprache wird oben gewählt (acht Sprachen), neben dem Farbschema.
 * **Konten**, **Updates**, **System** sowie **Hilfe und Info**.
 * **RDS**: prüft die RDS-Einstellungen eines Senders, speichert sie in eine Datei und öffnet diese wieder. An Knoten wird nichts gesendet, und er ist in keinem Browser erprobt; NEXUSWAVE-NODE-RDS beschreibt die Datei in `docs/RDS.md`, und sein Coder läuft nur in Tests auf dem Rechner.
 
-Studio hat keine Bedienelemente, um Befehle an Knoten zu senden.
+In Studio kann ein angemeldeter Administrator, Techniker oder Bediener einen Knoten identifizieren und einen Sender stoppen (Neustart wird nur Administratoren und Technikern angeboten). Studio startet nie einen Sender.
 
 ## Alarme
 
@@ -145,7 +147,7 @@ Ein Knoten meldet sich nicht beim Server an: Er erscheint nicht in Studio. NODE-
 
 ## Bildschirm, Telefon und Uhr
 
-* **Bildschirm** (Guition JC1060P470C): Liest über unverschlüsseltes HTTP die Audiokette, die Knoten und die Alarme vom Server; ohne eingeschaltete Bedieneraktionen liest er nur. Bauen Sie die Firmware mit dem Workflow `Firmware check` und folgen Sie `docs/SCREEN.md`; sichern Sie vorher den Flash-Speicher. Die Einstellungen samt WLAN-Passwort und Token werden unverschlüsselt gespeichert. Der Server einer Installation nimmt unverschlüsseltes HTTP nur auf dem eigenen Rechner an; so wie installiert kann ein Bildschirm im Netzwerk ihn also nicht erreichen.
+* **Bildschirm** (Guition JC1060P470C): Liest über unverschlüsseltes HTTP die Audiokette, die Knoten und die Alarme vom Server; ohne eingeschaltete Bedieneraktionen liest er nur. Bauen Sie die Firmware mit dem Workflow `Firmware check` und folgen Sie `docs/SCREEN.md`; sichern Sie vorher den Flash-Speicher. Die Einstellungen samt WLAN-Passwort und Token werden unverschlüsselt gespeichert. Der Server einer Installation nimmt unverschlüsseltes HTTP nur auf dem eigenen Rechner an; so wie installiert kann ein Bildschirm im Netzwerk ihn also nicht erreichen. Ein angemeldeter Bediener wird nach 15 Minuten ohne Berührung abgemeldet (am Bildschirm einstellbar; 0: nie), und der Rolle Bediener wird kein Neustart eines Knotens angeboten.
 * **Telefon** (Android 8 oder neuer): mit `./gradlew assembleDebug` bauen (Android SDK und JDK 21) und das APK installieren. HTTPS-Adresse (Port 18543) und Zertifikat-Fingerabdruck eingeben, dann anmelden. Zeigt Verbindung, Knoten, Alarme, Audio und RDS sowie Haupt- und Reservekette; berechtigte Rollen quittieren Alarme, geben Befehle, suchen und installieren Aktualisierungen und speichern eine Sicherung. Eine Sendung startet nur, wenn Sie sie auf der Befehlsseite erlauben und bestätigen.
 * **Uhr**: mit `./gradlew -PnexuswaveWear :wear:assembleDebug` bauen und die APK installieren. Die Anwendung verbindet sich über HTTPS (Port 18543), nachdem Sie den Fingerabdruck des Zertifikats verglichen haben, meldet sich an oder übernimmt die vom Telefon gesendete Sitzung. Sie zeigt die Knoten, Audiopegel und RDS, die Alarme und die Ketten und quittiert nach Bestätigung einen Alarm, wenn die Rolle es darf; sie sendet keine Befehle an Knoten oder Ketten. Auf einer Uhr lief sie noch nicht.
 
