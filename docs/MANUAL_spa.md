@@ -18,6 +18,7 @@
 | Firmware de nodos (ESP32-P4-ETH) | red, ajustes por el puerto serie y actualizaciones firmadas; la función de cada nodo no se ejecuta en la placa (NODE-IP-MPX calcula su cadena de audio y la descarta) |
 | NEXUSWAVE-HMI-LOCAL | estado, alarmas y, si se activan, acciones del operador en una pantalla de 7 pulgadas; no ejecutado en la placa |
 | NEXUSWAVE-ANDROID | aplicación del teléfono: estado, alarmas, cadenas y órdenes confirmadas; sin versión publicada, se compila |
+| NEXUSWAVE-IOS | aplicación para iPhone, adaptación de la del teléfono: estado, alarmas, cadenas y órdenes confirmadas; se compila desde el código, sin probar en un iPhone |
 | NEXUSWAVE-WATCH-ANDROID | estado, alarmas, cadenas y RDS; reconoce alarmas tras una confirmación; sin release, se compila desde el código |
 | NEXUSWAVE-AUDIO-DSP | librerías: MPX, RDS y un procesador de audio para radiodifusión; sin interfaz propia |
 

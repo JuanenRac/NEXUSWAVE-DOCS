@@ -26,4 +26,5 @@ Every repository is in scaffolding maturity: nothing is validated on real hardwa
 | NEXUSWAVE-TOOLS | Test, diagnosis, configuration and maintenance utilities | Python 3 command line | Tools |
 | NEXUSWAVE-UPDATER | Detects, installs and updates the NEXUSWAVE repositories on the machine it runs on | Python 3.10+ (PySide6 optional) | Tools |
 | NEXUSWAVE-ANDROID | Remote operation and monitoring from phone or tablet | Kotlin + Jetpack Compose | Clients |
+| NEXUSWAVE-IOS | Remote operation and monitoring from an iPhone | Swift + SwiftUI | Clients |
 | NEXUSWAVE-WATCH-ANDROID | State and alarms on a Wear OS watch | Kotlin + Wear OS | Clients |

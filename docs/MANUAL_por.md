@@ -18,6 +18,7 @@
 | Firmware dos nós (ESP32-P4-ETH) | rede, definições pela porta série e atualizações assinadas; a função de cada nó não corre na placa (o NODE-IP-MPX calcula a sua cadeia de áudio e descarta-a) |
 | NEXUSWAVE-HMI-LOCAL | estado, alarmes e, se ativadas, ações do operador num ecrã de 7 polegadas; não executado na placa |
 | NEXUSWAVE-ANDROID | aplicação do telemóvel: estado, alarmes, cadeias e ordens confirmadas; sem versão publicada, compila-se |
+| NEXUSWAVE-IOS | aplicação para iPhone, adaptação da do telemóvel: estado, alarmes, cadeias e ordens confirmadas; compila-se a partir do código, não experimentada num iPhone |
 | NEXUSWAVE-WATCH-ANDROID | estado, alarmes, cadeias e RDS; confirma alarmes após uma confirmação; sem release, compilada a partir do código |
 | NEXUSWAVE-AUDIO-DSP | bibliotecas: MPX, RDS e um processador de áudio para radiodifusão; sem interface própria |
 

@@ -10,6 +10,7 @@
 | [NEXUSWAVE-FIRMWARE](https://github.com/JuanenRac/NEXUSWAVE-FIRMWARE) | 0.0.2 | scaffolding | Common embedded software for the nodes |
 | [NEXUSWAVE-HARDWARE](https://github.com/JuanenRac/NEXUSWAVE-HARDWARE) | 0.0.1 | scaffolding | Schematics, boards, reference data and analog MPX chain |
 | [NEXUSWAVE-HMI-LOCAL](https://github.com/JuanenRac/NEXUSWAVE-HMI-LOCAL) | 0.0.3 | scaffolding | Local touch screen of operation |
+| [NEXUSWAVE-IOS](https://github.com/JuanenRac/NEXUSWAVE-IOS) | 0.0.1 | scaffolding | Remote operation and monitoring from an iPhone |
 | [NEXUSWAVE-MONITORING](https://github.com/JuanenRac/NEXUSWAVE-MONITORING) | 0.0.2 | scaffolding | Telemetry, health and alarm service used by the server |
 | [NEXUSWAVE-NETWORK](https://github.com/JuanenRac/NEXUSWAVE-NETWORK) | 0.0.1 | scaffolding | Transport, discovery and secure communication |
 | [NEXUSWAVE-NODE-AUDIO-PROCESSOR](https://github.com/JuanenRac/NEXUSWAVE-NODE-AUDIO-PROCESSOR) | 0.0.2 | scaffolding | Audio processing and source redundancy node |

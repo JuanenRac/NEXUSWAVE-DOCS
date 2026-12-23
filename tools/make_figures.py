@@ -21,8 +21,10 @@ sys.path.insert(0, str(DOCS / "tools"))
 from readme_src import meta  # noqa: E402
 
 FONT = "'Segoe UI',Roboto,Arial,sans-serif"
-HIDDEN = {".git", "build", "node_modules", "__pycache__", "dist", ".gradle"}
+HIDDEN = {".git", ".build", ".swiftpm", "DerivedData", "Generated", "build", "node_modules", "__pycache__", "dist", ".gradle"}
 ABOUT = {
+    "App": "Screens of the iPhone app", "Sources": "Source code", "Tests": "Automated tests", "Package.swift": "Swift package",
+    "project.yml": "Xcode project (XcodeGen)",
     ".github": "Workflows, issue forms, pull request template", "app": "Android application", "asyncapi": "Event contract (WebSocket, MQTT)",
     "brand": "Logo and icon of the ecosystem", "CAD": "Mechanical design", "components": "Firmware components", "conformance": "Accepted and rejected examples",
     "core": "Hardware-independent C++ core", "config": "Configuration files", "data": "Runtime data (not committed)", "docs": "Notes and design records", "e2e": "End-to-end tests",

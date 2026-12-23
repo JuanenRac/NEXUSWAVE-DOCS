@@ -18,6 +18,7 @@
 | Micrologiciel des nœuds (ESP32-P4-ETH) | réseau, réglages par le port série et mises à jour signées ; la fonction de chaque nœud ne tourne pas sur la carte (NODE-IP-MPX calcule sa chaîne audio puis la jette) |
 | NEXUSWAVE-HMI-LOCAL | état, alarmes et, si elles sont activées, actions de l'opérateur sur un écran de 7 pouces ; non exécuté sur la carte |
 | NEXUSWAVE-ANDROID | application de téléphone : état, alarmes, chaînes et ordres confirmés ; pas de version publiée, à compiler |
+| NEXUSWAVE-IOS | application iPhone, portage de l'application de téléphone : état, alarmes, chaînes et ordres confirmés ; à compiler, non essayée sur un iPhone |
 | NEXUSWAVE-WATCH-ANDROID | état, alarmes, chaînes et RDS ; acquitte les alarmes après confirmation ; pas de release, compilée depuis les sources |
 | NEXUSWAVE-AUDIO-DSP | bibliothèques : MPX, RDS et un processeur audio de radiodiffusion ; pas d'interface propre |
 
