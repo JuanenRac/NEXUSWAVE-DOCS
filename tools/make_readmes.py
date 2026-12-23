@@ -32,6 +32,16 @@ STATUS_BY_REPO.update({key: today.pieces_status_rows(common.STATUS_ROWS) for key
 HONESTY_BY_REPO.update({key: today.SERVICE_HONESTY for key in ("SERVER", "STUDIO")})
 STATUS_BY_REPO.update({key: today.service_status_rows(common.STATUS_ROWS) for key in ("SERVER", "STUDIO")})
 
+HONESTY_BY_REPO["IOS"] = [
+    '**Where it stands:** version 0.0.1. The application is written and has unit tests run on macOS and a build for the iPhone simulator. It has not been tried on an iPhone or against an installed server, and nothing has been tried on real hardware.',
+    '**Dónde está:** versión 0.0.1. La aplicación está escrita y tiene pruebas unitarias en macOS y una compilación para el simulador de iPhone. No se ha probado en un iPhone ni contra un servidor instalado, y nada se ha probado en hardware real.',
+    '**Stand:** Version 0.0.1. Die App ist geschrieben, hat Unit-Tests unter macOS und wird für den iPhone-Simulator gebaut. Auf einem iPhone oder gegen einen installierten Server wurde sie nicht erprobt, und auf echter Hardware wurde nichts erprobt.',
+    "**Où en est le projet :** version 0.0.1. L'application est écrite, avec des tests unitaires sous macOS et une compilation pour le simulateur iPhone. Elle n'a pas été essayée sur un iPhone ni contre un serveur installé, et rien n'a été essayé sur du matériel réel.",
+    "**A che punto è:** versione 0.0.1. L'app è scritta, con test unitari su macOS e una compilazione per il simulatore iPhone. Non è stata provata su un iPhone né con un server installato, e nulla è stato provato su hardware reale.",
+    '**現状:** バージョン 0.0.1。アプリは実装済みで、macOS での単体テストと iPhone シミュレーター向けのビルドがあります。iPhone の実機や導入済みサーバーでは試しておらず、実際のハードウェアでは何も試していません。',
+    '**当前状态：** 版本 0.0.1。应用已编写完成，在 macOS 上运行单元测试，并为 iPhone 模拟器构建。尚未在 iPhone 上或对接已安装的服务器试用，也未在任何真实硬件上试用。',
+    '**Em que ponto está:** versão 0.0.1. A aplicação está escrita, com testes unitários em macOS e uma compilação para o simulador de iPhone. Não foi experimentada num iPhone nem contra um servidor instalado, e nada foi experimentado em hardware real.',
+]
 
 AUTHOR_HEAD = """<!-- =============================================================================
 {name}
@@ -80,6 +90,7 @@ def render(key: str, index: int) -> str:
     modules = ", ".join(data["modules"])
     honesty = HONESTY_BY_REPO.get(key, common.HONESTY)[index].replace(meta.VERSION, version_of(key))
     commands = ("python -m pip install -e \".[dev]\"\npython -m pytest tests -q\npython -m nexuswave_updater --cli status" if updater
+                else "swift test\n# On a Mac, to open the app in Xcode:\nbrew install xcodegen && xcodegen generate" if key == "IOS"
                 else "python tools/nexuswave_project_tool.py build-test .")
     return f"""<p align="center">
   <img src="images/NEXUSWAVE_BANNER.svg" alt="{repo} banner" width="100%">
