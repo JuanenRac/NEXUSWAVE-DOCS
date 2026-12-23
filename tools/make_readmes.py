@@ -17,7 +17,7 @@ from pathlib import Path
 DOCS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(DOCS / "tools"))
 
-from readme_src import common, meta, screenshots, text_a, text_b, text_c, today  # noqa: E402
+from readme_src import common, meta, screenshots, tests, text_a, text_b, text_c, today  # noqa: E402
 
 TEXT = {**text_a.TEXT, **text_b.TEXT, **text_c.TEXT}
 GITHUB = "https://github.com/JuanenRac/"
@@ -88,6 +88,7 @@ def render(key: str, index: int) -> str:
         + f" - {TEXT[k][index][0]}" for k in meta.REPOS)
     others = FAMILY_INTRO[suffix] + "\n\n" + family
     modules = ", ".join(data["modules"])
+    facts = f"\n\n| | |\n|---|---|\n| {tests.LABEL[index]} | {tests.TESTS[key][0]} ({tests.TESTS[key][1]}) |" if key in tests.TESTS else ""
     honesty = HONESTY_BY_REPO.get(key, common.HONESTY)[index].replace(meta.VERSION, version_of(key))
     commands = ("python -m pip install -e \".[dev]\"\npython -m pytest tests -q\npython -m nexuswave_updater --cli status" if updater
                 else "swift test\n# On a Mac, to open the app in Xcode:\nbrew install xcodegen && xcodegen generate" if key == "IOS"
@@ -110,7 +111,7 @@ def render(key: str, index: int) -> str:
 
 ---
 
-{honesty}
+{honesty}{facts}
 
 ## {title("overview")}
 
