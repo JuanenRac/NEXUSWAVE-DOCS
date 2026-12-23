@@ -18,7 +18,7 @@
 | Node firmware (ESP32-P4-ETH) | network, settings on the serial port and signed updates; the function of each node is not running on the board (NODE-IP-MPX computes its audio chain and discards it) |
 | NEXUSWAVE-HMI-LOCAL | first firmware of a 7-inch status screen; not run on the board |
 | NEXUSWAVE-ANDROID | phone app: link state and nodes; no release, built from source |
-| NEXUSWAVE-WATCH-ANDROID | does not connect to anything yet |
+| NEXUSWAVE-WATCH-ANDROID | state of the nodes and the audio, read only; no release, built from source |
 | NEXUSWAVE-AUDIO-DSP | libraries: MPX, RDS and a broadcast audio processor; no screen of its own |
 
 ## Try it on one computer
@@ -147,7 +147,7 @@ A node does not announce itself to the server: it will not appear in Studio. NOD
 
 * **Screen** (Guition JC1060P470C): shows the audio chain read from the server over plain HTTP and only reads. Build it with the `Firmware check` workflow and follow `docs/SCREEN.md`; keep a copy of the flash first. Its settings, with the Wi-Fi password and the token, are stored unencrypted. The server of an installation listens in plain HTTP only on its own machine, so a screen on the network cannot reach it as installed; this has not been solved yet.
 * **Phone** (Android 8 or later): build with `./gradlew assembleDebug` (Android SDK and JDK 21) and install the APK. Enter the HTTPS address (port 18543) and the certificate fingerprint, then sign in. It shows the link and the nodes, and lets the roles that may do it check and install updates and save a backup. It does not show alarms and never starts a transmission.
-* **Watch**: the application has no connection to the server yet.
+* **Watch**: build with `./gradlew -PnexuswaveWear :wear:assembleDebug` and install the APK. It connects over HTTPS (port 18543) after you compare the certificate fingerprint, signs in or takes the session sent by the phone, and shows, read only, the nodes online, the offline ones and the audio levels. It has not run on a watch.
 
 ## Updater and tools
 

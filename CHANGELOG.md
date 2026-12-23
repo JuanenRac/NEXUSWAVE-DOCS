@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- README sources brought up to date in eight languages: the phone and watch apps connect to the server, the common base and the board images of the nodes, the new commands of NEXUSWAVE-TOOLS, the new components of NEXUSWAVE-UI and the lists of NEXUSWAVE-HARDWARE; the manual says what the watch app does.
 - User and installation manual in eight languages (`docs/MANUAL.md` and its translations): what works today and how to try it and install it. Nothing of it has been tried on real hardware.
 - README sources: the broadcast audio processor of NEXUSWAVE-AUDIO-DSP and its node, the monitoring service, the alarms and the orders to nodes, in eight languages; the README of this repository links the manual.
 - README texts of NEXUSWAVE-NODE-RDS and NEXUSWAVE-STUDIO: the RDS coder, its settings and the RDS editor.

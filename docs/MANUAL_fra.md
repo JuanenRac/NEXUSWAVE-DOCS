@@ -18,7 +18,7 @@
 | Micrologiciel des nœuds (ESP32-P4-ETH) | réseau, réglages par le port série et mises à jour signées ; la fonction de chaque nœud ne tourne pas sur la carte (NODE-IP-MPX calcule sa chaîne audio puis la jette) |
 | NEXUSWAVE-HMI-LOCAL | premier micrologiciel d'un écran d'état de 7 pouces ; non exécuté sur la carte |
 | NEXUSWAVE-ANDROID | application de téléphone : état de la liaison et nœuds ; pas de version publiée, à compiler |
-| NEXUSWAVE-WATCH-ANDROID | ne se connecte encore à rien |
+| NEXUSWAVE-WATCH-ANDROID | état des nœuds et de l'audio, en lecture seule ; pas de release, compilée depuis les sources |
 | NEXUSWAVE-AUDIO-DSP | bibliothèques : MPX, RDS et un processeur audio de radiodiffusion ; pas d'interface propre |
 
 ## L'essayer sur un seul ordinateur
@@ -147,7 +147,7 @@ Un nœud ne s'annonce pas au serveur : il n'apparaîtra pas dans Studio. NODE-IP
 
 * **Écran** (Guition JC1060P470C) : affiche la chaîne audio lue sur le serveur en HTTP non chiffré et ne fait que lire. Compilez avec le workflow `Firmware check` et suivez `docs/SCREEN.md` ; sauvegardez d'abord la mémoire flash. Ses réglages, avec le mot de passe Wi-Fi et le jeton, sont stockés en clair. Le serveur d'une installation n'accepte le HTTP non chiffré que sur sa propre machine : tel qu'il est installé, un écran sur le réseau ne peut pas l'atteindre.
 * **Téléphone** (Android 8 ou plus récent) : compilez avec `./gradlew assembleDebug` (SDK Android et JDK 21) et installez l'APK. Saisissez l'adresse HTTPS (port 18543) et l'empreinte du certificat, puis connectez-vous. L'application montre la liaison et les nœuds, et permet aux rôles autorisés de chercher et installer des mises à jour et d'enregistrer une sauvegarde. Elle n'affiche pas les alarmes et ne lance jamais d'émission.
-* **Montre** : l'application n'a pas encore de connexion au serveur.
+* **Montre** : compilez avec `./gradlew -PnexuswaveWear :wear:assembleDebug` et installez l'APK. L'application se connecte en HTTPS (port 18543) après comparaison de l'empreinte du certificat, ouvre une session ou reprend celle envoyée par le téléphone, et montre en lecture seule les nœuds en ligne, ceux hors ligne et les niveaux audio. Elle n'a pas tourné sur une montre.
 
 ## Programme de mise à jour et outils
 

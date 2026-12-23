@@ -18,7 +18,7 @@
 | Firmware dei nodi (ESP32-P4-ETH) | rete, impostazioni dalla porta seriale e aggiornamenti firmati; la funzione di ogni nodo non gira sulla scheda (NODE-IP-MPX calcola la sua catena audio e la scarta) |
 | NEXUSWAVE-HMI-LOCAL | primo firmware di uno schermo di stato da 7 pollici; non eseguito sulla scheda |
 | NEXUSWAVE-ANDROID | app del telefono: stato del collegamento e nodi; nessuna release, va compilata |
-| NEXUSWAVE-WATCH-ANDROID | non si collega ancora a nulla |
+| NEXUSWAVE-WATCH-ANDROID | stato dei nodi e dell'audio, in sola lettura; nessuna release, si compila dai sorgenti |
 | NEXUSWAVE-AUDIO-DSP | librerie: MPX, RDS e un processore audio per radiodiffusione; senza interfaccia propria |
 
 ## Provarlo su un solo computer
@@ -147,7 +147,7 @@ Un nodo non si annuncia al server: non comparirà in Studio. NODE-IP-MPX può ap
 
 * **Schermo** (Guition JC1060P470C): mostra la catena audio letta dal server in HTTP non cifrato e legge soltanto. Compilate con il workflow `Firmware check` e seguite `docs/SCREEN.md`; salvate prima una copia della flash. Le impostazioni, con la password del Wi-Fi e il token, sono memorizzate in chiaro. Il server di un'installazione accetta HTTP non cifrato solo sulla propria macchina: così come viene installato, uno schermo in rete non può raggiungerlo.
 * **Telefono** (Android 8 o successivo): compilate con `./gradlew assembleDebug` (SDK Android e JDK 21) e installate l'APK. Inserite l'indirizzo HTTPS (porta 18543) e l'impronta del certificato, poi accedete. Mostra il collegamento e i nodi, e consente ai ruoli autorizzati di cercare e installare aggiornamenti e salvare una copia. Non mostra gli allarmi e non avvia mai una trasmissione.
-* **Orologio**: l'applicazione non ha ancora un collegamento con il server.
+* **Orologio**: compila con `./gradlew -PnexuswaveWear :wear:assembleDebug` e installa l'APK. Si collega in HTTPS (porta 18543) dopo il confronto dell'impronta del certificato, accede o prende la sessione inviata dal telefono, e mostra in sola lettura i nodi in linea, quelli non in linea e i livelli audio. Non è stata eseguita su un orologio.
 
 ## Aggiornatore e strumenti
 

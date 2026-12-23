@@ -393,6 +393,92 @@ EXTRA_TODAY["DOCS"] = [
         'O [manual de utilização e instalação](docs/MANUAL_por.md) explica como experimentar e instalar o que existe.',
 ]
 
+# What the repositories do beyond the sentences above.
+_NOW = {
+    'NODE-RDS': [
+        ' For the Waveshare ESP32-P4-ETH board its firmware also has the network, the settings on the serial port and signed updates (from a package or from GitHub, both off by default); it has not run on the board.',
+        ' Para la placa Waveshare ESP32-P4-ETH su firmware tiene además la red, los ajustes por el puerto serie y las actualizaciones firmadas (desde un paquete o desde GitHub, las dos apagadas por defecto); no se ha ejecutado en la placa.',
+        ' Für die Platine Waveshare ESP32-P4-ETH enthält die Firmware außerdem das Netzwerk, die Einstellungen über den seriellen Anschluss und signierte Aktualisierungen (aus einem Paket oder von GitHub, beide standardmäßig aus); auf der Platine lief sie noch nicht.',
+        " Pour la carte Waveshare ESP32-P4-ETH, son micrologiciel contient aussi le réseau, les réglages par le port série et les mises à jour signées (depuis un paquet ou depuis GitHub, les deux désactivées par défaut) ; il n'a pas tourné sur la carte.",
+        ' Per la scheda Waveshare ESP32-P4-ETH il firmware ha anche la rete, le impostazioni dalla porta seriale e gli aggiornamenti firmati (da un pacchetto o da GitHub, entrambi disattivati per impostazione predefinita); non è stato eseguito sulla scheda.',
+        'Waveshare ESP32-P4-ETH ボード向けのファームウェアには、ネットワーク、シリアルポートからの設定、署名付き更新（パッケージまたは GitHub から。どちらも既定で無効）もあります。ボード上では実行していません。',
+        '面向 Waveshare ESP32-P4-ETH 开发板的固件还包含网络、串口设置和签名更新（来自软件包或 GitHub，两者默认关闭）；尚未在开发板上运行。',
+        ' Para a placa Waveshare ESP32-P4-ETH o seu firmware tem ainda a rede, as definições pela porta série e as atualizações assinadas (de um pacote ou do GitHub, ambas desligadas por predefinição); não foi executado na placa.',
+    ],
+    'NODE-MONITOR': [
+        ' For the Waveshare ESP32-P4-ETH board its firmware also has the network, the settings on the serial port and signed updates (from a package or from GitHub, both off by default); it has not run on the board.',
+        ' Para la placa Waveshare ESP32-P4-ETH su firmware tiene además la red, los ajustes por el puerto serie y las actualizaciones firmadas (desde un paquete o desde GitHub, las dos apagadas por defecto); no se ha ejecutado en la placa.',
+        ' Für die Platine Waveshare ESP32-P4-ETH enthält die Firmware außerdem das Netzwerk, die Einstellungen über den seriellen Anschluss und signierte Aktualisierungen (aus einem Paket oder von GitHub, beide standardmäßig aus); auf der Platine lief sie noch nicht.',
+        " Pour la carte Waveshare ESP32-P4-ETH, son micrologiciel contient aussi le réseau, les réglages par le port série et les mises à jour signées (depuis un paquet ou depuis GitHub, les deux désactivées par défaut) ; il n'a pas tourné sur la carte.",
+        ' Per la scheda Waveshare ESP32-P4-ETH il firmware ha anche la rete, le impostazioni dalla porta seriale e gli aggiornamenti firmati (da un pacchetto o da GitHub, entrambi disattivati per impostazione predefinita); non è stato eseguito sulla scheda.',
+        'Waveshare ESP32-P4-ETH ボード向けのファームウェアには、ネットワーク、シリアルポートからの設定、署名付き更新（パッケージまたは GitHub から。どちらも既定で無効）もあります。ボード上では実行していません。',
+        '面向 Waveshare ESP32-P4-ETH 开发板的固件还包含网络、串口设置和签名更新（来自软件包或 GitHub，两者默认关闭）；尚未在开发板上运行。',
+        ' Para a placa Waveshare ESP32-P4-ETH o seu firmware tem ainda a rede, as definições pela porta série e as atualizações assinadas (de um pacote ou do GitHub, ambas desligadas por predefinição); não foi executado na placa.',
+    ],
+    'NODE-TRANSMITTER-CONTROL': [
+        ' For the Waveshare ESP32-P4-ETH board its firmware also has the network, the settings on the serial port and signed updates (from a package or from GitHub, both off by default); it has not run on the board.',
+        ' Para la placa Waveshare ESP32-P4-ETH su firmware tiene además la red, los ajustes por el puerto serie y las actualizaciones firmadas (desde un paquete o desde GitHub, las dos apagadas por defecto); no se ha ejecutado en la placa.',
+        ' Für die Platine Waveshare ESP32-P4-ETH enthält die Firmware außerdem das Netzwerk, die Einstellungen über den seriellen Anschluss und signierte Aktualisierungen (aus einem Paket oder von GitHub, beide standardmäßig aus); auf der Platine lief sie noch nicht.',
+        " Pour la carte Waveshare ESP32-P4-ETH, son micrologiciel contient aussi le réseau, les réglages par le port série et les mises à jour signées (depuis un paquet ou depuis GitHub, les deux désactivées par défaut) ; il n'a pas tourné sur la carte.",
+        ' Per la scheda Waveshare ESP32-P4-ETH il firmware ha anche la rete, le impostazioni dalla porta seriale e gli aggiornamenti firmati (da un pacchetto o da GitHub, entrambi disattivati per impostazione predefinita); non è stato eseguito sulla scheda.',
+        'Waveshare ESP32-P4-ETH ボード向けのファームウェアには、ネットワーク、シリアルポートからの設定、署名付き更新（パッケージまたは GitHub から。どちらも既定で無効）もあります。ボード上では実行していません。',
+        '面向 Waveshare ESP32-P4-ETH 开发板的固件还包含网络、串口设置和签名更新（来自软件包或 GitHub，两者默认关闭）；尚未在开发板上运行。',
+        ' Para a placa Waveshare ESP32-P4-ETH o seu firmware tem ainda a rede, as definições pela porta série e as atualizações assinadas (de um pacote ou do GitHub, ambas desligadas por predefinição); não foi executado na placa.',
+    ],
+    'NODE-IP-MPX': [
+        ' It can merge two network paths that carry the same stream, put late packets back in order and rebuild lost ones from parity (off by default), and it refuses unsafe network settings; tried only in a seeded simulation. For the Waveshare ESP32-P4-ETH board its firmware also has the network, the settings on the serial port and signed updates (from a package or from GitHub, both off by default); it has not run on the board.',
+        ' Puede unir dos caminos de red que llevan el mismo flujo, reordenar los paquetes retrasados y reconstruir los perdidos con paridad (apagado por defecto), y rechaza ajustes de red inseguros; probado solo en una simulación con semilla. Para la placa Waveshare ESP32-P4-ETH su firmware tiene además la red, los ajustes por el puerto serie y las actualizaciones firmadas (desde un paquete o desde GitHub, las dos apagadas por defecto); no se ha ejecutado en la placa.',
+        ' Sie kann zwei Netzwerkpfade mit demselben Datenstrom zusammenführen, verspätete Pakete wieder einordnen und verlorene aus Paritätsdaten wiederherstellen (standardmäßig aus) und weist unsichere Netzwerkeinstellungen ab; nur in einer Simulation mit festem Startwert erprobt. Für die Platine Waveshare ESP32-P4-ETH enthält die Firmware außerdem das Netzwerk, die Einstellungen über den seriellen Anschluss und signierte Aktualisierungen (aus einem Paket oder von GitHub, beide standardmäßig aus); auf der Platine lief sie noch nicht.',
+        " Il peut fusionner deux chemins réseau qui transportent le même flux, remettre en ordre les paquets en retard et reconstruire les paquets perdus à partir de la parité (désactivé par défaut), et il refuse les réglages réseau dangereux ; essayé seulement en simulation à graine fixe. Pour la carte Waveshare ESP32-P4-ETH, son micrologiciel contient aussi le réseau, les réglages par le port série et les mises à jour signées (depuis un paquet ou depuis GitHub, les deux désactivées par défaut) ; il n'a pas tourné sur la carte.",
+        ' Può unire due percorsi di rete che portano lo stesso flusso, rimettere in ordine i pacchetti in ritardo e ricostruire quelli persi dalla parità (disattivato per impostazione predefinita), e rifiuta impostazioni di rete non sicure; provato solo in una simulazione con seme fisso. Per la scheda Waveshare ESP32-P4-ETH il firmware ha anche la rete, le impostazioni dalla porta seriale e gli aggiornamenti firmati (da un pacchetto o da GitHub, entrambi disattivati per impostazione predefinita); non è stato eseguito sulla scheda.',
+        '同じストリームを運ぶ 2 つのネットワーク経路を統合し、遅れたパケットを並べ直し、失われたパケットをパリティから復元できます（既定で無効）。安全でないネットワーク設定は拒否します。シード固定のシミュレーションでのみ確認しています。Waveshare ESP32-P4-ETH ボード向けのファームウェアには、ネットワーク、シリアルポートからの設定、署名付き更新（パッケージまたは GitHub から。どちらも既定で無効）もあります。ボード上では実行していません。',
+        '它可以合并承载同一码流的两条网络路径、把迟到的数据包重新排序、用奇偶校验重建丢失的数据包（默认关闭），并拒绝不安全的网络设置；仅在固定种子的仿真中验证过。面向 Waveshare ESP32-P4-ETH 开发板的固件还包含网络、串口设置和签名更新（来自软件包或 GitHub，两者默认关闭）；尚未在开发板上运行。',
+        ' Pode juntar dois caminhos de rede que transportam o mesmo fluxo, repor a ordem dos pacotes atrasados e reconstruir os perdidos a partir da paridade (desligado por predefinição), e recusa definições de rede inseguras; experimentado apenas numa simulação com semente fixa. Para a placa Waveshare ESP32-P4-ETH o seu firmware tem ainda a rede, as definições pela porta série e as atualizações assinadas (de um pacote ou do GitHub, ambas desligadas por predefinição); não foi executado na placa.',
+    ],
+    'FIRMWARE': [
+        ' It also has the common base that the nodes copy: settings kept in two checked copies, identity and status, and signed updates (by direct package or from GitHub releases, both off by default) with rollback, plus its ESP-IDF side; none of it has run on a board.',
+        ' Tiene además la base común que copian los nodos: ajustes guardados en dos copias comprobadas, identidad y estado, y actualizaciones firmadas (por paquete directo o desde releases de GitHub, las dos apagadas por defecto) con vuelta atrás, más su parte de ESP-IDF; nada de ello se ha ejecutado en una placa.',
+        ' Außerdem enthält es die gemeinsame Basis, die die Knoten kopieren: Einstellungen in zwei geprüften Kopien, Identität und Zustand sowie signierte Aktualisierungen (als direktes Paket oder aus GitHub-Releases, beide standardmäßig aus) mit Rücksprung, dazu die ESP-IDF-Seite; nichts davon lief auf einer Platine.',
+        " Il contient aussi la base commune que les nœuds copient : réglages conservés en deux copies vérifiées, identité et état, mises à jour signées (par paquet direct ou depuis les releases GitHub, les deux désactivées par défaut) avec retour en arrière, et sa partie ESP-IDF ; rien de cela n'a tourné sur une carte.",
+        ' Ha anche la base comune che i nodi copiano: impostazioni conservate in due copie verificate, identità e stato, aggiornamenti firmati (con pacchetto diretto o dalle release di GitHub, entrambi disattivati per impostazione predefinita) con ripristino, più la parte ESP-IDF; nulla di ciò è stato eseguito su una scheda.',
+        'ノードがコピーして使う共通基盤もあります。検査付きの 2 つのコピーに保存する設定、識別情報と状態、ロールバック付きの署名付き更新（直接のパッケージまたは GitHub のリリースから。どちらも既定で無効）と、その ESP-IDF 側の部分です。いずれもボード上では実行していません。',
+        '它还包含供节点复制使用的公共基础：以两份经校验的副本保存的设置、身份与状态、带回滚的签名更新（直接软件包或 GitHub 发布版本，两者默认关闭），以及对应的 ESP-IDF 部分；均未在开发板上运行。',
+        ' Tem ainda a base comum que os nós copiam: definições guardadas em duas cópias verificadas, identidade e estado, e atualizações assinadas (por pacote direto ou a partir das releases do GitHub, ambas desligadas por predefinição) com reposição, além da parte de ESP-IDF; nada disto foi executado numa placa.',
+    ],
+    'TOOLS': [
+        ' It also has a sign command for the releases of the server, Studio and the local screen, and a server command that reads the health, version and nodes of a running NEXUSWAVE-SERVER.',
+        ' Tiene además una orden sign para las releases del servidor, Studio y la pantalla local, y una orden server que lee la salud, la versión y los nodos de un NEXUSWAVE-SERVER en marcha.',
+        ' Außerdem gibt es den Befehl sign für die Releases von Server, Studio und lokalem Bildschirm sowie den Befehl server, der Zustand, Version und Knoten eines laufenden NEXUSWAVE-SERVER liest.',
+        " Ils ont aussi une commande sign pour les releases du serveur, de Studio et de l'écran local, et une commande server qui lit la santé, la version et les nœuds d'un NEXUSWAVE-SERVER en marche.",
+        ' Ha anche un comando sign per le release del server, di Studio e dello schermo locale, e un comando server che legge salute, versione e nodi di un NEXUSWAVE-SERVER in esecuzione.',
+        'サーバー、Studio、ローカル画面のリリースに署名する sign コマンドと、稼働中の NEXUSWAVE-SERVER の健全性、バージョン、ノードを読み取る server コマンドもあります。',
+        '还提供用于服务器、Studio 和本地屏幕发布版本的 sign 命令，以及读取运行中 NEXUSWAVE-SERVER 的健康状态、版本和节点的 server 命令。',
+        ' Tem ainda um comando sign para as releases do servidor, do Studio e do ecrã local, e um comando server que lê o estado de saúde, a versão e os nós de um NEXUSWAVE-SERVER em execução.',
+    ],
+    'UI': [
+        ' It also has a node card and an alarm list, tried only with host tests and not seen in a browser.',
+        ' Tiene además una tarjeta de nodo y una lista de alarmas, probadas solo con pruebas en PC y no vistas en un navegador.',
+        ' Außerdem gibt es eine Knotenkarte und eine Alarmliste, nur mit Tests am PC erprobt und noch in keinem Browser gesehen.',
+        " Il a aussi une carte de nœud et une liste d'alarmes, essayées seulement avec des tests sur PC et non vues dans un navigateur.",
+        ' Ha anche una scheda del nodo e un elenco degli allarmi, provati solo con test su PC e non visti in un browser.',
+        'ノードカードとアラーム一覧もあります。PC 上のテストでのみ確認しており、ブラウザーでは表示していません。',
+        '还提供节点卡片和告警列表，仅通过 PC 上的测试验证，尚未在浏览器中查看。',
+        ' Tem ainda um cartão de nó e uma lista de alarmes, experimentados apenas com testes num PC e não vistos num navegador.',
+    ],
+    'HARDWARE': [
+        'It keeps checked lists of the external interfaces, the bench tests and the measurement records.',
+        'Mantiene listas comprobadas de las interfaces externas, las pruebas de banco y los registros de medida.',
+        'Es führt geprüfte Listen der externen Schnittstellen, der Prüfstandstests und der Messprotokolle.',
+        'Il tient des listes vérifiées des interfaces externes, des essais au banc et des relevés de mesure.',
+        'Mantiene elenchi verificati delle interfacce esterne, delle prove al banco e delle registrazioni di misura.',
+        '外部インターフェース、ベンチ試験、測定記録の一覧を検査付きで管理しています。',
+        '还维护经检查的外部接口、台架测试和测量记录清单。',
+        'Mantém listas verificadas das interfaces externas, dos ensaios de bancada e dos registos de medição.',
+    ],
+}
+for key, text in _NOW.items():
+    EXTRA_TODAY[key] = [f"{old}{new}" if old else new.strip() for old, new in zip(EXTRA_TODAY.get(key, [""] * 8), text)]
+
 # The state of the server and of Studio, which have more than the other partial repositories.
 SERVICE_HONESTY = [
     '**Where it stands:** version 0.0.1. Beyond the skeleton there are the first pieces of the audio chain, optional accounts and updates that are off by default, tried only with automated tests and in simulation; the rest of the features below are planned. Nothing has been tried on real hardware.',

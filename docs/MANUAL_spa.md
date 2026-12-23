@@ -18,7 +18,7 @@
 | Firmware de nodos (ESP32-P4-ETH) | red, ajustes por el puerto serie y actualizaciones firmadas; la función de cada nodo no se ejecuta en la placa (NODE-IP-MPX calcula su cadena de audio y la descarta) |
 | NEXUSWAVE-HMI-LOCAL | primer firmware de una pantalla de estado de 7 pulgadas; no ejecutado en la placa |
 | NEXUSWAVE-ANDROID | aplicación del teléfono: estado del enlace y nodos; sin versión publicada, se compila |
-| NEXUSWAVE-WATCH-ANDROID | todavía no se conecta a nada |
+| NEXUSWAVE-WATCH-ANDROID | estado de los nodos y del audio, solo lectura; sin release, se compila desde el código |
 | NEXUSWAVE-AUDIO-DSP | librerías: MPX, RDS y un procesador de audio para radiodifusión; sin interfaz propia |
 
 ## Probarlo en un solo ordenador
@@ -147,7 +147,7 @@ Un nodo no se anuncia al servidor: no aparecerá en Studio. NODE-IP-MPX puede ab
 
 * **Pantalla** (Guition JC1060P470C): muestra la cadena de audio leída del servidor por HTTP sin cifrar y solo lee. Compílala con el flujo `Firmware check` y sigue `docs/SCREEN.md`; guarda antes una copia de la memoria flash. Sus ajustes, con la contraseña del Wi-Fi y el token, se guardan sin cifrar. El servidor de una instalación solo escucha HTTP sin cifrar en su propia máquina, así que tal como queda instalado una pantalla en la red no puede alcanzarlo.
 * **Teléfono** (Android 8 o posterior): compila con `./gradlew assembleDebug` (SDK de Android y JDK 21) e instala el APK. Escribe la dirección HTTPS (puerto 18543) y la huella del certificado, y entra. Muestra el enlace y los nodos, y permite a los roles autorizados buscar e instalar actualizaciones y guardar una copia. No muestra las alarmas y nunca inicia una emisión.
-* **Reloj**: la aplicación todavía no tiene conexión con el servidor.
+* **Reloj**: compila con `./gradlew -PnexuswaveWear :wear:assembleDebug` e instala el APK. Se conecta por HTTPS (puerto 18543) después de que compares la huella del certificado, inicia sesión o toma la sesión que envía el móvil, y muestra, solo lectura, los nodos conectados, los desconectados y los niveles de audio. No ha funcionado en un reloj.
 
 ## Actualizador y herramientas
 
