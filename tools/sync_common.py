@@ -173,6 +173,138 @@ jobs:
     return files
 
 
+# ---- the iPhone app: Swift on macOS; the Xcode project is made on the runner and nothing is signed ------------------------------------------------
+IOS = "NEXUSWAVE-IOS"
+UPLOAD = "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2"
+IOS_IGNORED = ".build/\n.swiftpm/\n*.xcodeproj/\nxcuserdata/\nDerivedData/\nGenerated/\n"
+
+
+def ios_files(checkout: str, setup_python: str, gitignore: str) -> dict[str, str]:
+    """The workflows, the launchers and the ignored files of the iPhone app, which replace the common ones."""
+    head = "# NEXUSWAVE - written by the generators of NEXUSWAVE-DOCS; do not edit this copy.\n"
+    start = f"""    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out repository
+        uses: {checkout}
+        with:
+          persist-credentials: false
+"""
+    project = """      - name: Make the Xcode project
+        run: |
+          brew install xcodegen
+          xcodegen generate
+"""
+    files = {".gitignore": gitignore + IOS_IGNORED}
+    files[".github/workflows/ci.yml"] = head + f"""name: NEXUSWAVE iOS CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{{{ github.workflow }}}}-${{{{ github.ref }}}}
+  cancel-in-progress: ${{{{ github.ref != 'refs/heads/main' }}}}
+
+jobs:
+  baseline:
+    name: Validate manifest and documents
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: {checkout}
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: {setup_python}
+        with:
+          python-version: "3.11"
+      - name: Validate manifest, version, changelog and README parity
+        run: python tools/nexuswave_ci_validate.py
+
+  build-test:
+    name: Build and test the package
+""" + start + f"""      - name: Build
+        run: swift build
+      - name: Test
+        run: swift test
+
+  app:
+    name: Build the app for the iPhone simulator
+""" + start + project + """      - name: Build
+        run: |
+          xcodebuild -project NEXUSWAVE-IOS.xcodeproj -scheme NEXUSWAVE -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
+"""
+    unsigned = head + """# Run by hand only (Run workflow). Nothing here is signed, published or released and no secret is used. The IPA carries no
+# signature, so it does not install as it is: a person signs it with their own Apple ID (AltStore or Sideloadly).
+
+name: iOS unsigned build
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: unsigned-build-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+"""
+    for job, title, destination, folder, pack in (
+        ("simulator", "Simulator build (.app, unsigned)", "generic/platform=iOS Simulator", "Release-iphonesimulator",
+         '''          file="NEXUSWAVE-IOS-$VERSION-simulator-unsigned.app.zip"
+          ditto -c -k --sequesterRsrc --keepParent "$app" "$RUNNER_TEMP/out/$file"
+'''),
+        ("ipa", "Unsigned IPA for a real iPhone", "generic/platform=iOS", "Release-iphoneos",
+         '''          file="NEXUSWAVE-IOS-$VERSION-unsigned.ipa"
+          mkdir -p "$RUNNER_TEMP/pack/Payload"
+          cp -R "$app" "$RUNNER_TEMP/pack/Payload/"
+          ( cd "$RUNNER_TEMP/pack" && zip -qry "$RUNNER_TEMP/out/$file" Payload )
+'''),
+    ):
+        unsigned += f"""  {job}:
+    name: {title}
+""" + start + project + f"""      - name: Build without signing
+        run: |
+          xcodebuild -project NEXUSWAVE-IOS.xcodeproj -scheme NEXUSWAVE -configuration Release -destination '{destination}' \\
+            -derivedDataPath "$RUNNER_TEMP/derived" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+      - name: Pack and write the checksum
+        run: |
+          set -euo pipefail
+          VERSION="$(python3 -c "import json; print(json.load(open('nexuswave.project.json', encoding='utf-8'))['version'])")"
+          app="$(find "$RUNNER_TEMP/derived/Build/Products/{folder}" -maxdepth 1 -name '*.app' -type d | head -n 1)"
+          test -d "$app"
+          mkdir -p "$RUNNER_TEMP/out"
+""" + pack + f"""          ( cd "$RUNNER_TEMP/out" && shasum -a 256 "$file" | tee "SHA256SUMS-{job}.txt" )
+          cat "$RUNNER_TEMP/out/SHA256SUMS-{job}.txt" >> "$GITHUB_STEP_SUMMARY"
+      - name: Keep the build
+        uses: {UPLOAD}
+        with:
+          name: NEXUSWAVE-IOS-{job}-unsigned
+          path: ${{{{ runner.temp }}}}/out
+          retention-days: 14
+          if-no-files-found: error
+"""
+    files[".github/workflows/unsigned-build.yml"] = unsigned
+    steps = {"build": ["swift build"], "test": ["swift test"], "build-test": ["swift build", "swift test"]}
+    for script, commands in steps.items():
+        sh = ["#!/usr/bin/env bash", f"# {IOS}. Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.",
+              "set -euo pipefail", 'cd "$(dirname "${BASH_SOURCE[0]}")"', *commands]
+        bat = ["@echo off", f"REM {IOS}. Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.", 'cd /d "%~dp0"']
+        for command in commands:
+            bat += [command, "if errorlevel 1 exit /b 1"]
+        files[f"{script}.sh"] = "\n".join(sh) + "\n"
+        files[f"{script}.bat"] = "\n".join(bat) + "\n"
+    return files
+
+
 # repositories with tests that run against a built NEXUSWAVE-SERVER (and its current main, never a fixed commit): what they run
 SERVER_TESTS = {
     "NEXUSWAVE-SDK": ["npm ci", "python -m unittest discover -s tests -v", "npm test"],
@@ -258,6 +390,8 @@ def shared_files(repo: Path) -> dict[str, str]:
             "exit /b %ERRORLEVEL%\n")
     if name == UPDATER:
         files.update(updater_files(CHECKOUT, SETUP_PYTHON))
+    if name == IOS:
+        files.update(ios_files(CHECKOUT, SETUP_PYTHON, files[".gitignore"]))
     return files
 
 

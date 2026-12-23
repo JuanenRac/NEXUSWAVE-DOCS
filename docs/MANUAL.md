@@ -18,6 +18,7 @@
 | Node firmware (ESP32-P4-ETH) | network, settings on the serial port and signed updates; the function of each node is not running on the board (NODE-IP-MPX computes its audio chain and discards it) |
 | NEXUSWAVE-HMI-LOCAL | status, alarms and, when switched on, operator actions on a 7-inch screen; not run on the board |
 | NEXUSWAVE-ANDROID | phone app: state, alarms, chains and confirmed orders; no release, built from source |
+| NEXUSWAVE-IOS | iPhone app, a port of the phone app: state, alarms, chains and confirmed orders; built from source, not tried on an iPhone |
 | NEXUSWAVE-WATCH-ANDROID | state, alarms, chains and RDS; acknowledges alarms after a confirmation; no release, built from source |
 | NEXUSWAVE-AUDIO-DSP | libraries: MPX, RDS and a broadcast audio processor; no screen of its own |
 

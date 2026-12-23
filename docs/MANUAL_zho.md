@@ -18,6 +18,7 @@
 | 节点固件（ESP32-P4-ETH） | 网络、串口设置和签名更新；各节点自身的功能尚未在电路板上运行（NODE-IP-MPX 计算音频链后直接丢弃结果） |
 | NEXUSWAVE-HMI-LOCAL | 7 英寸屏幕显示状态和告警，启用后支持操作员操作；未在电路板上运行 |
 | NEXUSWAVE-ANDROID | 手机应用：状态、告警、链路和需确认的命令；没有发布版本，需自行构建 |
+| NEXUSWAVE-IOS | iPhone 应用，移植自手机应用：状态、告警、链路和需确认的命令；需自行构建，尚未在 iPhone 上试用 |
 | NEXUSWAVE-WATCH-ANDROID | 状态、告警、链路和 RDS；可在确认后确认告警；没有发布版本，需从源码构建 |
 | NEXUSWAVE-AUDIO-DSP | 函数库：MPX、RDS 和广播音频处理器；没有自己的界面 |
 

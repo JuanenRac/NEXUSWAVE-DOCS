@@ -18,6 +18,7 @@
 | Knoten-Firmware (ESP32-P4-ETH) | Netzwerk, Einstellungen über die serielle Schnittstelle und signierte Updates; die eigentliche Funktion der Knoten läuft nicht auf der Platine (NODE-IP-MPX berechnet seine Audiokette und verwirft sie) |
 | NEXUSWAVE-HMI-LOCAL | Zustand, Alarme und, wenn eingeschaltet, Bedieneraktionen auf einem 7-Zoll-Bildschirm; nicht auf der Platine gelaufen |
 | NEXUSWAVE-ANDROID | Telefon-App: Zustand, Alarme, Ketten und bestätigte Befehle; kein Release, selbst bauen |
+| NEXUSWAVE-IOS | iPhone-App, Portierung der Telefon-App: Zustand, Alarme, Ketten und bestätigte Befehle; selbst bauen, auf keinem iPhone erprobt |
 | NEXUSWAVE-WATCH-ANDROID | Zustand, Alarme, Ketten und RDS; quittiert Alarme nach Bestätigung; kein Release, aus dem Quelltext gebaut |
 | NEXUSWAVE-AUDIO-DSP | Bibliotheken: MPX, RDS und ein Rundfunk-Audioprozessor; keine eigene Oberfläche |
 

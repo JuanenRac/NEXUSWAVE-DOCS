@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- NEXUSWAVE-IOS, the iPhone application, in the list of repositories, with its README words in eight languages, its figures, its workflows on macOS (tests, build for the simulator and a manual unsigned build) and its launchers.
+
 ## [0.0.3] - User manual, common documentation and screenshot sources
 
 - README sources brought up to date in eight languages: the phone and watch apps connect to the server, the common base and the board images of the nodes, the new commands of NEXUSWAVE-TOOLS, the new components of NEXUSWAVE-UI and the lists of NEXUSWAVE-HARDWARE, the main and backup chains and the shared colour themes, the alarms and orders of the phone app and the new pages and pictures of the local screen and the alarms, chains and RDS of the watch app; the manual says what the screen, the phone app and the watch app do.
