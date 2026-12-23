@@ -18,7 +18,7 @@
 | Micrologiciel des nœuds (ESP32-P4-ETH) | réseau, réglages par le port série et mises à jour signées ; la fonction de chaque nœud ne tourne pas sur la carte (NODE-IP-MPX calcule sa chaîne audio puis la jette) |
 | NEXUSWAVE-HMI-LOCAL | état, alarmes et, si elles sont activées, actions de l'opérateur sur un écran de 7 pouces ; non exécuté sur la carte |
 | NEXUSWAVE-ANDROID | application de téléphone : état, alarmes, chaînes et ordres confirmés ; pas de version publiée, à compiler |
-| NEXUSWAVE-WATCH-ANDROID | état des nœuds et de l'audio, en lecture seule ; pas de release, compilée depuis les sources |
+| NEXUSWAVE-WATCH-ANDROID | état, alarmes, chaînes et RDS ; acquitte les alarmes après confirmation ; pas de release, compilée depuis les sources |
 | NEXUSWAVE-AUDIO-DSP | bibliothèques : MPX, RDS et un processeur audio de radiodiffusion ; pas d'interface propre |
 
 ## L'essayer sur un seul ordinateur
@@ -147,7 +147,7 @@ Un nœud ne s'annonce pas au serveur : il n'apparaîtra pas dans Studio. NODE-IP
 
 * **Écran** (Guition JC1060P470C) : Lit sur le serveur, en HTTP non chiffré, la chaîne audio, les nœuds et les alarmes ; il ne fait que lire tant que les actions de l'opérateur ne sont pas activées. Compilez avec le workflow `Firmware check` et suivez `docs/SCREEN.md` ; sauvegardez d'abord la mémoire flash. Ses réglages, avec le mot de passe Wi-Fi et le jeton, sont stockés en clair. Le serveur d'une installation n'accepte le HTTP non chiffré que sur sa propre machine : tel qu'il est installé, un écran sur le réseau ne peut pas l'atteindre.
 * **Téléphone** (Android 8 ou plus récent) : compilez avec `./gradlew assembleDebug` (SDK Android et JDK 21) et installez l'APK. Saisissez l'adresse HTTPS (port 18543) et l'empreinte du certificat, puis connectez-vous. Montre la liaison, les nœuds, les alarmes, l'audio et le RDS et les chaînes principale et de secours ; les rôles autorisés acquittent les alarmes, donnent des ordres, cherchent et installent les mises à jour et enregistrent une sauvegarde. Une émission ne démarre que si vous l'autorisez sur la page des ordres et la confirmez.
-* **Montre** : compilez avec `./gradlew -PnexuswaveWear :wear:assembleDebug` et installez l'APK. L'application se connecte en HTTPS (port 18543) après comparaison de l'empreinte du certificat, ouvre une session ou reprend celle envoyée par le téléphone, et montre en lecture seule les nœuds en ligne, ceux hors ligne et les niveaux audio. Elle n'a pas tourné sur une montre.
+* **Montre** : compilez avec `./gradlew -PnexuswaveWear :wear:assembleDebug` et installez l'APK. L'application se connecte en HTTPS (port 18543) après comparaison de l'empreinte du certificat, ouvre une session ou reprend celle envoyée par le téléphone. Elle montre les nœuds, les niveaux audio et le RDS, les alarmes et les chaînes, et acquitte une alarme après confirmation si le rôle le permet ; elle n'envoie aucun ordre à un nœud ni à une chaîne. Elle n'a pas tourné sur une montre.
 
 ## Programme de mise à jour et outils
 

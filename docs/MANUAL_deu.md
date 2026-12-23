@@ -18,7 +18,7 @@
 | Knoten-Firmware (ESP32-P4-ETH) | Netzwerk, Einstellungen über die serielle Schnittstelle und signierte Updates; die eigentliche Funktion der Knoten läuft nicht auf der Platine (NODE-IP-MPX berechnet seine Audiokette und verwirft sie) |
 | NEXUSWAVE-HMI-LOCAL | Zustand, Alarme und, wenn eingeschaltet, Bedieneraktionen auf einem 7-Zoll-Bildschirm; nicht auf der Platine gelaufen |
 | NEXUSWAVE-ANDROID | Telefon-App: Zustand, Alarme, Ketten und bestätigte Befehle; kein Release, selbst bauen |
-| NEXUSWAVE-WATCH-ANDROID | Zustand der Knoten und des Audios, nur lesend; kein Release, aus dem Quelltext gebaut |
+| NEXUSWAVE-WATCH-ANDROID | Zustand, Alarme, Ketten und RDS; quittiert Alarme nach Bestätigung; kein Release, aus dem Quelltext gebaut |
 | NEXUSWAVE-AUDIO-DSP | Bibliotheken: MPX, RDS und ein Rundfunk-Audioprozessor; keine eigene Oberfläche |
 
 ## Auf einem einzelnen Computer ausprobieren
@@ -147,7 +147,7 @@ Ein Knoten meldet sich nicht beim Server an: Er erscheint nicht in Studio. NODE-
 
 * **Bildschirm** (Guition JC1060P470C): Liest über unverschlüsseltes HTTP die Audiokette, die Knoten und die Alarme vom Server; ohne eingeschaltete Bedieneraktionen liest er nur. Bauen Sie die Firmware mit dem Workflow `Firmware check` und folgen Sie `docs/SCREEN.md`; sichern Sie vorher den Flash-Speicher. Die Einstellungen samt WLAN-Passwort und Token werden unverschlüsselt gespeichert. Der Server einer Installation nimmt unverschlüsseltes HTTP nur auf dem eigenen Rechner an; so wie installiert kann ein Bildschirm im Netzwerk ihn also nicht erreichen.
 * **Telefon** (Android 8 oder neuer): mit `./gradlew assembleDebug` bauen (Android SDK und JDK 21) und das APK installieren. HTTPS-Adresse (Port 18543) und Zertifikat-Fingerabdruck eingeben, dann anmelden. Zeigt Verbindung, Knoten, Alarme, Audio und RDS sowie Haupt- und Reservekette; berechtigte Rollen quittieren Alarme, geben Befehle, suchen und installieren Aktualisierungen und speichern eine Sicherung. Eine Sendung startet nur, wenn Sie sie auf der Befehlsseite erlauben und bestätigen.
-* **Uhr**: mit `./gradlew -PnexuswaveWear :wear:assembleDebug` bauen und die APK installieren. Die Anwendung verbindet sich über HTTPS (Port 18543), nachdem Sie den Fingerabdruck des Zertifikats verglichen haben, meldet sich an oder übernimmt die vom Telefon gesendete Sitzung und zeigt nur lesend die erreichbaren und nicht erreichbaren Knoten und die Audiopegel. Auf einer Uhr lief sie noch nicht.
+* **Uhr**: mit `./gradlew -PnexuswaveWear :wear:assembleDebug` bauen und die APK installieren. Die Anwendung verbindet sich über HTTPS (Port 18543), nachdem Sie den Fingerabdruck des Zertifikats verglichen haben, meldet sich an oder übernimmt die vom Telefon gesendete Sitzung. Sie zeigt die Knoten, Audiopegel und RDS, die Alarme und die Ketten und quittiert nach Bestätigung einen Alarm, wenn die Rolle es darf; sie sendet keine Befehle an Knoten oder Ketten. Auf einer Uhr lief sie noch nicht.
 
 ## Updater und Werkzeuge
 

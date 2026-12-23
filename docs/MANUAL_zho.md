@@ -18,7 +18,7 @@
 | 节点固件（ESP32-P4-ETH） | 网络、串口设置和签名更新；各节点自身的功能尚未在电路板上运行（NODE-IP-MPX 计算音频链后直接丢弃结果） |
 | NEXUSWAVE-HMI-LOCAL | 7 英寸屏幕显示状态和告警，启用后支持操作员操作；未在电路板上运行 |
 | NEXUSWAVE-ANDROID | 手机应用：状态、告警、链路和需确认的命令；没有发布版本，需自行构建 |
-| NEXUSWAVE-WATCH-ANDROID | 节点与音频状态（只读）；没有发布版本，需从源码构建 |
+| NEXUSWAVE-WATCH-ANDROID | 状态、告警、链路和 RDS；可在确认后确认告警；没有发布版本，需从源码构建 |
 | NEXUSWAVE-AUDIO-DSP | 函数库：MPX、RDS 和广播音频处理器；没有自己的界面 |
 
 ## 在一台电脑上试用
@@ -147,7 +147,7 @@ build/tests/monitor_sim silence 90 0 --live | python -m nexuswave_monitoring ser
 
 * **屏幕**（Guition JC1060P470C）：通过未加密的 HTTP 从服务器读取音频链、节点和告警；未启用操作员操作时只读取数据。用 `Firmware check` 工作流构建并按 `docs/SCREEN.md` 操作；请先备份闪存。其设置（含 Wi-Fi 密码和令牌）以明文保存。安装后的服务器只在本机接受未加密 HTTP，因此按默认安装方式，网络上的屏幕无法访问它。
 * **手机**（Android 8 或更高版本）：用 `./gradlew assembleDebug`（Android SDK 和 JDK 21）构建并安装 APK。填写 HTTPS 地址（端口 18543）和证书指纹后登录。显示链接、节点、告警、音频与 RDS 以及主备链路；有权限的角色可确认告警、下达命令、检查并安装更新和保存备份。只有在命令页面中允许并确认后才会启动发射。
-* **手表**：用 `./gradlew -PnexuswaveWear :wear:assembleDebug` 构建并安装 APK。在核对证书指纹后通过 HTTPS（端口 18543）连接，可登录或接收手机发来的会话，只读显示在线节点、离线节点和音频电平。尚未在手表上运行过。
+* **手表**：用 `./gradlew -PnexuswaveWear :wear:assembleDebug` 构建并安装 APK。在核对证书指纹后通过 HTTPS（端口 18543）连接，可登录或接收手机发来的会话，显示节点、音频电平与 RDS、告警和链路；角色允许时可在确认后确认告警。不向节点或链路发送命令。尚未在手表上运行过。
 
 ## 更新器与工具
 
