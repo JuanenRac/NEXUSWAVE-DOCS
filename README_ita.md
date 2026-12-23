@@ -33,6 +33,10 @@ GPL-3.0-or-later - see LICENSE
 
 **A che punto è:** versione 0.0.3. Oltre allo scheletro ci sono i primi pezzi funzionanti, provati solo con test automatici su PC; le altre funzioni descritte sotto sono previste. Nulla è stato provato su hardware reale.
 
+| | |
+|---|---|
+| Test | 12 (`unittest`) |
+
 ## Panoramica
 
 NEXUSWAVE è una piattaforma modulare di nodi, sottosistemi e strumenti per generare, elaborare, distribuire, sorvegliare e controllare la radiodiffusione FM analogica. Lavora con MPX in banda base; non genera né amplifica RF.

@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- README generator: the quick facts of each repository give the number of automated tests, from `tools/readme_src/tests.py`.
+- README (eight languages): the quick facts give the number of automated tests.
 - NEXUSWAVE-IOS, the iPhone application, in the list of repositories, with its README words in eight languages, its figures, its workflows on macOS (tests, build for the simulator and a manual unsigned build) and its launchers.
 - README sources: the RDS settings can be sent from Studio through the server to an RDS node (not tried on real hardware).
 
