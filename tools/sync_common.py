@@ -363,6 +363,22 @@ def server_job(name: str, checkout: str, setup_python: str, setup_node: str) -> 
 {run}"""
 
 
+def core_checkout(ci: str) -> str:
+    """NEXUSWAVE-TEST runs its tests against the current main of NEXUSWAVE-CORE, checked out inside the workspace."""
+    run = "      - name: Run this project's build and tests\n"
+    step = f"""      - name: Check out NEXUSWAVE-CORE
+        uses: {CHECKOUT}
+        with:
+          repository: JuanenRac/NEXUSWAVE-CORE
+          ref: main
+          path: nexuswave-core
+          persist-credentials: false
+
+"""
+    env = "        env:\n          NEXUSWAVE_CORE_DIR: ${{ github.workspace }}/nexuswave-core\n"
+    return ci.replace(run, step + run + env, 1)
+
+
 def shared_files(repo: Path) -> dict[str, str]:
     manifest = json.loads((repo / "nexuswave.project.json").read_text(encoding="utf-8"))
     name = manifest["name"]
@@ -373,6 +389,8 @@ def shared_files(repo: Path) -> dict[str, str]:
             if relative.startswith("dot_"):
                 relative = "." + relative[4:]
             files[relative] = source.read_text(encoding="utf-8").replace("@NAME@", name)
+    if name == "NEXUSWAVE-TEST":
+        files[".github/workflows/ci.yml"] = core_checkout(files[".github/workflows/ci.yml"])
     if name in SERVER_TESTS:
         ci = files[".github/workflows/ci.yml"]
         uses = {action: re.search(rf"uses: ({action}@.+)", ci).group(1) for action in ("actions/checkout", "actions/setup-python", "actions/setup-node")}
