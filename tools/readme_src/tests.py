@@ -24,7 +24,7 @@ TESTS = {
     "NODE-TRANSMITTER-CONTROL": (7, "`ctest`, `unittest`"),
     "SDK": (113, "`unittest`, `node --test`"),
     "SERVER": (210, "`node --test`"),
-    "STUDIO": (136, "`node --test`, Playwright"),
+    "STUDIO": (139, "`node --test`, Playwright"),
     "TEST": (126, "`unittest`"),
     "TOOLS": (102, "`unittest`"),
     "UI": (42, "`node --test`"),
