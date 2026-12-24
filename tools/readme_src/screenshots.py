@@ -10,14 +10,14 @@ Entry: repository key -> list of (file name, width in percent, caption in the or
 TITLE = ["Screenshots", "Capturas de pantalla", "Bildschirmfotos", "Captures d'écran", "Schermate", "スクリーンショット", "界面截图", "Capturas de ecrã"]
 
 _PANEL = [
-    "The static panel page opened in a browser. It is a skeleton: no data reaches it and the firmware does not serve it yet.",
-    "La página estática del panel abierta en un navegador. Es un esqueleto: no le llegan datos y el firmware todavía no la sirve.",
+    "The static panel page opened in a browser. It is a first static version: no data reaches it and the firmware does not serve it yet.",
+    "La página estática del panel abierta en un navegador. Es una primera versión estática: no le llegan datos y el firmware todavía no la sirve.",
     "Die statische Panel-Seite in einem Browser. Sie ist ein Grundgerüst: Sie erhält keine Daten und die Firmware liefert sie noch nicht aus.",
-    "La page statique du panneau ouverte dans un navigateur. C'est une ébauche : aucune donnée ne lui parvient et le micrologiciel ne la sert pas encore.",
-    "La pagina statica del pannello aperta in un browser. È uno scheletro: non riceve dati e il firmware non la serve ancora.",
+    "La page statique du panneau ouverte dans un navigateur. C'est une première version statique : aucune donnée ne lui parvient et le micrologiciel ne la sert pas encore.",
+    "La pagina statica del pannello aperta in un browser. È una prima versione statica: non riceve dati e il firmware non la serve ancora.",
     "ブラウザーで開いた静的なパネルページ。骨組みだけで、データは届かず、ファームウェアもまだ配信しません。",
     "在浏览器中打开的静态面板页面。它只是骨架：没有数据进入，固件也尚未提供该页面。",
-    "A página estática do painel aberta num navegador. É um esqueleto: não recebe dados e o firmware ainda não a serve.",
+    "A página estática do painel aberta num navegador. É uma primeira versão estática: não recebe dados e o firmware ainda não a serve.",
 ]
 _EMULATOR = [
     "The app running on an emulator, not on a real device. It is a first screen with no data.",

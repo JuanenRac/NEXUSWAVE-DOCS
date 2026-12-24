@@ -192,14 +192,14 @@ EXTRA_TODAY = {
 }
 
 PARTIAL_HONESTY = [
-    "**Where it stands:** version 0.0.1. Beyond the skeleton there are the first pieces of the audio chain, tried only with automated tests and in simulation; the rest of the features below are planned. Nothing has been tried on real hardware.",
-    "**Dónde está:** versión 0.0.1. Además del esqueleto hay las primeras piezas de la cadena de audio, probadas solo con pruebas automáticas y en simulación; el resto de las funciones de abajo están previstas. Nada se ha probado en hardware real.",
-    "**Stand:** Version 0.0.1. Über das Grundgerüst hinaus gibt es die ersten Teile der Audiokette, nur mit automatischen Tests und in der Simulation erprobt; die übrigen unten beschriebenen Funktionen sind geplant. Nichts wurde auf echter Hardware erprobt.",
-    "**Où en est le projet :** version 0.0.1. Au-delà de l'ébauche, il y a les premières pièces de la chaîne audio, essayées seulement avec des tests automatiques et en simulation ; les autres fonctions décrites ci-dessous sont prévues. Rien n'a été essayé sur du matériel réel.",
-    "**A che punto è:** versione 0.0.1. Oltre allo scheletro ci sono i primi pezzi della catena audio, provati solo con test automatici e in simulazione; le altre funzioni descritte sotto sono previste. Nulla è stato provato su hardware reale.",
-    "**現状:** バージョン0.0.1。骨組みに加えて、オーディオチェーンの最初の部分があり、自動テストとシミュレーションでのみ確認しています。以下のその他の機能は予定です。実機では何も試していません。",
-    "**现状：** 0.0.1 版本。除骨架外，已有音频链的首批部分，仅通过自动化测试和仿真验证；下述其余功能均为计划内容。尚未在真实硬件上做任何试验。",
-    "**Ponto da situação:** versão 0.0.1. Para além do esqueleto, existem as primeiras peças da cadeia de áudio, experimentadas apenas com testes automáticos e em simulação; as restantes funções descritas abaixo estão previstas. Nada foi experimentado em hardware real.",
+    "**Where it stands:** version 0.0.1. So far there are the first pieces of the audio chain, tried only with automated tests and in simulation; the rest of the features below are planned. Nothing has been tried on real hardware.",
+    "**Dónde está:** versión 0.0.1. Por ahora hay las primeras piezas de la cadena de audio, probadas solo con pruebas automáticas y en simulación; el resto de las funciones de abajo están previstas. Nada se ha probado en hardware real.",
+    "**Stand:** Version 0.0.1. Bisher gibt es die ersten Teile der Audiokette, nur mit automatischen Tests und in der Simulation erprobt; die übrigen unten beschriebenen Funktionen sind geplant. Nichts wurde auf echter Hardware erprobt.",
+    "**Où en est le projet :** version 0.0.1. Pour l'instant, il y a les premières pièces de la chaîne audio, essayées seulement avec des tests automatiques et en simulation ; les autres fonctions décrites ci-dessous sont prévues. Rien n'a été essayé sur du matériel réel.",
+    "**A che punto è:** versione 0.0.1. Finora ci sono i primi pezzi della catena audio, provati solo con test automatici e in simulazione; le altre funzioni descritte sotto sono previste. Nulla è stato provato su hardware reale.",
+    "**現状:** バージョン0.0.1。現時点では、オーディオチェーンの最初の部分があり、自動テストとシミュレーションでのみ確認しています。以下のその他の機能は予定です。実機では何も試していません。",
+    "**现状：** 0.0.1 版本。目前已有音频链的首批部分，仅通过自动化测试和仿真验证；下述其余功能均为计划内容。尚未在真实硬件上做任何试验。",
+    "**Ponto da situação:** versão 0.0.1. Por agora, existem as primeiras peças da cadeia de áudio, experimentadas apenas com testes automáticos e em simulação; as restantes funções descritas abaixo estão previstas. Nada foi experimentado em hardware real.",
 ]
 
 _SOFTWARE = ["Partly written: the audio chain status is done and tried in simulation; the rest of the planned features are not written.",
@@ -227,14 +227,14 @@ def partial_status_rows(status_rows):
 
 # The same for the repositories whose first pieces are not the audio chain.
 PIECES_HONESTY = [
-    "**Where it stands:** version 0.0.1. Beyond the skeleton there are first working pieces, tried only with automated tests on a PC; the rest of the features below are planned. Nothing has been tried on real hardware.",
-    "**Dónde está:** versión 0.0.1. Además del esqueleto hay unas primeras piezas que funcionan, probadas solo con pruebas automáticas en un PC; el resto de las funciones de abajo están previstas. Nada se ha probado en hardware real.",
-    "**Stand:** Version 0.0.1. Über das Grundgerüst hinaus gibt es erste funktionierende Teile, nur mit automatischen Tests am PC erprobt; die übrigen unten beschriebenen Funktionen sind geplant. Nichts wurde auf echter Hardware erprobt.",
-    "**Où en est le projet :** version 0.0.1. Au-delà de l'ébauche, il y a de premières pièces qui fonctionnent, essayées seulement avec des tests automatiques sur PC ; les autres fonctions décrites ci-dessous sont prévues. Rien n'a été essayé sur du matériel réel.",
-    "**A che punto è:** versione 0.0.1. Oltre allo scheletro ci sono i primi pezzi funzionanti, provati solo con test automatici su PC; le altre funzioni descritte sotto sono previste. Nulla è stato provato su hardware reale.",
-    "**現状:** バージョン0.0.1。骨組みに加えて、動作する最初の部品があり、PC上の自動テストでのみ確認しています。以下のその他の機能は予定です。実機では何も試していません。",
-    "**现状：** 0.0.1 版本。除骨架外，已有首批可运行的部分，仅在 PC 上通过自动化测试验证；下述其余功能均为计划内容。尚未在真实硬件上做任何试验。",
-    "**Ponto da situação:** versão 0.0.1. Para além do esqueleto, há umas primeiras peças que funcionam, experimentadas apenas com testes automáticos num PC; as restantes funções descritas abaixo estão previstas. Nada foi experimentado em hardware real.",
+    "**Where it stands:** version 0.0.1. So far there are first working pieces, tried only with automated tests on a PC; the rest of the features below are planned. Nothing has been tried on real hardware.",
+    "**Dónde está:** versión 0.0.1. Por ahora hay unas primeras piezas que funcionan, probadas solo con pruebas automáticas en un PC; el resto de las funciones de abajo están previstas. Nada se ha probado en hardware real.",
+    "**Stand:** Version 0.0.1. Bisher gibt es erste funktionierende Teile, nur mit automatischen Tests am PC erprobt; die übrigen unten beschriebenen Funktionen sind geplant. Nichts wurde auf echter Hardware erprobt.",
+    "**Où en est le projet :** version 0.0.1. Pour l'instant, il y a de premières pièces qui fonctionnent, essayées seulement avec des tests automatiques sur PC ; les autres fonctions décrites ci-dessous sont prévues. Rien n'a été essayé sur du matériel réel.",
+    "**A che punto è:** versione 0.0.1. Finora ci sono i primi pezzi funzionanti, provati solo con test automatici su PC; le altre funzioni descritte sotto sono previste. Nulla è stato provato su hardware reale.",
+    "**現状:** バージョン0.0.1。現時点では、動作する最初の部品があり、PC上の自動テストでのみ確認しています。以下のその他の機能は予定です。実機では何も試していません。",
+    "**现状：** 0.0.1 版本。目前已有首批可运行的部分，仅在 PC 上通过自动化测试验证；下述其余功能均为计划内容。尚未在真实硬件上做任何试验。",
+    "**Ponto da situação:** versão 0.0.1. Por agora, há umas primeiras peças que funcionam, experimentadas apenas com testes automáticos num PC; as restantes funções descritas abaixo estão previstas. Nada foi experimentado em hardware real.",
 ]
 
 _PIECES_SOFTWARE = [
@@ -537,14 +537,14 @@ for key, text in _LEGS.items():
 
 # The state of the server and of Studio, which have more than the other partial repositories.
 SERVICE_HONESTY = [
-    '**Where it stands:** version 0.0.1. Beyond the skeleton there are the first pieces of the audio chain, optional accounts and updates that are off by default, tried only with automated tests and in simulation; the rest of the features below are planned. Nothing has been tried on real hardware.',
-    '**Dónde está:** versión 0.0.1. Más allá del esqueleto hay las primeras piezas de la cadena de audio, cuentas opcionales y actualizaciones apagadas por defecto, probadas solo con pruebas automáticas y en simulación; el resto de las funciones de abajo está previsto. Nada se ha probado en hardware real.',
-    '**Stand:** Version 0.0.1. Über das Grundgerüst hinaus gibt es die ersten Teile der Audiokette, optionale Konten und standardmäßig ausgeschaltete Aktualisierungen, nur mit automatischen Tests und in der Simulation erprobt; die übrigen unten genannten Funktionen sind geplant. Auf echter Hardware wurde nichts erprobt.',
+    '**Where it stands:** version 0.0.1. So far there are the first pieces of the audio chain, optional accounts and updates that are off by default, tried only with automated tests and in simulation; the rest of the features below are planned. Nothing has been tried on real hardware.',
+    '**Dónde está:** versión 0.0.1. Por ahora hay las primeras piezas de la cadena de audio, cuentas opcionales y actualizaciones apagadas por defecto, probadas solo con pruebas automáticas y en simulación; el resto de las funciones de abajo está previsto. Nada se ha probado en hardware real.',
+    '**Stand:** Version 0.0.1. Bisher gibt es die ersten Teile der Audiokette, optionale Konten und standardmäßig ausgeschaltete Aktualisierungen, nur mit automatischen Tests und in der Simulation erprobt; die übrigen unten genannten Funktionen sind geplant. Auf echter Hardware wurde nichts erprobt.',
     "**Où en est le projet :** version 0.0.1. Au-delà du squelette, il y a les premiers éléments de la chaîne audio, des comptes facultatifs et des mises à jour désactivées par défaut, essayés seulement avec des tests automatiques et en simulation ; les autres fonctions ci-dessous sont prévues. Rien n'a été essayé sur du matériel réel.",
-    '**A che punto è:** versione 0.0.1. Oltre allo scheletro ci sono i primi pezzi della catena audio, account facoltativi e aggiornamenti disattivati per impostazione predefinita, provati solo con test automatici e in simulazione; le altre funzioni qui sotto sono previste. Nulla è stato provato su hardware reale.',
-    '**現状:** バージョン 0.0.1。骨組みに加えて、オーディオチェーンの最初の部分、任意のアカウント、既定で無効の更新機能があります。自動テストとシミュレーションでのみ確認しています。以下のその他の機能は計画段階です。実機では何も試していません。',
-    '**现状：** 版本 0.0.1。在骨架之外，已有音频链的首批部分、可选账户和默认关闭的更新功能，仅经过自动化测试和仿真验证；下列其余功能为计划内容。尚未在真实硬件上进行任何测试。',
-    '**Ponto da situação:** versão 0.0.1. Além do esqueleto há as primeiras peças da cadeia de áudio, contas opcionais e atualizações desligadas por predefinição, experimentadas apenas com testes automáticos e em simulação; as restantes funções abaixo estão previstas. Nada foi experimentado em hardware real.',
+    '**A che punto è:** versione 0.0.1. Finora ci sono i primi pezzi della catena audio, account facoltativi e aggiornamenti disattivati per impostazione predefinita, provati solo con test automatici e in simulazione; le altre funzioni qui sotto sono previste. Nulla è stato provato su hardware reale.',
+    '**現状:** バージョン 0.0.1。現時点では、オーディオチェーンの最初の部分、任意のアカウント、既定で無効の更新機能があります。自動テストとシミュレーションでのみ確認しています。以下のその他の機能は計画段階です。実機では何も試していません。',
+    '**现状：** 版本 0.0.1。目前已有音频链的首批部分、可选账户和默认关闭的更新功能，仅经过自动化测试和仿真验证；下列其余功能为计划内容。尚未在真实硬件上进行任何测试。',
+    '**Ponto da situação:** versão 0.0.1. Por agora há as primeiras peças da cadeia de áudio, contas opcionais e atualizações desligadas por predefinição, experimentadas apenas com testes automáticos e em simulação; as restantes funções abaixo estão previstas. Nada foi experimentado em hardware real.',
 ]
 _SERVICE_SOFTWARE = [
     'Partly written: the audio chain status, alarms, the read token, accounts and updates are written and tried only with tests and in simulation; other planned features are not written.',

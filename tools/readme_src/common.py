@@ -31,14 +31,14 @@ PLATFORM = [
 ]
 
 HONESTY = [
-    "**Where it stands:** version 0.0.1 is a skeleton. What exists is a minimal structure with its tests; the features described below are planned. Nothing has been tried on real hardware.",
-    "**Dónde está:** la versión 0.0.1 es un esqueleto. Lo que existe es una estructura mínima con sus pruebas; las funciones descritas abajo están previstas. Nada se ha probado en hardware real.",
-    "**Stand:** Version 0.0.1 ist ein Grundgerüst. Vorhanden ist eine minimale Struktur mit ihren Tests; die unten beschriebenen Funktionen sind geplant. Nichts wurde auf echter Hardware erprobt.",
-    "**Où en est le projet :** la version 0.0.1 est une ébauche. Il existe une structure minimale avec ses tests ; les fonctions décrites ci-dessous sont prévues. Rien n'a été essayé sur du matériel réel.",
-    "**A che punto è:** la versione 0.0.1 è uno scheletro. Esiste una struttura minima con i suoi test; le funzioni descritte sotto sono previste. Nulla è stato provato su hardware reale.",
-    "**現状:** バージョン0.0.1は骨組みです。最小限の構成とそのテストがあるだけで、以下の機能は予定です。実機では何も試していません。",
-    "**现状：** 0.0.1 版本只是骨架。目前只有最小结构及其测试；下述功能均为计划内容。尚未在真实硬件上做任何试验。",
-    "**Ponto da situação:** a versão 0.0.1 é um esqueleto. O que existe é uma estrutura mínima com os seus testes; as funções descritas abaixo estão previstas. Nada foi experimentado em hardware real.",
+    "**Where it stands:** version 0.0.1 is an early version. What exists is a first structure with its tests; the features described below are planned. Nothing has been tried on real hardware.",
+    "**Dónde está:** la versión 0.0.1 es una versión inicial. Lo que existe es una primera estructura con sus pruebas; las funciones descritas abajo están previstas. Nada se ha probado en hardware real.",
+    "**Stand:** Version 0.0.1 ist eine frühe Version. Vorhanden ist eine erste Struktur mit ihren Tests; die unten beschriebenen Funktionen sind geplant. Nichts wurde auf echter Hardware erprobt.",
+    "**Où en est le projet :** la version 0.0.1 est une première version. Il existe une première structure avec ses tests ; les fonctions décrites ci-dessous sont prévues. Rien n'a été essayé sur du matériel réel.",
+    "**A che punto è:** la versione 0.0.1 è una versione iniziale. Esiste una prima struttura con i suoi test; le funzioni descritte sotto sono previste. Nulla è stato provato su hardware reale.",
+    "**現状:** バージョン0.0.1は初期版です。最初の構成とそのテストがあり、以下の機能は予定です。実機では何も試していません。",
+    "**现状：** 0.0.1 版本是早期版本。目前有初步结构及其测试；下述功能均为计划内容。尚未在真实硬件上做任何试验。",
+    "**Ponto da situação:** a versão 0.0.1 é uma versão inicial. O que existe é uma primeira estrutura com os seus testes; as funções descritas abaixo estão previstas. Nada foi experimentado em hardware real.",
 ]
 
 STATUS_HEAD = [["Area", "State", "What it means here"], ["Área", "Estado", "Qué significa aquí"], ["Bereich", "Stand", "Bedeutung"],
@@ -58,11 +58,11 @@ LEGEND = [
 # (light, [area names], [meaning])
 STATUS_ROWS = [
     ("🟠", ["Software", "Software", "Software", "Logiciel", "Software", "ソフトウェア", "软件", "Software"],
-     ["A minimal skeleton; the planned features are not written.", "Esqueleto mínimo; las funciones previstas no están escritas.", "Minimales Grundgerüst; die geplanten Funktionen fehlen.",
-      "Ébauche minimale ; les fonctions prévues ne sont pas écrites.", "Scheletro minimo; le funzioni previste non sono scritte.", "最小限の骨組み。予定の機能は未実装です。", "最小骨架；计划功能尚未编写。", "Esqueleto mínimo; as funções previstas não estão escritas."]),
+     ["A first minimal version; the planned features are not written.", "Primera versión mínima; las funciones previstas no están escritas.", "Erste minimale Version; die geplanten Funktionen fehlen.",
+      "Première version minimale ; les fonctions prévues ne sont pas écrites.", "Prima versione minima; le funzioni previste non sono scritte.", "最小限の初期版。予定の機能は未実装です。", "最小初版；计划功能尚未编写。", "Primeira versão mínima; as funções previstas não estão escritas."]),
     ("🟠", ["Tests", "Pruebas", "Tests", "Tests", "Test", "テスト", "测试", "Testes"],
-     ["Tests cover only the skeleton.", "Las pruebas cubren solo el esqueleto.", "Die Tests decken nur das Grundgerüst ab.", "Les tests ne couvrent que l'ébauche.",
-      "I test coprono solo lo scheletro.", "テストは骨組みのみが対象です。", "测试仅覆盖骨架。", "Os testes cobrem apenas o esqueleto."]),
+     ["Tests cover only this first version.", "Las pruebas cubren solo esta primera versión.", "Die Tests decken nur diese erste Version ab.", "Les tests ne couvrent que cette première version.",
+      "I test coprono solo questa prima versione.", "テストはこの初期版のみが対象です。", "测试仅覆盖这一初版。", "Os testes cobrem apenas esta primeira versão."]),
     ("🔴", ["Hardware", "Hardware", "Hardware", "Matériel", "Hardware", "ハードウェア", "硬件", "Hardware"],
      ["Nothing has run on real hardware.", "Nada ha funcionado en hardware real.", "Nichts lief auf echter Hardware.", "Rien n'a tourné sur du matériel réel.",
       "Nulla è stato eseguito su hardware reale.", "実機では何も動かしていません。", "尚未在真实硬件上运行。", "Nada correu em hardware real."]),
