@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- README sources of NEXUSWAVE-MONITORING: the MQTT input (off unless configured) and its test count.
+
 ## [0.0.4] - README sources and shared tools brought up to date
 
 - README sources of NEXUSWAVE-STUDIO: its test count, browser tests included.
