@@ -372,6 +372,60 @@ _LATEST = {
     ],
 }
 EXTRA_TODAY.update({key: [old + new for old, new in zip(EXTRA_TODAY[key], text)] for key, text in _LATEST.items()})
+# What the history of readings and the RDS path to the chain added.
+_HISTORY = {
+    "API": [
+        ' The server contract also has the history of the readings of the nodes, with the lowest, mean and highest value of each time step and the mark of simulated readings.',
+        ' El contrato del servidor tiene además el histórico de lecturas de los nodos, con el valor mínimo, medio y máximo de cada intervalo y la marca de lecturas simuladas.',
+        ' Der Serververtrag enthält auch den Verlauf der Messwerte der Knoten, mit Minimum, Mittelwert und Maximum je Zeitschritt und der Kennzeichnung simulierter Werte.',
+        " Le contrat du serveur décrit aussi l'historique des mesures des nœuds, avec le minimum, la moyenne et le maximum de chaque intervalle et la marque des mesures simulées.",
+        ' Il contratto del server ha anche lo storico delle letture dei nodi, con il valore minimo, medio e massimo di ogni intervallo e il contrassegno delle letture simulate.',
+        'サーバー契約にはノードの測定値の履歴もあり、時間刻みごとの最小値・平均値・最大値と、シミュレーション値の印が付きます。',
+        '服务器契约还包含节点读数历史，给出每个时间步的最小值、平均值和最大值，并标记模拟读数。',
+        ' O contrato do servidor tem também o histórico das leituras dos nós, com o valor mínimo, médio e máximo de cada intervalo e a marca das leituras simuladas.',
+    ],
+    "SERVER": [
+        ' It keeps a history of the readings of the nodes (lowest, mean and highest value of each step) and serves it; on by default for 24 hours, with simulated readings marked; tried with made-up and simulated readings only.',
+        ' Guarda un histórico de las lecturas de los nodos (mínimo, media y máximo de cada intervalo) y lo sirve; activado de fábrica durante 24 horas, con las lecturas simuladas marcadas; probado solo con lecturas inventadas y simuladas.',
+        ' Er speichert einen Verlauf der Messwerte der Knoten (Minimum, Mittelwert und Maximum je Schritt) und liefert ihn aus; standardmäßig für 24 Stunden eingeschaltet, simulierte Werte sind gekennzeichnet; nur mit erfundenen und simulierten Werten erprobt.',
+        ' Il conserve un historique des mesures des nœuds (minimum, moyenne et maximum de chaque intervalle) et le sert ; activé par défaut sur 24 heures, les mesures simulées étant marquées ; essayé uniquement avec des mesures inventées et simulées.',
+        ' Conserva uno storico delle letture dei nodi (minimo, media e massimo di ogni intervallo) e lo fornisce; attivo per impostazione predefinita per 24 ore, con le letture simulate contrassegnate; provato solo con letture inventate e simulate.',
+        'ノードの測定値の履歴（各刻みの最小値・平均値・最大値）を保存して提供します。既定で 24 時間分が有効で、シミュレーション値には印が付きます。作り物とシミュレーションの値でのみ試しています。',
+        '它保存节点读数历史（每个时间步的最小值、平均值和最大值）并对外提供；默认开启，保留 24 小时，模拟读数带标记；仅用虚构和模拟读数试过。',
+        ' Guarda um histórico das leituras dos nós (mínimo, média e máximo de cada intervalo) e disponibiliza-o; ligado de origem durante 24 horas, com as leituras simuladas marcadas; experimentado apenas com leituras inventadas e simuladas.',
+    ],
+    "STUDIO": [
+        ' A History area charts the readings the server keeps of each node, over 15 minutes to 7 days, with simulated values marked and a CSV download; tried with made-up and simulated readings only.',
+        ' Un área de Historial dibuja las lecturas que el servidor guarda de cada nodo, de 15 minutos a 7 días, con los valores simulados marcados y descarga en CSV; probada solo con lecturas inventadas y simuladas.',
+        ' Ein Verlaufsbereich zeichnet die Messwerte, die der Server je Knoten speichert, über 15 Minuten bis 7 Tage, mit Kennzeichnung simulierter Werte und CSV-Download; nur mit erfundenen und simulierten Werten erprobt.',
+        ' Une zone Historique trace les mesures que le serveur conserve pour chaque nœud, de 15 minutes à 7 jours, avec les valeurs simulées marquées et un téléchargement CSV ; essayée uniquement avec des mesures inventées et simulées.',
+        " Un'area Storico traccia le letture che il server conserva di ogni nodo, da 15 minuti a 7 giorni, con i valori simulati contrassegnati e il download CSV; provata solo con letture inventate e simulate.",
+        '履歴画面では、サーバーが保存した各ノードの測定値を 15 分から 7 日の範囲でグラフ表示し、シミュレーション値に印を付け、CSV をダウンロードできます。作り物とシミュレーションの値でのみ試しています。',
+        '历史区域以图表显示服务器为每个节点保存的读数（15 分钟至 7 天），标记模拟值并可下载 CSV；仅用虚构和模拟读数试过。',
+        ' Uma área de Histórico desenha as leituras que o servidor guarda de cada nó, de 15 minutos a 7 dias, com os valores simulados marcados e descarga em CSV; experimentada apenas com leituras inventadas e simuladas.',
+    ],
+    "SDK": [
+        ' Both clients also read that history of readings, for all the nodes or one.',
+        ' Los dos clientes leen además ese histórico de lecturas, de todos los nodos o de uno.',
+        ' Beide Clients lesen außerdem diesen Messwertverlauf, für alle Knoten oder einen.',
+        ' Les deux clients lisent aussi cet historique des mesures, pour tous les nœuds ou un seul.',
+        ' Entrambi i client leggono anche questo storico delle letture, di tutti i nodi o di uno.',
+        'どちらのクライアントも、この測定値の履歴を全ノードまたは 1 ノード分読み取れます。',
+        '两种客户端还可读取这一读数历史（全部节点或单个节点）。',
+        ' Os dois clientes leem também esse histórico de leituras, de todos os nós ou de um.',
+    ],
+    "NODE-IP-MPX": [
+        ' The node and the chain on a computer take the RDS settings sent from NEXUSWAVE-STUDIO (the order rds.apply) and put them in use in the modulator; tried with host tests and doubles, not on a board. The whole chain can also run on a computer, simulated by default, with no transmitter.',
+        ' El nodo y la cadena en un ordenador aceptan los ajustes RDS enviados desde NEXUSWAVE-STUDIO (la orden rds.apply) y los ponen en uso en el modulador; probado con pruebas en el PC y dobles, no en una placa. La cadena completa puede además funcionar en un ordenador, simulada de fábrica y sin transmisor.',
+        ' Der Knoten und die Kette auf einem Rechner übernehmen die aus NEXUSWAVE-STUDIO gesendeten RDS-Einstellungen (den Befehl rds.apply) und wenden sie im Modulator an; mit Tests am PC und Ersatzobjekten erprobt, nicht auf einer Platine. Die ganze Kette kann auch auf einem Rechner laufen, standardmäßig simuliert und ohne Sender.',
+        " Le nœud et la chaîne sur ordinateur acceptent les réglages RDS envoyés par NEXUSWAVE-STUDIO (l'ordre rds.apply) et les appliquent dans le modulateur ; essayé avec des tests sur PC et des doublures, pas sur une carte. La chaîne complète peut aussi tourner sur un ordinateur, simulée par défaut et sans émetteur.",
+        " Il nodo e la catena su un computer accettano le impostazioni RDS inviate da NEXUSWAVE-STUDIO (il comando rds.apply) e le mettono in uso nel modulatore; provato con test su PC e sostituti, non su una scheda. L'intera catena può anche funzionare su un computer, simulata per impostazione predefinita e senza trasmettitore.",
+        'ノードとコンピューター上のチェーンは、NEXUSWAVE-STUDIO から送られた RDS 設定（命令 rds.apply）を受け取り、変調器に適用します。PC 上のテストと代替オブジェクトで確認しており、基板では試していません。チェーン全体はコンピューター上でも実行でき、既定はシミュレーションで、送信機は使いません。',
+        '节点以及电脑上的链路接收 NEXUSWAVE-STUDIO 发来的 RDS 设置（命令 rds.apply）并在调制器中启用；用 PC 测试和替身验证过，未在电路板上试过。整条链路也可在电脑上运行，默认为仿真，不接发射机。',
+        ' O nó e a cadeia num computador aceitam as definições RDS enviadas pelo NEXUSWAVE-STUDIO (a ordem rds.apply) e aplicam-nas no modulador; experimentado com testes no PC e dobles, não numa placa. A cadeia completa pode também correr num computador, simulada de origem e sem emissor.',
+    ],
+}
+EXTRA_TODAY.update({key: [old + new for old, new in zip(EXTRA_TODAY[key], text)] for key, text in _HISTORY.items()})
 EXTRA_TODAY["DOCS"] = [
         'The [user and installation manual](docs/MANUAL.md) says how to try and install what exists.',
         'El [manual de usuario e instalación](docs/MANUAL_spa.md) explica cómo probar e instalar lo que hay.',
