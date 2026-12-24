@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- README sources of NEXUSWAVE-STUDIO: the newer settings of the RDS editor and its preview, pictures of the RDS editor and of the history, and the number of automated tests, in eight languages.
+
 - README sources of NEXUSWAVE-AUDIO-DSP and NEXUSWAVE-NODE-RDS: one RDS engine for the project, shared as a locked copy, and their test counts.
 - README sources of NEXUSWAVE-STUDIO: captions and pictures of the new layout by areas and its test count.
 - README sources of NEXUSWAVE-HMI-LOCAL: the extra theme picture is the light theme, as the screen now starts dark.

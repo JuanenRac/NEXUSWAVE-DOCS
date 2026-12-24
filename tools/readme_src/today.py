@@ -297,6 +297,17 @@ _MORE = {
     ],
 }
 EXTRA_TODAY.update({key: [old + new for old, new in zip(EXTRA_TODAY[key], more)] for key, more in _MORE.items()})
+# The newer settings of the RDS editor.
+EXTRA_TODAY["STUDIO"] = [old + new for old, new in zip(EXTRA_TODAY["STUDIO"], [
+    ' The editor also takes the programme type name, the country and language codes, the long programme name, RadioText Plus and a sequence of groups, and draws a preview of what was typed.',
+    ' El editor admite además el nombre del tipo de programa, los códigos de país e idioma, el nombre largo, RadioText Plus y una secuencia de grupos, y dibuja una vista previa de lo escrito.',
+    ' Der Editor kennt auch den Namen der Programmart, Länder- und Sprachcode, den langen Programmnamen, RadioText Plus und eine Gruppenfolge und zeichnet eine Vorschau der Eingaben.',
+    " L'éditeur prend aussi le nom du type de programme, les codes de pays et de langue, le nom long, RadioText Plus et une suite de groupes, et dessine un aperçu de la saisie.",
+    " L'editor accetta anche il nome del tipo di programma, i codici paese e lingua, il nome lungo, RadioText Plus e una sequenza di gruppi, e disegna un'anteprima di quanto scritto.",
+    'エディターは番組種別名、国コードと言語コード、長い番組名、ラジオテキスト・プラス、グループの順序にも対応し、入力内容のプレビューを描きます。',
+    '编辑器还支持节目类型名称、国家和语言代码、长节目名称、RadioText Plus 以及组顺序，并按输入内容绘制预览。',
+    ' O editor aceita também o nome do tipo de programa, os códigos de país e de língua, o nome longo, o RadioText Plus e uma sequência de grupos, e desenha uma pré-visualização do que foi escrito.',
+])]
 EXTRA_TODAY["ANDROID"] = [
     'The first screen also has a selector of colour themes, the same catalogue as NEXUSWAVE-STUDIO, with the brand theme first; the choice is remembered on the phone. It has not been seen on a device.',
     'La primera pantalla tiene además un selector de temas de color, el mismo catálogo que NEXUSWAVE-STUDIO, con el tema de la marca primero; la elección se recuerda en el móvil. No se ha visto en un dispositivo.',
