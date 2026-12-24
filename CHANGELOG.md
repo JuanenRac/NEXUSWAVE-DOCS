@@ -7,6 +7,7 @@
 - README sources of NEXUSWAVE-HMI-LOCAL: the extra theme picture is the light theme, as the screen now starts dark.
 - README sources of NEXUSWAVE-MONITORING: the MQTT input (off unless configured) and its test count.
 - `tools/sync_common.py`: the CI of NEXUSWAVE-TEST checks out NEXUSWAVE-CORE and names it in `NEXUSWAVE_CORE_DIR`.
+- README sources (eight languages): the history of readings in API, SERVER, STUDIO and SDK, the RDS settings of Studio in the FM chain, and the current test counts.
 
 ## [0.0.4] - README sources and shared tools brought up to date
 
