@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.0.4] - README sources and shared tools brought up to date
+
 - README sources of NEXUSWAVE-STUDIO: its test count, browser tests included.
 
 - README sources of NEXUSWAVE-SDK: the node side of both clients and its test count.
@@ -18,7 +20,6 @@
 
 - The project manifest and the texts of the README files (eight languages) describe what the repository does today in place of calling it a skeleton.
 - Manual (eight languages): an operator may not restart a node, the server limits each address to 300 requests a minute by default, the node orders panel of Studio, and the screen signs an idle operator out after 15 minutes.
-
 
 ## [0.0.3] - User manual, common documentation and screenshot sources
 
