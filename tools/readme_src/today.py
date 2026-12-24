@@ -855,6 +855,19 @@ _LAST = {
 for key, text in _LAST.items():
     EXTRA_TODAY[key] = [f"{old}{new}" for old, new in zip(EXTRA_TODAY[key], text)]
 
+# The phone app: lock, meters, history and emission pages.
+_PHONE = [
+    ' It also has an optional lock with the phone, off as delivered, level meters of each node when the server gives them, the history of the readings and the emission log, read only, with a switch for each new section; simulated values are marked. Not tried on a device.',
+    ' Tiene además un bloqueo opcional con el móvil, apagado de fábrica, medidores de nivel de cada nodo cuando el servidor los da, el histórico de lecturas y el registro de emisión, solo para leer, con un interruptor por cada sección nueva; los valores simulados van marcados. No se ha probado en un dispositivo.',
+    ' Außerdem gibt es eine optionale Sperre über das Telefon, ab Werk aus, Pegelanzeigen je Knoten, wenn der Server sie liefert, den Verlauf der Messwerte und das Sendeprotokoll, nur zum Lesen, mit einem Schalter für jeden neuen Bereich; simulierte Werte sind gekennzeichnet. Auf keinem Gerät erprobt.',
+    " Elle a aussi un verrouillage facultatif par le téléphone, désactivé à la livraison, des indicateurs de niveau de chaque nœud quand le serveur les fournit, l'historique des mesures et le journal d'émission, en lecture seule, avec un interrupteur pour chaque nouvelle section ; les valeurs simulées sont marquées. Non essayé sur un appareil.",
+    " Ha anche un blocco facoltativo con il telefono, spento alla consegna, misuratori di livello di ogni nodo quando il server li fornisce, lo storico delle letture e il registro di emissione, in sola lettura, con un interruttore per ogni nuova sezione; i valori simulati sono contrassegnati. Non provato su un dispositivo.",
+    '端末のロックを使う任意のロック（出荷時は無効）、サーバーが提供する場合の各ノードのレベルメーター、読み値の履歴と送出ログ（閲覧のみ）もあり、新しい各セクションにはスイッチがあります。シミュレーション値には印が付きます。実機では試していません。',
+    '还提供可选的手机锁屏验证（出厂关闭）、服务器提供时各节点的电平表、读数历史和播出日志（只读），每个新板块都有开关；模拟数值带标记。尚未在设备上试过。',
+    ' Tem ainda um bloqueio opcional com o telemóvel, desligado de origem, medidores de nível de cada nó quando o servidor os dá, o histórico das leituras e o registo de emissão, só de leitura, com um interruptor para cada nova secção; os valores simulados são marcados. Não foi experimentado num dispositivo.',
+]
+EXTRA_TODAY["ANDROID"] = [f"{old}{new}" for old, new in zip(EXTRA_TODAY["ANDROID"], _PHONE)]
+
 # The state of the server and of Studio, which have more than the other partial repositories.
 SERVICE_HONESTY = [
     '**Where it stands:** version 0.0.1. So far there are the first pieces of the audio chain, optional accounts and updates that are off by default, tried only with automated tests and in simulation; the rest of the features below are planned. Nothing has been tried on real hardware.',
