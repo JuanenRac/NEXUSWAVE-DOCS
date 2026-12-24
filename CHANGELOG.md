@@ -2,7 +2,7 @@
 
 ## [Unreleased]
 
-- README sources of NEXUSWAVE-STUDIO: its test count.
+- README sources of NEXUSWAVE-STUDIO: its test count, browser tests included.
 
 - README sources of NEXUSWAVE-SDK: the node side of both clients and its test count.
 - README sources of NEXUSWAVE-NETWORK: the encrypted transport with certificates on both sides (off unless configured, tried between two processes on one computer) and its test count; its `.gitignore` keeps certificates and keys out.
