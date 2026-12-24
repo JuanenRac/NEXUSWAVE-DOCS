@@ -9,7 +9,7 @@ LABEL = ['Tests', 'Pruebas', 'Tests', 'Tests', 'Test', 'テスト', '测试', 'T
 
 TESTS = {
     "API": (35, "`unittest`"),
-    "AUDIO-DSP": (70, "`ctest`, `unittest`"),
+    "AUDIO-DSP": (74, "`ctest`, `unittest`"),
     "CORE": (96, "`unittest`"),
     "DOCS": (15, "`unittest`"),
     "FIRMWARE": (20, "`ctest`, `unittest`"),
@@ -20,7 +20,7 @@ TESTS = {
     "NODE-AUDIO-PROCESSOR": (9, "`ctest`, `unittest`"),
     "NODE-IP-MPX": (41, "`ctest`, `unittest`"),
     "NODE-MONITOR": (14, "`ctest`, `unittest`"),
-    "NODE-RDS": (10, "`ctest`, `unittest`"),
+    "NODE-RDS": (11, "`ctest`, `unittest`"),
     "NODE-TRANSMITTER-CONTROL": (9, "`ctest`, `unittest`"),
     "SDK": (103, "`unittest`, `node --test`"),
     "SERVER": (251, "`node --test`"),

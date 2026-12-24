@@ -868,6 +868,32 @@ _PHONE = [
 ]
 EXTRA_TODAY["ANDROID"] = [f"{old}{new}" for old, new in zip(EXTRA_TODAY["ANDROID"], _PHONE)]
 
+# What changes on air: UECP, now playing, the timetable and the free groups of the RDS engine.
+_ON_AIR = {
+    "AUDIO-DSP": [
+        ' Three inputs can change what is on air, all off until the settings switch them on: a part of UECP over TCP, now playing lines over TCP or from a file, and a timetable of programmes; it also sends free format groups and announces open data applications (docs/LIVE.md). Tried with host tests on a PC only; nothing here transmits.',
+        ' Tres entradas pueden cambiar lo que sale al aire, todas apagadas hasta que los ajustes las encienden: una parte de UECP por TCP, líneas de lo que está sonando por TCP o desde un fichero y un horario de programas; además envía grupos de formato libre y anuncia aplicaciones de datos abiertos (docs/LIVE.md). Probado solo con pruebas en un PC; nada de esto transmite.',
+        ' Drei Eingänge können ändern, was gesendet wird, alle aus, bis die Einstellungen sie einschalten: ein Teil von UECP über TCP, Zeilen zum laufenden Titel über TCP oder aus einer Datei und ein Programmzeitplan; außerdem sendet die Engine Gruppen im freien Format und kündigt offene Datenanwendungen an (docs/LIVE.md). Nur mit Tests am PC erprobt; nichts davon sendet.',
+        " Trois entrées peuvent changer ce qui passe à l'antenne, toutes désactivées tant que les réglages ne les activent pas : une partie d'UECP sur TCP, des lignes du titre en cours sur TCP ou depuis un fichier et une grille des programmes ; le moteur envoie aussi des groupes au format libre et annonce des applications de données ouvertes (docs/LIVE.md). Essayé uniquement avec des tests sur PC ; rien ici n'émet.",
+        " Tre ingressi possono cambiare ciò che va in onda, tutti spenti finché le impostazioni non li accendono: una parte di UECP su TCP, righe del brano in corso su TCP o da un file e un orario dei programmi; invia inoltre gruppi a formato libero e annuncia applicazioni di dati aperti (docs/LIVE.md). Provato solo con test su PC; nulla qui trasmette.",
+        '放送内容を変える入力が 3 つあり、設定で有効にするまではすべてオフです。TCP 経由の UECP の一部、TCP またはファイルから読む「放送中の曲」の行、番組タイムテーブルです。自由形式グループの送信とオープンデータアプリケーションの告知もできます（docs/LIVE.md）。PC 上のテストでのみ確認しており、送信はしません。',
+        '有三种输入可以改变播出内容，在设置开启前全部关闭：基于 TCP 的部分 UECP、通过 TCP 或文件读取的“正在播放”文本行，以及节目时间表；引擎还能发送自由格式组并通告开放数据应用（docs/LIVE.md）。仅在 PC 上测试过；这里不进行任何发射。',
+        ' Três entradas podem mudar o que vai para o ar, todas desligadas até as definições as ligarem: uma parte do UECP por TCP, linhas do que está a tocar por TCP ou a partir de um ficheiro e um horário de programas; envia também grupos de formato livre e anuncia aplicações de dados abertos (docs/LIVE.md). Experimentado apenas com testes num PC; nada disto transmite.',
+    ],
+    "NODE-RDS": [
+        ' The node also holds the UECP, now playing and timetable inputs, off by default, and its web panel says which are on; the subcarrier is still not generated on the chip. Tried over the loopback of a PC, not on a board.',
+        ' El nodo tiene además las entradas UECP, de lo que está sonando y del horario, apagadas por defecto, y su panel web dice cuáles están encendidas; la subportadora sigue sin generarse en el chip. Probado en bucle local en un PC, no en una placa.',
+        ' Der Knoten hat außerdem die Eingänge für UECP, laufenden Titel und Zeitplan, ab Werk aus, und sein Webpanel zeigt, welche eingeschaltet sind; der Unterträger wird weiterhin nicht auf dem Chip erzeugt. Über die Loopback-Schnittstelle eines PC erprobt, nicht auf einer Platine.',
+        " Le nœud a aussi les entrées UECP, titre en cours et grille horaire, désactivées par défaut, et son panneau web indique lesquelles sont actives ; la sous-porteuse n'est toujours pas générée sur la puce. Essayé en boucle locale sur un PC, pas sur une carte.",
+        ' Il nodo ha anche gli ingressi UECP, brano in corso e orario, spenti per impostazione predefinita, e il suo pannello web indica quali sono accesi; la sottoportante non è ancora generata sul chip. Provato in loopback su un PC, non su una scheda.',
+        'ノードには UECP、放送中の曲、タイムテーブルの入力もあり（既定で無効）、Web パネルにはどれが有効かが表示されます。副搬送波はまだチップ上で生成しません。PC のループバックで確認しており、基板では試していません。',
+        '节点还具备 UECP、正在播放和时间表输入（默认关闭），网页面板显示哪些已开启；芯片上仍不生成副载波。仅通过 PC 本地回环测试过，未在电路板上试过。',
+        ' O nó tem também as entradas UECP, do que está a tocar e do horário, desligadas por predefinição, e o seu painel web diz quais estão ligadas; a subportadora continua a não ser gerada no chip. Experimentado em loopback num PC, não numa placa.',
+    ],
+}
+for key, text in _ON_AIR.items():
+    EXTRA_TODAY[key] = [f"{old}{new}" for old, new in zip(EXTRA_TODAY[key], text)]
+
 # The state of the server and of Studio, which have more than the other partial repositories.
 SERVICE_HONESTY = [
     '**Where it stands:** version 0.0.1. So far there are the first pieces of the audio chain, optional accounts and updates that are off by default, tried only with automated tests and in simulation; the rest of the features below are planned. Nothing has been tried on real hardware.',
