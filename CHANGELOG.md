@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 - README sources of NEXUSWAVE-MONITORING: the MQTT input (off unless configured) and its test count.
+- `tools/sync_common.py`: the CI of NEXUSWAVE-TEST checks out NEXUSWAVE-CORE and names it in `NEXUSWAVE_CORE_DIR`.
 
 ## [0.0.4] - README sources and shared tools brought up to date
 
