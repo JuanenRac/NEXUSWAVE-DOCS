@@ -16,7 +16,7 @@ TESTS = {
     "HARDWARE": (16, "`unittest`"),
     "HMI-LOCAL": (22, "`ctest`, `unittest`"),
     "MONITORING": (105, "`unittest`"),
-    "NETWORK": (57, "`unittest`"),
+    "NETWORK": (78, "`unittest`"),
     "NODE-AUDIO-PROCESSOR": (8, "`ctest`, `unittest`"),
     "NODE-IP-MPX": (22, "`ctest`, `unittest`"),
     "NODE-MONITOR": (12, "`ctest`, `unittest`"),

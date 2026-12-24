@@ -20,6 +20,7 @@ TOOL_COPIES = ["nexuswave_ci_validate.py", "nexuswave_project_tool.py"]
 # lines that one repository needs on top of a common file: (repository, file) -> (line that goes before them, lines)
 EXTRA_LINES = {
     ("NEXUSWAVE-HMI-LOCAL", ".gitignore"): ("", "out/\n"),
+    ("NEXUSWAVE-NETWORK", ".gitignore"): ("", "certs/\n*.key\n*.pem\n"),
     ("NEXUSWAVE-SERVER", ".gitattributes"): ("*.sh text eol=lf\n", "deploy/* text eol=lf\n"),
     ("NEXUSWAVE-STUDIO", ".gitignore"): ("", "test-results/\n"),
 }
