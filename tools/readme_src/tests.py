@@ -22,7 +22,7 @@ TESTS = {
     "NODE-MONITOR": (13, "`ctest`, `unittest`"),
     "NODE-RDS": (10, "`ctest`, `unittest`"),
     "NODE-TRANSMITTER-CONTROL": (7, "`ctest`, `unittest`"),
-    "SDK": (113, "`unittest`, `node --test`"),
+    "SDK": (103, "`unittest`, `node --test`"),
     "SERVER": (210, "`node --test`"),
     "STUDIO": (139, "`node --test`, Playwright"),
     "TEST": (126, "`unittest`"),
