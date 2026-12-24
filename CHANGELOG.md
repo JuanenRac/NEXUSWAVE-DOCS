@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- CI: a push starts the workflows only on `main`, so a pull request is no longer checked twice. GitHub Actions builds and tests only this repository; the checks that need other repositories are run on a development machine. The common workflows written for the family follow the same rule.
 - README sources of NEXUSWAVE-STUDIO: the newer settings of the RDS editor and its preview, pictures of the RDS editor and of the history, and the number of automated tests, in eight languages.
 
 - README sources of NEXUSWAVE-AUDIO-DSP and NEXUSWAVE-NODE-RDS: one RDS engine for the project, shared as a locked copy, and their test counts.
