@@ -17,8 +17,14 @@ DOCS = Path(__file__).resolve().parents[1]
 BASE = DOCS.parent
 TEMPLATES = DOCS / "tools" / "templates"
 TOOL_COPIES = ["nexuswave_ci_validate.py", "nexuswave_project_tool.py"]
+# lines that one repository needs on top of a common file: (repository, file) -> (line that goes before them, lines)
+EXTRA_LINES = {
+    ("NEXUSWAVE-HMI-LOCAL", ".gitignore"): ("", "out/\n"),
+    ("NEXUSWAVE-SERVER", ".gitattributes"): ("*.sh text eol=lf\n", "deploy/* text eol=lf\n"),
+    ("NEXUSWAVE-STUDIO", ".gitignore"): ("", "test-results/\n"),
+}
 CHECKOUT = "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1"
-CODEQL = "819595899d1cfe1cc8699600736abce75d59edb3 # v4"
+CODEQL = "536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4"
 
 
 def repositories() -> list[Path]:
@@ -370,6 +376,9 @@ def shared_files(repo: Path) -> dict[str, str]:
         ci = files[".github/workflows/ci.yml"]
         uses = {action: re.search(rf"uses: ({action}@.+)", ci).group(1) for action in ("actions/checkout", "actions/setup-python", "actions/setup-node")}
         files[".github/workflows/ci.yml"] = ci + server_job(name, *uses.values())
+    for (owner, relative), (after, lines) in EXTRA_LINES.items():
+        if owner == name:
+            files[relative] = files[relative].replace(after, after + lines, 1) if after else files[relative] + lines
     license_name = "LICENSE_CERN" if name == "NEXUSWAVE-HARDWARE" else "LICENSE_GPL"
     files["LICENSE"] = (TEMPLATES / license_name).read_text(encoding="utf-8")
     files[".github/workflows/codeql.yml"] = codeql(repo)

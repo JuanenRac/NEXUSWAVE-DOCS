@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Firmware base synchroniser (`tools/sync_firmware_base.py`): it follows the layout of each locked copy (headers, the platform component folder and the shared tests), adds the headers a carried file includes and no longer reports line endings as differences.
+- Common files: newer pinned version of the CodeQL action, and the extra lines that single repositories need in `.gitignore` and `.gitattributes` are kept.
+- README sources: the node monitor says what its MPX analyser and RDS decoder do (tried on simulated signals only), and the test counts of Studio, the test benches and this repository are those of the CI.
 - README generator: the quick facts of each repository give the number of automated tests, from `tools/readme_src/tests.py`.
 - README (eight languages): the quick facts give the number of automated tests.
 - NEXUSWAVE-IOS, the iPhone application, in the list of repositories, with its README words in eight languages, its figures, its workflows on macOS (tests, build for the simulator and a manual unsigned build) and its launchers.
