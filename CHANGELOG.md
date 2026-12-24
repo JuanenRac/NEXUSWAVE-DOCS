@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- README sources of NEXUSWAVE-SDK: the node side of both clients and its test count.
 - README sources of NEXUSWAVE-NETWORK: the encrypted transport with certificates on both sides (off unless configured, tried between two processes on one computer) and its test count; its `.gitignore` keeps certificates and keys out.
 - Firmware base synchroniser (`tools/sync_firmware_base.py`): it follows the layout of each locked copy (headers, the platform component folder and the shared tests), adds the headers a carried file includes and no longer reports line endings as differences.
 - Common files: newer pinned version of the CodeQL action, and the extra lines that single repositories need in `.gitignore` and `.gitattributes` are kept.
