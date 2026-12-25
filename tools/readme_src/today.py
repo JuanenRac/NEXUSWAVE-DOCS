@@ -1061,3 +1061,28 @@ EXTRA_TODAY["ANDROID"] = [old + new for old, new in zip(EXTRA_TODAY["ANDROID"], 
     "紧急警报生效期间，每个页面都会显示带结束按钮的横幅；不能从手机发起警报。播出页面提供警报日志，管理员可以更改服务器的警报与交通信息开关（出厂关闭）以及静音日志开关。未用任何接收机验证，仅有单元测试。",
     " Enquanto um aviso de emergência está ativo, todas as páginas mostram uma faixa com o botão para o terminar; a partir do telemóvel não se inicia nenhum aviso. A página de emissão tem o registo de avisos, e um administrador altera os interruptores do servidor de avisos e mensagens de trânsito (desligados de fábrica) e o do registo de silêncios. Não verificado com nenhum recetor; apenas testes unitários.",
 ])]
+
+# The time limit of an emergency warning and who may end it.
+_LIMIT = {
+    "AUDIO-DSP": [
+        " An emergency alarm or test ends by itself after a configurable time (30 minutes from the factory, up to 1440; 0 sets no limit), counted in groups on air; checked with host tests only, with no receiver.",
+        " Una alarma o prueba de emergencia termina sola tras un tiempo configurable (30 minutos de fábrica, hasta 1440; 0 no pone límite), contado en grupos emitidos; comprobado solo con pruebas en PC, sin receptor.",
+        " Ein Notfallalarm oder Test endet von selbst nach einer einstellbaren Zeit (ab Werk 30 Minuten, höchstens 1440; 0 setzt keine Grenze), gezählt in gesendeten Gruppen; nur mit Tests am PC geprüft, ohne Empfänger.",
+        " Une alarme ou un test d'urgence se termine seul après une durée réglable (30 minutes d'usine, jusqu'à 1440 ; 0 ne fixe aucune limite), comptée en groupes émis ; vérifié uniquement par des tests sur PC, sans récepteur.",
+        " Un allarme o una prova di emergenza termina da sé dopo un tempo configurabile (30 minuti di fabbrica, fino a 1440; 0 non pone limiti), contato in gruppi trasmessi; verificato solo con test su PC, senza ricevitore.",
+        "緊急警報や試験は、設定した時間（出荷時30分、最大1440分、0は無制限）が経つと自動的に終了します。時間は放送したグループ数で数えます。PC上のテストでのみ確認し、受信機では確認していません。",
+        "紧急警报或测试在可配置的时间后自动结束（出厂 30 分钟，最长 1440 分钟，0 表示不限时），按已播出的组数计时；仅用 PC 上的测试验证，没有接收机。",
+        " Um alarme ou teste de emergência termina sozinho ao fim de um tempo configurável (30 minutos de fábrica, até 1440; 0 não impõe limite), contado em grupos emitidos; verificado apenas com testes em PC, sem recetor.",
+    ],
+    "SERVER": [
+        " Any operator may end a warning, but only an administrator or a technician starts one; its limit is configurable from 1 to 1440 minutes, or none.",
+        " Cualquier operador puede terminar un aviso, pero solo un administrador o un técnico lo inicia; su límite se configura de 1 a 1440 minutos, o sin límite.",
+        " Jeder Operator kann eine Warnung beenden, starten kann sie nur ein Administrator oder Techniker; ihre Höchstdauer ist von 1 bis 1440 Minuten einstellbar oder unbegrenzt.",
+        " Tout opérateur peut mettre fin à une alerte, mais seul un administrateur ou un technicien en lance une ; sa limite se règle de 1 à 1440 minutes, ou sans limite.",
+        " Qualsiasi operatore può terminare un avviso, ma solo un amministratore o un tecnico lo avvia; il limite si configura da 1 a 1440 minuti, oppure nessuno.",
+        "警報の終了はどのオペレーターでもできますが、開始できるのは管理者か技術者だけです。上限は1～1440分、または無制限に設定できます。",
+        "任何操作员都可以结束警报，但只有管理员或技术员可以发布；时限可设为 1 到 1440 分钟，或不限时。",
+        " Qualquer operador pode terminar um aviso, mas só um administrador ou um técnico o inicia; o limite configura-se de 1 a 1440 minutos, ou sem limite.",
+    ],
+}
+EXTRA_TODAY.update({key: [old + new for old, new in zip(EXTRA_TODAY[key], more)] for key, more in _LIMIT.items()})
