@@ -1037,3 +1037,27 @@ _NEWER = {
     ],
 }
 EXTRA_TODAY.update({key: [old + new for old, new in zip(EXTRA_TODAY.get(key, [""] * 8), more)] for key, more in _NEWER.items()})
+
+# Traffic messages and emergency warnings in Studio.
+EXTRA_TODAY["STUDIO"] = [old + new for old, new in zip(EXTRA_TODAY["STUDIO"], [
+    " Its RDS editor also has, in the Complete profile, traffic messages (TMC) and emergency warnings (EWS), off by default: the server switches, a test or alarm that asks for confirmation, a notice on every area while it is on, its time limit and the warning log. Not checked against any receiver.",
+    " Su editor RDS tiene además, en el perfil Completo, los mensajes de tráfico (TMC) y los avisos de emergencia (EWS), apagados de fábrica: los interruptores del servidor, una prueba o alarma que pide confirmación, un aviso en todas las áreas mientras está activo, su tiempo máximo y el registro de avisos. No comprobado con ningún receptor.",
+    " Sein RDS-Editor bietet außerdem im Profil Komplett Verkehrsmeldungen (TMC) und Notfallwarnungen (EWS), ab Werk ausgeschaltet: die Schalter des Servers, einen Test oder Alarm mit Bestätigung, einen Hinweis in allen Bereichen, solange er läuft, seine Höchstdauer und das Warnprotokoll. Mit keinem Empfänger geprüft.",
+    " Son éditeur RDS propose aussi, dans le profil Complet, les messages de trafic (TMC) et les alertes d'urgence (EWS), désactivés d'usine : les interrupteurs du serveur, un test ou une alarme avec confirmation, un avis dans toutes les zones tant qu'elle est active, sa durée maximale et le journal des alertes. Vérifié avec aucun récepteur.",
+    " Il suo editor RDS ha inoltre, nel profilo Completo, i messaggi sul traffico (TMC) e gli avvisi di emergenza (EWS), disattivati di fabbrica: gli interruttori del server, una prova o un allarme che chiede conferma, un avviso in tutte le aree finché è attivo, la durata massima e il registro degli avvisi. Non verificato con alcun ricevitore.",
+    "RDSエディターのコンプリートプロファイルには、出荷時オフの交通情報（TMC）と緊急警報（EWS）もあります。サーバーのスイッチ、確認を求める試験や警報、発信中は全領域に出る通知、最長時間、警報ログを備えます。受信機では確認していません。",
+    "其 RDS 编辑器在“完整”配置档中还提供交通信息（TMC）和紧急警报（EWS），出厂关闭：服务器开关、需确认的测试或警报、生效期间在所有区域显示的提示、最长时间以及警报日志。未用任何接收机验证。",
+    " O seu editor RDS tem ainda, no perfil Completo, as mensagens de trânsito (TMC) e os avisos de emergência (EWS), desligados de fábrica: os interruptores do servidor, um teste ou alarme que pede confirmação, um aviso em todas as áreas enquanto está ativo, o tempo máximo e o registo de avisos. Não verificado com nenhum recetor.",
+])]
+
+# Emergency warnings and the silence log switch in the Android app.
+EXTRA_TODAY["ANDROID"] = [old + new for old, new in zip(EXTRA_TODAY["ANDROID"], [
+    " While an emergency warning is on, every page shows a banner with the button to end it; a warning is not started from the phone. The emission page has the warning log, and an administrator changes the server switches of warnings and traffic messages (off by default) and the switch of the silence log. Not checked against any receiver; unit tests only.",
+    " Mientras hay un aviso de emergencia activo, todas las páginas muestran una banda con el botón para terminarlo; desde el teléfono no se inicia ningún aviso. La página de emisión tiene el registro de avisos, y un administrador cambia los interruptores del servidor de avisos y mensajes de tráfico (apagados de fábrica) y el del registro de silencios. No comprobado con ningún receptor; solo pruebas unitarias.",
+    " Solange eine Notfallwarnung läuft, zeigt jede Seite ein Banner mit der Schaltfläche zum Beenden; vom Telefon aus wird keine Warnung gestartet. Die Sendeseite enthält das Warnprotokoll, und ein Administrator ändert die Serverschalter für Warnungen und Verkehrsmeldungen (ab Werk ausgeschaltet) und den Schalter des Stille-Protokolls. Mit keinem Empfänger geprüft; nur Unit-Tests.",
+    " Tant qu'une alerte d'urgence est active, chaque page affiche un bandeau avec le bouton pour y mettre fin ; aucune alerte n'est lancée depuis le téléphone. La page d'émission contient le journal des alertes, et un administrateur change les interrupteurs du serveur pour les alertes et les messages de trafic (désactivés d'usine) ainsi que celui du journal des silences. Vérifié avec aucun récepteur ; tests unitaires seulement.",
+    " Mentre è attivo un avviso di emergenza, ogni pagina mostra una fascia con il pulsante per terminarlo; dal telefono non si avvia alcun avviso. La pagina di emissione ha il registro degli avvisi, e un amministratore cambia gli interruttori del server per avvisi e messaggi sul traffico (disattivati di fabbrica) e quello del registro dei silenzi. Non verificato con alcun ricevitore; solo test unitari.",
+    "緊急警報の発信中は、すべてのページに終了ボタン付きの帯が表示されます。電話から警報を開始することはできません。放送ページには警報ログがあり、管理者は警報と交通情報のサーバースイッチ（出荷時オフ）と無音記録のスイッチを変更できます。受信機では確認しておらず、単体テストのみです。",
+    "紧急警报生效期间，每个页面都会显示带结束按钮的横幅；不能从手机发起警报。播出页面提供警报日志，管理员可以更改服务器的警报与交通信息开关（出厂关闭）以及静音日志开关。未用任何接收机验证，仅有单元测试。",
+    " Enquanto um aviso de emergência está ativo, todas as páginas mostram uma faixa com o botão para o terminar; a partir do telemóvel não se inicia nenhum aviso. A página de emissão tem o registo de avisos, e um administrador altera os interruptores do servidor de avisos e mensagens de trânsito (desligados de fábrica) e o do registo de silêncios. Não verificado com nenhum recetor; apenas testes unitários.",
+])]
