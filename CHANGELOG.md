@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- README source (eight languages): the two editor switches of the local screen are on as delivered.
 - README sources of NEXUSWAVE-SDK: history settings, emission and silence logs, power timetable and setpoint, live RDS texts, and the number of tests.
 - README sources (eight languages): the live texts of the RDS, the power timetable, the history setting, the emission log, the simulated readings of the nodes, the network audio toward AES67, the pictures of NEXUSWAVE-HMI-LOCAL and the current test counts.
 - CI: a push starts the workflows only on `main`, so a pull request is no longer checked twice. GitHub Actions builds and tests only this repository; the checks that need other repositories are run on a development machine. The common workflows written for the family follow the same rule.
