@@ -9,7 +9,7 @@ LABEL = ['Tests', 'Pruebas', 'Tests', 'Tests', 'Test', 'テスト', '测试', 'T
 
 TESTS = {
     "API": (35, "`unittest`"),
-    "AUDIO-DSP": (74, "`ctest`, `unittest`"),
+    "AUDIO-DSP": (75, "`ctest`, `unittest`"),
     "CORE": (96, "`unittest`"),
     "DOCS": (15, "`unittest`"),
     "FIRMWARE": (20, "`ctest`, `unittest`"),
