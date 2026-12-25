@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- README sources: the server switch that lets operators start an emergency alarm.
 - README sources (eight languages): the configurable time limit of an emergency warning of RDS, and that any operator may end one.
 - README sources of NEXUSWAVE-STUDIO (eight languages): traffic messages and emergency warnings in the RDS editor, and its current test count.
 - README sources of NEXUSWAVE-ANDROID (eight languages): the warning banner and log and the server switches.
