@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- README sources of NEXUSWAVE-STUDIO (eight languages): traffic messages and emergency warnings in the RDS editor, and its current test count.
+- README sources of NEXUSWAVE-ANDROID (eight languages): the warning banner and log and the server switches.
 - README sources (eight languages): pairing a phone by QR and discovery of the server (with the installer step needed for the certificate fingerprint), the web panel of the nodes grouped by area, traffic messages and emergency warnings in the contract, server, SDK and nodes, the Transmitter area of Studio, and the current test counts of NEXUSWAVE-FIRMWARE, NEXUSWAVE-NODE-MONITOR, NEXUSWAVE-SERVER and NEXUSWAVE-STUDIO.
 - README sources: NEXUSWAVE-AUDIO-DSP has traffic messages (TMC) and emergency warnings (EWS), off by default; its number of automated tests is up to date.
 
