@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.0.4] - README sources and shared tools brought up to date
+
 - README source (eight languages): the two editor switches of the local screen are on as delivered.
 - README sources of NEXUSWAVE-SDK: history settings, emission and silence logs, power timetable and setpoint, live RDS texts, and the number of tests.
 - README sources (eight languages): the live texts of the RDS, the power timetable, the history setting, the emission log, the simulated readings of the nodes, the network audio toward AES67, the pictures of NEXUSWAVE-HMI-LOCAL and the current test counts.
@@ -14,9 +16,6 @@
 - README sources of NEXUSWAVE-MONITORING: the MQTT input (off unless configured) and its test count.
 - `tools/sync_common.py`: the CI of NEXUSWAVE-TEST checks out NEXUSWAVE-CORE and names it in `NEXUSWAVE_CORE_DIR`.
 - README sources (eight languages): the history of readings in API, SERVER, STUDIO and SDK, the RDS settings of Studio in the FM chain, and the current test counts.
-
-## [0.0.4] - README sources and shared tools brought up to date
-
 - README sources of NEXUSWAVE-STUDIO: its test count, browser tests included.
 
 - README sources of NEXUSWAVE-SDK: the node side of both clients and its test count.
