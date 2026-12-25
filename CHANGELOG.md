@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- README sources: NEXUSWAVE-AUDIO-DSP has traffic messages (TMC) and emergency warnings (EWS), off by default; its number of automated tests is up to date.
+
 ## [0.0.4] - README sources and shared tools brought up to date
 
 - README source (eight languages): the two editor switches of the local screen are on as delivered.
