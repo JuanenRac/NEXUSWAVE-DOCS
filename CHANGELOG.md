@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- README sources: captions of the new screenshots of NEXUSWAVE-STUDIO and NEXUSWAVE-HMI-LOCAL in eight languages.
+
 ## [0.0.5] - README sources brought up to date
 
 - README sources: the server switch that lets operators start an emergency alarm.
