@@ -10,6 +10,7 @@
 | [NEXUSWAVE-FIRMWARE](https://github.com/JuanenRac/NEXUSWAVE-FIRMWARE) | 0.0.6 | functional | Common embedded software for the nodes |
 | [NEXUSWAVE-HARDWARE](https://github.com/JuanenRac/NEXUSWAVE-HARDWARE) | 0.0.1 | scaffolding | Schematics, boards, reference data and analog MPX chain |
 | [NEXUSWAVE-HMI-LOCAL](https://github.com/JuanenRac/NEXUSWAVE-HMI-LOCAL) | 0.0.9 | functional | Local touch screen of operation |
+| [NEXUSWAVE-HMI-NETWORK](https://github.com/JuanenRac/NEXUSWAVE-HMI-NETWORK) | 0.0.1 | scaffolding | Networked panel for the bench or the wall |
 | [NEXUSWAVE-IOS](https://github.com/JuanenRac/NEXUSWAVE-IOS) | 0.0.1 | functional | Remote operation and monitoring from an iPhone |
 | [NEXUSWAVE-MONITORING](https://github.com/JuanenRac/NEXUSWAVE-MONITORING) | 0.0.6 | functional | Telemetry, health and alarm service used by the server |
 | [NEXUSWAVE-NETWORK](https://github.com/JuanenRac/NEXUSWAVE-NETWORK) | 0.0.2 | functional | Transport, discovery and secure communication |

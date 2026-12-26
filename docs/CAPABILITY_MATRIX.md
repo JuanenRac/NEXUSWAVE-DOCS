@@ -22,6 +22,7 @@ Most repositories are functional, tried with automated tests and in simulation; 
 | NEXUSWAVE-UI | Shared web components and design rules | TypeScript + React 19 + CSS | Clients |
 | NEXUSWAVE-STUDIO | Web console to manage one or several nodes | React 19 + TypeScript + Vite | Clients |
 | NEXUSWAVE-HMI-LOCAL | Local touch screen of operation | C++17 / ESP-IDF | Clients |
+| NEXUSWAVE-HMI-NETWORK | Networked 10.1 inch touch panel | C++17 / ESP-IDF | Clients |
 | NEXUSWAVE-HARDWARE | Schematics, boards, reference data and analog MPX chain | EDA/CAD (tool not chosen) + Python checks | Hardware |
 | NEXUSWAVE-TOOLS | Test, diagnosis, configuration and maintenance utilities | Python 3 command line | Tools |
 | NEXUSWAVE-UPDATER | Detects, installs and updates the NEXUSWAVE repositories on the machine it runs on | Python 3.10+ (PySide6 optional) | Tools |

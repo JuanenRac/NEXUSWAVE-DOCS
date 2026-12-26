@@ -17,6 +17,7 @@
 | NEXUSWAVE-MONITORING | un programma che genera allarmi dalle letture dei nodi |
 | Firmware dei nodi (ESP32-P4-ETH) | rete, impostazioni dalla porta seriale e aggiornamenti firmati; la funzione di ogni nodo non gira sulla scheda (NODE-IP-MPX calcola la sua catena audio e la scarta) |
 | NEXUSWAVE-HMI-LOCAL | stato, allarmi e, se attivate, azioni dell'operatore su uno schermo da 7 pollici; non eseguito sulla scheda |
+| NEXUSWAVE-HMI-NETWORK | lo stesso su un pannello autonomo da 10,1 pollici in rete; non eseguito sulla scheda |
 | NEXUSWAVE-ANDROID | app del telefono: stato, allarmi, catene e comandi confermati; nessuna release, va compilata |
 | NEXUSWAVE-IOS | app per iPhone, adattamento di quella del telefono: stato, allarmi, catene e comandi confermati; va compilata, non provata su un iPhone |
 | NEXUSWAVE-WATCH-ANDROID | stato, allarmi, catene e RDS; riconosce gli allarmi dopo una conferma; nessuna release, si compila dai sorgenti |
