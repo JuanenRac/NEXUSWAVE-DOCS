@@ -5,7 +5,7 @@
 ## Antes de empezar
 
 * Este manual describe la rama `main` de los repositorios después de la versión 0.0.2. **Mucho de ello no está en ninguna versión publicada**: los paquetes 0.0.2 son anteriores (el paquete 0.0.2 del servidor no sirve para el instalador), así que se compila desde el código.
-* **No se ha probado nada en hardware real**: ni placas de nodo, ni pantalla, ni transmisor, ni un broker de verdad, ni una máquina arm64. Lo que hoy se puede usar funciona en un ordenador con datos simulados.
+* **Se ha probado muy poco en hardware real**: en banco, el firmware de la pantalla arranca y muestra sus páginas, y el servidor y Studio funcionan en una Raspberry Pi Compute Module 5; no se ha probado ninguna placa de nodo ni ningún transmisor. Los datos de radio que se ven hoy son simulados.
 * NEXUSWAVE trabaja con la señal MPX en banda base. No genera ni amplifica RF. Las protecciones críticas son físicas o están en un controlador independiente, y ningún rol ni orden las anula.
 
 ## Qué se puede usar hoy

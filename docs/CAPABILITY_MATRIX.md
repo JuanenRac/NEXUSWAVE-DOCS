@@ -1,6 +1,6 @@
 # Capability matrix
 
-Every repository is in scaffolding maturity: nothing is validated on real hardware. Some hold first working pieces, tried only with automated tests and in simulation; each README says which.
+Most repositories are functional, tried with automated tests and in simulation; the hardware repository is still scaffolding. On a bench, only the local screen, the server and Studio have been seen on real hardware, with no radio equipment; each README says what it has.
 
 | Repository | Role | Stack | Family |
 |---|---|---|---|

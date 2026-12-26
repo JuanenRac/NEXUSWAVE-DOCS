@@ -5,7 +5,7 @@
 ## Vorab
 
 * Dieses Handbuch beschreibt den Zweig `main` der Repositorys nach Version 0.0.2. **Vieles davon steckt in keiner veröffentlichten Version**: Die Pakete 0.0.2 sind älter (das Serverpaket 0.0.2 lässt sich nicht mit dem Installationsskript verwenden), Sie bauen also aus dem Quelltext.
-* **Nichts wurde auf echter Hardware erprobt**: keine Knotenplatine, kein Bildschirm, kein Sender, kein echter Broker und kein arm64-Rechner. Was Sie heute nutzen können, läuft auf einem Computer mit simulierten Daten.
+* **Nur wenig wurde auf echter Hardware erprobt**: Am Prüftisch startet die Bildschirm-Firmware und zeigt ihre Seiten, und Server und Studio laufen auf einem Raspberry Pi Compute Module 5; keine Knotenplatine und kein Sender wurden erprobt. Die heute sichtbaren Funkdaten sind simuliert.
 * NEXUSWAVE arbeitet mit dem MPX-Basisbandsignal. Es erzeugt und verstärkt kein HF-Signal. Kritische Schutzfunktionen sind physisch oder liegen in einer unabhängigen Steuerung; keine Rolle und kein Befehl setzt sie außer Kraft.
 
 ## Was Sie heute nutzen können

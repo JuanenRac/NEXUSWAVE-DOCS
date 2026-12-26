@@ -8,6 +8,7 @@ the waves (nx-waves). The ecosystem banner is the logo itself.
 """
 from __future__ import annotations
 
+import json
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -50,6 +51,12 @@ BANNER_DEFS = f"""<defs>
 </defs>"""
 
 
+def maturity_of(key: str) -> str:
+    """The maturity in the manifest of the repository; scaffolding when it is not next to this one."""
+    manifest = DOCS.parent / meta.name_of(key) / "nexuswave.project.json"
+    return json.loads(manifest.read_text(encoding="utf-8"))["maturity"] if manifest.is_file() else "scaffolding"
+
+
 def banner(key: str, logo: dict[str, str]) -> str:
     name, data = meta.name_of(key), meta.REPOS[key]
     label = f"NEXUSWAVE \u00b7 {key.replace('-', ' ')}"
@@ -86,7 +93,7 @@ def banner(key: str, logo: dict[str, str]) -> str:
   <text x="0" y="210" font-family="{SANS}" font-weight="500" font-size="12" fill="{SILVER}" letter-spacing="1.5">{escape("  /  ".join(t.upper() for t in data["technologies"]))}</text>
   <g transform="translate(0 226)">{"".join(pills)}</g>
 </g>
-<g transform="translate(1030 30)"><rect x="0" y="0" width="140" height="24" rx="12" fill="{BLACK}" stroke="{LINE}"/><circle cx="16" cy="12" r="4" fill="{BLUE_BRIGHT}"><animate attributeName="opacity" values="0.3;1;0.3" dur="1.6s" repeatCount="indefinite"/></circle><text x="29" y="16" font-family="monospace" font-weight="700" font-size="11" fill="{LIGHT}">SCAFFOLDING</text></g>
+<g transform="translate(1030 30)"><rect x="0" y="0" width="140" height="24" rx="12" fill="{BLACK}" stroke="{LINE}"/><circle cx="16" cy="12" r="4" fill="{BLUE_BRIGHT}"><animate attributeName="opacity" values="0.3;1;0.3" dur="1.6s" repeatCount="indefinite"/></circle><text x="29" y="16" font-family="monospace" font-weight="700" font-size="11" fill="{LIGHT}">{maturity_of(key).upper()}</text></g>
 </svg>
 """
 
