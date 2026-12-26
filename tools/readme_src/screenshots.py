@@ -19,6 +19,17 @@ _PANEL = [
     "在浏览器中打开的静态面板页面。它只是骨架：没有数据进入，固件也尚未提供该页面。",
     "A página estática do painel aberta num navegador. É uma primeira versão estática: não recebe dados e o firmware ainda não a serve.",
 ]
+_ANDROID = [
+    'The status page of the app on an emulator, with made-up readings; not a real phone and not a server.',
+    'La página de estado de la aplicación en un emulador, con lecturas inventadas; no es un teléfono real ni un servidor.',
+    'Die Statusseite der App in einem Emulator, mit erfundenen Werten; kein echtes Telefon und kein Server.',
+    "La page d'état de l'application dans un émulateur, avec des mesures inventées ; ni un vrai téléphone ni un serveur.",
+    "La pagina di stato dell'app su un emulatore, con letture inventate; non un telefono reale né un server.",
+    'エミュレーターで表示したアプリの状態ページ（作成した値）。実機の電話でもサーバーでもありません。',
+    '模拟器中应用的状态页面，数值为虚构；并非真实手机，也未连接服务器。',
+    'A página de estado da aplicação num emulador, com leituras inventadas; não é um telefone real nem um servidor.',
+]
+
 _EMULATOR = [
     "The app running on an emulator, not on a real device. It is a first screen with no data.",
     "La aplicación en un emulador, no en un aparato real. Es una primera pantalla sin datos.",
@@ -545,7 +556,49 @@ SHOTS = {
             "A janela Acerca de do atualizador.",
         ]),
     ],
-    "ANDROID": [("android-app.png", 35, _EMULATOR)],
+    "HMI-NETWORK": [
+        ('screen-status.png', 60, [
+            'Status, with the signal chain up to the modulator. Drawn by the screen simulator with made-up data; not a photograph of the panel.',
+            'Estado, con la cadena de señal hasta el modulador. Dibujada por el simulador de pantalla con datos inventados; no es una foto del panel.',
+            'Status mit der Signalkette bis zum Modulator. Vom Bildschirmsimulator mit erfundenen Daten gezeichnet; kein Foto des Panels.',
+            "État, avec la chaîne du signal jusqu'au modulateur. Dessinée par le simulateur d'écran avec des données inventées ; ce n'est pas une photo du panneau.",
+            'Stato, con la catena del segnale fino al modulatore. Disegnata dal simulatore di schermo con dati inventati; non è una foto del pannello.',
+            '状態画面。変調器までの信号の流れ。画面シミュレーターが作成データで描いたもので、パネルの写真ではありません。',
+            '状态页面，含直到调制器的信号链。由屏幕模拟器用虚构数据绘制，并非面板照片。',
+            'Estado, com a cadeia de sinal até ao modulador. Desenhada pelo simulador de ecrã com dados inventados; não é uma fotografia do painel.',
+        ]),
+        ('screen-audio.png', 60, [
+            'Audio of each node. Drawn by the screen simulator with made-up data; not a photograph of the panel.',
+            'Audio de cada nodo. Dibujada por el simulador de pantalla con datos inventados; no es una foto del panel.',
+            'Audio jedes Knotens. Vom Bildschirmsimulator mit erfundenen Daten gezeichnet; kein Foto des Panels.',
+            "Audio de chaque nœud. Dessinée par le simulateur d'écran avec des données inventées ; ce n'est pas une photo du panneau.",
+            'Audio di ogni nodo. Disegnata dal simulatore di schermo con dati inventati; non è una foto del pannello.',
+            '各ノードの音声。画面シミュレーターが作成データで描いたもので、パネルの写真ではありません。',
+            '各节点的音频。由屏幕模拟器用虚构数据绘制，并非面板照片。',
+            'Áudio de cada nó. Desenhada pelo simulador de ecrã com dados inventados; não é uma fotografia do painel.',
+        ]),
+        ('screen-processor.png', 60, [
+            'Audio processor. Drawn by the screen simulator with made-up data; not a photograph of the panel.',
+            'Procesador de audio. Dibujada por el simulador de pantalla con datos inventados; no es una foto del panel.',
+            'Audioprozessor. Vom Bildschirmsimulator mit erfundenen Daten gezeichnet; kein Foto des Panels.',
+            "Processeur audio. Dessinée par le simulateur d'écran avec des données inventées ; ce n'est pas une photo du panneau.",
+            'Processore audio. Disegnata dal simulatore di schermo con dati inventati; non è una foto del pannello.',
+            'オーディオプロセッサー。画面シミュレーターが作成データで描いたもので、パネルの写真ではありません。',
+            '音频处理器。由屏幕模拟器用虚构数据绘制，并非面板照片。',
+            'Processador de áudio. Desenhada pelo simulador de ecrã com dados inventados; não é uma fotografia do painel.',
+        ]),
+        ('screen-rds.png', 60, [
+            'RDS of each node. Drawn by the screen simulator with made-up data; not a photograph of the panel.',
+            'RDS de cada nodo. Dibujada por el simulador de pantalla con datos inventados; no es una foto del panel.',
+            'RDS jedes Knotens. Vom Bildschirmsimulator mit erfundenen Daten gezeichnet; kein Foto des Panels.',
+            "RDS de chaque nœud. Dessinée par le simulateur d'écran avec des données inventées ; ce n'est pas une photo du panneau.",
+            'RDS di ogni nodo. Disegnata dal simulatore di schermo con dati inventati; non è una foto del pannello.',
+            '各ノードのRDS。画面シミュレーターが作成データで描いたもので、パネルの写真ではありません。',
+            '各节点的 RDS。由屏幕模拟器用虚构数据绘制，并非面板照片。',
+            'RDS de cada nó. Desenhada pelo simulador de ecrã com dados inventados; não é uma fotografia do painel.',
+        ]),
+    ],
+    "ANDROID": [("android-app.png", 35, _ANDROID)],
     "WATCH-ANDROID": [("watch-app.png", 35, _EMULATOR)],
 }
 

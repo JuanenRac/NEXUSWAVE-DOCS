@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Screenshots: the network panel gets its own, and the caption of the Android picture says it shows made-up readings.
 - Screenshots of the screen: the audio processor is added and the caption of the operator page says what it shows.
 - NEXUSWAVE-HMI-NETWORK, the panel of its own on the network with a 10.1 inch screen, joins the README sources and the catalogue in eight languages.
 
