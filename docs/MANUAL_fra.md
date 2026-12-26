@@ -5,7 +5,7 @@
 ## Avant de commencer
 
 * Ce manuel décrit la branche `main` des dépôts après la version 0.0.2. **Une grande partie n'est dans aucune version publiée** : les paquets 0.0.2 sont antérieurs (le paquet serveur 0.0.2 ne convient pas au programme d'installation), il faut donc compiler depuis les sources.
-* **Rien n'a été essayé sur du matériel réel** : ni carte de nœud, ni écran, ni émetteur, ni vrai broker, ni machine arm64. Ce qui est utilisable aujourd'hui fonctionne sur un ordinateur avec des données simulées.
+* **Très peu a été essayé sur du matériel réel** : au banc, le micrologiciel de l'écran démarre et affiche ses pages, et le serveur et Studio fonctionnent sur un Raspberry Pi Compute Module 5 ; aucune carte de nœud ni aucun émetteur n'ont été essayés. Les données radio visibles aujourd'hui sont simulées.
 * NEXUSWAVE travaille sur le signal MPX en bande de base. Il ne génère ni n'amplifie de RF. Les protections critiques sont physiques ou assurées par un contrôleur indépendant, et aucun rôle ni ordre ne les neutralise.
 
 ## Ce qui est utilisable aujourd'hui

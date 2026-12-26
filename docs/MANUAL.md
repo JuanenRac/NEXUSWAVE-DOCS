@@ -5,7 +5,7 @@
 ## Before you start
 
 * This manual describes the `main` branch of the repositories after version 0.0.2. **Much of it is not in any published release**: the 0.0.2 packages are older (the 0.0.2 server package cannot be used with the installer), so you build from source.
-* **Nothing has been tried on real hardware**: no node board, no screen, no transmitter, no real broker and no arm64 machine. What you can use today runs on a computer with simulated data.
+* **Little has been tried on real hardware**: on a bench, the screen firmware starts and shows its pages, and the server and Studio run on a Raspberry Pi Compute Module 5; no node board and no transmitter have been tried. The radio data you see today is simulated.
 * NEXUSWAVE works with the MPX baseband signal. It does not generate or amplify RF. Critical protections are physical or in an independent controller, and no role or order overrides them.
 
 ## What you can use today

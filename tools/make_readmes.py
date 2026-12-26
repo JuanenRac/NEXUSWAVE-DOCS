@@ -17,7 +17,7 @@ from pathlib import Path
 DOCS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(DOCS / "tools"))
 
-from readme_src import common, meta, screenshots, tests, text_a, text_b, text_c, today  # noqa: E402
+from readme_src import common, maturity, meta, screenshots, tests, text_a, text_b, text_c, today  # noqa: E402
 
 TEXT = {**text_a.TEXT, **text_b.TEXT, **text_c.TEXT}
 GITHUB = "https://github.com/JuanenRac/"
@@ -57,10 +57,17 @@ THIS_REPO = {'': 'this repository', '_spa': 'este repositorio', '_deu': 'dieses 
 AUTHOR = {"": "Author", "_spa": "Autor", "_deu": "Autor", "_fra": "Auteur", "_ita": "Autore", "_jpn": "作者", "_zho": "作者", "_por": "Autor"}
 
 
-def version_of(key: str) -> str:
-    """The version in the manifest of the repository (the skeleton number when it is not next to this one)."""
+def manifest_of(key: str) -> dict:
+    """The manifest of the repository (the skeleton values when it is not next to this one)."""
     manifest = DOCS.parent / meta.name_of(key) / "nexuswave.project.json"
-    return json.loads(manifest.read_text(encoding="utf-8"))["version"] if manifest.is_file() else meta.VERSION
+    if manifest.is_file():
+        return json.loads(manifest.read_text(encoding="utf-8"))
+    return {"version": meta.VERSION, "maturity": "scaffolding", "evidence": "none"}
+
+
+def version_of(key: str) -> str:
+    """The version in the manifest of the repository."""
+    return manifest_of(key)["version"]
 
 
 def render(key: str, index: int) -> str:
@@ -76,20 +83,28 @@ def render(key: str, index: int) -> str:
         for other, name in zip(common.SUFFIXES, common.LANGUAGE_NAMES))
     badges = "\n".join(
         f'  <img src="https://img.shields.io/badge/{label}-{value.replace("-", "--").replace(" ", "%20")}-{colour}.svg" alt="{label}">'
-        for label, value, colour in (("License", license_name, "0284c7"), ("Version", version_of(key), "1d4ed8"), ("Maturity", "scaffolding", "94a3b8")))
-    status = "\n".join(f"| {areas[index]} | {light} | {meaning[index]} |" for light, areas, meaning in STATUS_BY_REPO.get(key, common.STATUS_ROWS))
+        for label, value, colour in (("License", license_name, "0284c7"), ("Version", version_of(key), "1d4ed8"), ("Maturity", manifest_of(key)["maturity"], "94a3b8")))
+    on_hardware = manifest_of(key)["evidence"] in maturity.ON_HARDWARE
+    rows = STATUS_BY_REPO.get(key, common.STATUS_ROWS)
+    if on_hardware:  # only the hardware row changes
+        rows = [("🟠", areas, maturity.BENCH_HARDWARE[key]) if areas[0] == "Hardware" else (light, areas, meaning) for light, areas, meaning in rows]
+    status = "\n".join(f"| {areas[index]} | {light} | {meaning[index]} |" for light, areas, meaning in rows)
     head = common.STATUS_HEAD[index]
     extra = f"\n\n{common.BRAND_NOTE[index]}\n\n<p align=\"center\">\n  <img src=\"images/NEXUSWAVE_ECOSYSTEM.svg\" alt=\"NEXUSWAVE\" width=\"100%\">\n</p>" if key == "DOCS" else ""
     today_text = f" {today.EXTRA_TODAY[key][index]}" if key in today.EXTRA_TODAY else ""
     scope = "\n".join(f"- {point}" for point in points)
-    rules = "\n".join(f"- {rule}" for rule in common.RULES[index])
+    family_rules = common.RULES[index]
+    if on_hardware:
+        family_rules = [maturity.BENCH_RULE[index], *family_rules[1:]]
+    rules = "\n".join(f"- {rule}" for rule in family_rules)
     family = "\n".join(
         (f"* **{meta.name_of(k)}** ({THIS_REPO[suffix]})" if k == key else f"* **[{meta.name_of(k)}]({GITHUB}{meta.name_of(k)})**")
         + f" - {TEXT[k][index][0]}" for k in meta.REPOS)
     others = FAMILY_INTRO[suffix] + "\n\n" + family
     modules = ", ".join(data["modules"])
     facts = f"\n\n| | |\n|---|---|\n| {tests.LABEL[index]} | {tests.TESTS[key][0]} ({tests.TESTS[key][1]}) |" if key in tests.TESTS else ""
-    honesty = HONESTY_BY_REPO.get(key, common.HONESTY)[index].replace(meta.VERSION, version_of(key))
+    words = maturity.BENCH_HONESTY[key] if on_hardware else HONESTY_BY_REPO.get(key, common.HONESTY)
+    honesty = words[index].replace(meta.VERSION, version_of(key))
     commands = ("python -m pip install -e \".[dev]\"\npython -m pytest tests -q\npython -m nexuswave_updater --cli status" if updater
                 else "swift test\n# On a Mac, to open the app in Xcode:\nbrew install xcodegen && xcodegen generate" if key == "IOS"
                 else "python tools/nexuswave_project_tool.py build-test .")
