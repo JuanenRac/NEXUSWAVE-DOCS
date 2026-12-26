@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Screenshots of the screen: the audio processor is added and the caption of the operator page says what it shows.
 - NEXUSWAVE-HMI-NETWORK, the panel of its own on the network with a 10.1 inch screen, joins the README sources and the catalogue in eight languages.
 
 - Project manifest: maturity `functional` and evidence `simulator`, shown by the README files and the banner. Tried with automated tests and simulation, not on real hardware.
