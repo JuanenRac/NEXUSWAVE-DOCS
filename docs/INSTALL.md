@@ -7,6 +7,7 @@ Nothing here has been installed on the real target machine or tried with a node.
 | NEXUSWAVE-SERVER and NEXUSWAVE-STUDIO | a Linux machine with systemd | `deploy/install.sh` of the server; its `docs/DEPLOY.md` |
 | MQTT broker | the same network | not installed by NEXUSWAVE; needed only for the chain status and messages over MQTT |
 | NEXUSWAVE-HMI-LOCAL | its touch screen board | the firmware of the repository, see `docs/SCREEN.md` there |
+| NEXUSWAVE-HMI-NETWORK | its 10.1 inch board | the firmware of the repository, see `docs/PANEL_101.md` there |
 | NEXUSWAVE-ANDROID, NEXUSWAVE-WATCH-ANDROID | phone, watch | built from the repository; see its releases for what is published |
 | NEXUSWAVE-UPDATER, NEXUSWAVE-TOOLS | the computer of whoever maintains it | Python |
 | Nodes | their boards | the boards are not decided or not validated; see each repository |
