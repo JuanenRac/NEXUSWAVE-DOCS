@@ -1085,14 +1085,14 @@ _LIMIT = {
         " Qualquer operador pode terminar um aviso; inicia-o um administrador ou um técnico, e também um operador enquanto o administrador tiver ligado esse interruptor do servidor (desligado de fábrica); o limite configura-se de 1 a 1440 minutos, ou sem limite.",
     ],
     "STUDIO": [
-        " An administrator can let operators start an emergency alarm or test from the console (off from the factory).",
-        " Un administrador puede permitir que los operadores inicien una alarma o prueba de emergencia desde la consola (apagado de fábrica).",
-        " Ein Administrator kann Operatoren erlauben, einen Notfallalarm oder Test aus der Konsole zu starten (ab Werk aus).",
-        " Un administrateur peut autoriser les opérateurs à lancer une alarme ou un test d'urgence depuis la console (désactivé d'usine).",
-        " Un amministratore può consentire agli operatori di avviare un allarme o una prova di emergenza dalla console (spento di fabbrica).",
-        "管理者は、オペレーターがコンソールから緊急警報や試験を開始することを許可できます（出荷時はオフ）。",
-        "管理员可以允许操作员从控制台发布紧急警报或测试（出厂关闭）。",
-        " Um administrador pode permitir que os operadores iniciem um alarme ou teste de emergência a partir da consola (desligado de fábrica).",
+        " An administrator can let operators start an emergency alarm or test from the console (off from the factory). Its Updates page can also upgrade the Debian packages of the machine and send signed firmware to a node, both off until switched on and tried in simulation only.",
+        " Un administrador puede permitir que los operadores inicien una alarma o prueba de emergencia desde la consola (apagado de fábrica). Su página de actualizaciones puede además actualizar los paquetes Debian de la máquina y enviar firmware firmado a un nodo, ambas cosas apagadas hasta que se activan y probadas solo en simulación.",
+        " Ein Administrator kann Operatoren erlauben, einen Notfallalarm oder Test aus der Konsole zu starten (ab Werk aus). Die Seite für Aktualisierungen kann außerdem die Debian-Pakete der Maschine aktualisieren und signierte Firmware an einen Knoten senden; beides ist aus, bis man es einschaltet, und nur in der Simulation erprobt.",
+        " Un administrateur peut autoriser les opérateurs à lancer une alarme ou un test d'urgence depuis la console (désactivé d'usine). Sa page des mises à jour peut aussi mettre à niveau les paquets Debian de la machine et envoyer un micrologiciel signé à un nœud, deux fonctions désactivées tant qu'on ne les active pas et essayées en simulation seulement.",
+        " Un amministratore può consentire agli operatori di avviare un allarme o una prova di emergenza dalla console (spento di fabbrica). La pagina degli aggiornamenti può anche aggiornare i pacchetti Debian della macchina e inviare firmware firmato a un nodo, entrambe spente finché non si attivano e provate solo in simulazione.",
+        "管理者は、オペレーターがコンソールから緊急警報や試験を開始することを許可できます（出荷時はオフ）。更新画面では、マシンの Debian パッケージの更新と、ノードへの署名済みファームウェアの送信もできます。どちらも有効にするまでオフで、シミュレーションでのみ試しています。",
+        "管理员可以允许操作员从控制台发布紧急警报或测试（出厂关闭）。更新页面还可以升级本机的 Debian 软件包，并向节点发送已签名的固件；两者在开启前均关闭，且仅在仿真中试过。",
+        " Um administrador pode permitir que os operadores iniciem um alarme ou teste de emergência a partir da consola (desligado de fábrica). A página de atualizações pode ainda atualizar os pacotes Debian da máquina e enviar firmware assinado a um nó, ambas desligadas até serem ligadas e experimentadas apenas em simulação.",
     ],
 }
 EXTRA_TODAY.update({key: [old + new for old, new in zip(EXTRA_TODAY[key], more)] for key, more in _LIMIT.items()})
