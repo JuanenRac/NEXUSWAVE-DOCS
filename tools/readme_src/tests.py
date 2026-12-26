@@ -20,7 +20,7 @@ TESTS = {
     "NODE-AUDIO-PROCESSOR": (9, "`ctest`, `unittest`"),
     "NODE-IP-MPX": (41, "`ctest`, `unittest`"),
     "NODE-MONITOR": (17, "`ctest`, `unittest`"),
-    "NODE-RDS": (11, "`ctest`, `unittest`"),
+    "NODE-RDS": (16, "`ctest`, `unittest`"),
     "NODE-TRANSMITTER-CONTROL": (9, "`ctest`, `unittest`"),
     "SDK": (103, "`unittest`, `node --test`"),
     "SERVER": (271, "`node --test`"),

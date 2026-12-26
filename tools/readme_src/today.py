@@ -1096,3 +1096,16 @@ _LIMIT = {
     ],
 }
 EXTRA_TODAY.update({key: [old + new for old, new in zip(EXTRA_TODAY[key], more)] for key, more in _LIMIT.items()})
+
+# RadioText from outside sources and the additional carriers in simulation.
+_SOURCES = [
+    ' It can also take the RadioText from a source on the local network (an HTTP address, the metadata of a stream or a TCP server), with filters and a template, set on the serial port and off by default; and it simulates the additional carriers of RDS2 at 66.5, 71.25 and 76 kHz, with nothing on air. Tried with tests on a PC only, not on a board nor with a receiver.',
+    ' También puede tomar el RadioText de una fuente de la red local (una dirección HTTP, los metadatos de una emisión o un servidor TCP), con filtros y una plantilla, que se ajusta por el puerto serie y está apagada por defecto; y simula las portadoras adicionales de RDS2 en 66,5, 71,25 y 76 kHz, sin nada en el aire. Probado solo con pruebas en un PC, ni en una placa ni con un receptor.',
+    ' Er kann den RadioText auch aus einer Quelle im lokalen Netz beziehen (eine HTTP-Adresse, die Metadaten eines Streams oder ein TCP-Server), mit Filtern und einer Vorlage, eingestellt über den seriellen Anschluss und ab Werk aus; außerdem simuliert er die zusätzlichen RDS2-Träger bei 66,5, 71,25 und 76 kHz, ohne dass etwas gesendet wird. Nur mit Tests auf einem PC erprobt, weder auf einer Platine noch mit einem Empfänger.',
+    " Il peut aussi prendre le RadioText d'une source du réseau local (une adresse HTTP, les métadonnées d'un flux ou un serveur TCP), avec des filtres et un modèle, réglée par le port série et désactivée par défaut ; il simule aussi les porteuses supplémentaires du RDS2 à 66,5, 71,25 et 76 kHz, sans rien à l'antenne. Essayé uniquement avec des tests sur PC, ni sur une carte ni avec un récepteur.",
+    " Può anche prendere il RadioText da una sorgente della rete locale (un indirizzo HTTP, i metadati di un flusso o un server TCP), con filtri e un modello, impostata dalla porta seriale e spenta per impostazione predefinita; e simula le portanti aggiuntive dell'RDS2 a 66,5, 71,25 e 76 kHz, senza nulla in onda. Provato solo con test su PC, né su una scheda né con un ricevitore.",
+    'ローカルネットワーク上のソース（HTTP アドレス、ストリームのメタデータ、TCP サーバー）から、フィルターとテンプレートを使って RadioText を取り込むこともできます。設定はシリアルポートで行い、既定では無効です。また、RDS2 の追加キャリア（66.5、71.25、76 kHz）をシミュレーションします（放送には何も出ません）。PC 上のテストでのみ確認しており、ボードや受信機では未確認です。',
+    '它还可以从本地网络中的来源（HTTP 地址、流媒体元数据或 TCP 服务器）获取 RadioText，支持过滤和模板，通过串口设置，默认关闭；并仿真 RDS2 在 66.5、71.25 和 76 kHz 的附加副载波，不发射任何信号。仅在电脑上用测试验证过，未在开发板或接收机上试验。',
+    ' Também pode obter o RadioText de uma fonte da rede local (um endereço HTTP, os metadados de uma emissão ou um servidor TCP), com filtros e um modelo, definida pela porta série e desligada por predefinição; e simula as portadoras adicionais do RDS2 em 66,5, 71,25 e 76 kHz, sem nada no ar. Experimentado apenas com testes num PC, nem numa placa nem com um recetor.',
+]
+EXTRA_TODAY["NODE-RDS"] = [f"{old}{new}" for old, new in zip(EXTRA_TODAY["NODE-RDS"], _SOURCES)]
