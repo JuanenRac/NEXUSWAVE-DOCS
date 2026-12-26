@@ -14,6 +14,7 @@ TESTS = {
     "DOCS": (15, "`unittest`"),
     "FIRMWARE": (21, "`ctest`, `unittest`"),
     "HARDWARE": (16, "`unittest`"),
+    "HMI-NETWORK": (20, "`ctest`"),
     "HMI-LOCAL": (26, "`ctest`, `unittest`"),
     "MONITORING": (171, "`unittest`"),
     "NETWORK": (78, "`unittest`"),

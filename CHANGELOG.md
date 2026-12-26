@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- NEXUSWAVE-HMI-NETWORK, the panel of its own on the network with a 10.1 inch screen, joins the README sources and the catalogue in eight languages.
+
 - Project manifest: maturity `functional` and evidence `simulator`, shown by the README files and the banner. Tried with automated tests and simulation, not on real hardware.
 - The README and banner generators read maturity and evidence from each manifest, with the wording for a repository seen on a bench in eight languages; the overview pages and manuals say what has been seen on real hardware.
 - README of NEXUSWAVE-ANDROID in the sources: a test or an emergency alarm is started from the RDS page of the phone, with a ticked box and a confirmation; the RDS page is described.
