@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Shared project tool: `ctest` runs with `--no-tests=error`, so a test build that registers no test fails instead of passing.
+- Shared `.gitattributes`: the changelog is no longer merged with `merge=union`, which left entries repeated or in the wrong section.
 - README sources: captions of the new screenshots of NEXUSWAVE-STUDIO and NEXUSWAVE-HMI-LOCAL in eight languages.
 
 ## [0.0.5] - README sources brought up to date
