@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- README of NEXUSWAVE-ANDROID in the sources: a test or an emergency alarm is started from the RDS page of the phone, with a ticked box and a confirmation; the RDS page is described.
 - README of NEXUSWAVE-STUDIO: the updates page upgrades Debian packages and sends signed firmware to nodes.
 - README of NEXUSWAVE-STUDIO: the RDS editor has five profiles, the new one being RDS2.
 - Shared project tool: `ctest` runs with `--no-tests=error`, so a test build that registers no test fails instead of passing.
